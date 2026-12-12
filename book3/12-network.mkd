@@ -38,7 +38,7 @@ Per prima cosa il programma apre una connessione sulla porta 80 del server `data
 
 ![Una connessione tramite socket](height=2.0in@../images/socket)
 
-Dopo aver inviato quella riga vuota, scriviamo un ciclo che riceve dal socket dati in blocchi da 512 caratteri e li stampa, finché non ci sono più dati da leggere (cioè finché `recv()` non restituisce una stringa vuota).
+Dopo aver inviato quella riga vuota, scriviamo un ciclo che riceve dal socket dati in blocchi da 512 caratteri e li stampa, finché non ci sono più dati da leggere (cioè finché `recv()` non restituisce zero byte).
 
 Il programma produce l'output seguente:
 
@@ -126,7 +126,7 @@ Puoi notare che per questo URL l'intestazione `Content-Type` indica che il corpo
 
 Mentre il programma viene eseguito, puoi notare che non riceviamo 5120 caratteri a ogni chiamata del metodo `recv()`. Riceviamo i caratteri che il server web ci ha già trasmesso attraverso la rete nel momento in cui chiamiamo `recv()`. In questo esempio, ogni volta che chiediamo fino a 5120 caratteri di dati, ne riceviamo a volte anche solo 3200.
 
-I risultati possono variare a seconda della velocità della rete. Nota anche che all'ultima chiamata a `recv()` riceviamo 3167 byte, cioè la fine del flusso, e alla chiamata successiva a `recv()` riceviamo una stringa di lunghezza zero, che ci dice che il server ha chiamato `close()` sulla sua estremità del socket e che non arriveranno altri dati.
+I risultati possono variare a seconda della velocità della rete. Nota anche che all'ultima chiamata a `recv()` riceviamo 3167 byte, cioè la fine del flusso, e alla chiamata successiva a `recv()` riceviamo zero byte: questo ci dice che il server ha chiamato `close()` sulla sua estremità del socket e che non arriveranno altri dati.
 
 \index{time}
 \index{time.sleep}

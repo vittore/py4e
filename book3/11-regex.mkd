@@ -380,7 +380,7 @@ Puoi aprire un sistema di aiuto interattivo con `help()`.
 help> modules
 ~~~~
 
-Se sai quale modulo vuoi usare, puoi usare il comando `dir()` per trovare le funzioni del modulo, come segue:
+Se sai quale modulo vuoi usare, puoi usare la funzione `dir()` per trovare le funzioni del modulo, come segue:
 
 ~~~~ {.python}
 >>> import re
