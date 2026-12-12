@@ -1,7 +1,6 @@
 
 Tuple
-=========
-
+======
 
 Le tuple sono immutabili
 --------------------
@@ -10,106 +9,109 @@ Le tuple sono immutabili
 \index{tipo!tupla}
 \index{sequenza}
 
-La tupla^[Curiosità: la parola "tupla" deriva dai nomi dati a sequenze di numeri di lunghezza variabile: singola, doppie, triple, quadruple, quintuple, sestuple, settuple, ecc.] è una sequenza di valori molto simile a un elenco. I valori memorizzati in una tupla possono essere di qualsiasi tipo e vengono indicizzati tramite numeri interi. La caratteristica fondamentale delle tuple è l'essere *immutabili*.
-Sulle tuple è possibile effettuare operazioni di comparazione e hash, possiamo quindi ordinare gli elenchi delle tuple e utilizzare queste ultime come valori chiave nei dizionari Python.
+Una tupla^[Curiosità: la parola "tupla" deriva dai nomi dati alle sequenze di numeri di diversa lunghezza: singola, doppia, tripla, quadrupla, quintupla, sestupla, settupla, ecc.] è una sequenza di valori molto simile a una lista. I valori memorizzati in una tupla possono essere di qualsiasi tipo e sono indicizzati da interi. La differenza importante è che le tuple sono *immutabili*. Le tuple sono anche *confrontabili* e *hashable*, quindi possiamo ordinare liste di tuple e usare le tuple come chiavi nei dizionari Python.
 
 \index{mutabilità}
 \index{hashable}
-\index{comparabile}
-\index{immutabile}
+\index{confrontabile}
+\index{immutabilità}
 
-Sintatticamente la tupla è un elenco di valori separati da virgole:
+Sintatticamente, una tupla è un elenco di valori separati da virgole:
 
 ~~~~ {.python}
 >>> t = 'a', 'b', 'c', 'd', 'e'
 ~~~~
 
-Anche se non necessario è convenzione racchiudere le tuple tra parentesi tonde per identificarle rapidamente quando esaminiamo uno script di Python:
+Anche se non è necessario, di solito le tuple si racchiudono tra parentesi tonde, per aiutarci a riconoscerle subito quando guardiamo il codice Python:
 
-\index{parentesi!tuple in}
+\index{parentesi!intorno a una tupla}
 
 ~~~~ {.python}
 >>> t = ('a', 'b', 'c', 'd', 'e')
 ~~~~
 
-Per creare una tupla contenente un singolo elemento, scrivere l'elemento tra virgolette seguito da una virgola:
+Per creare una tupla con un solo elemento, devi includere la virgola finale:
 
 \index{singleton}
-\index{tuple!singleton}
+\index{tupla!singleton}
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> t1 = ('a',)
 >>> type(t1)
-<type 'tuple'>
+<class 'tuple'>
 ~~~~
 
-In assenza della virgola, Python considera `('a')` come un'espressione contenente una stringa tra parentesi:
+Senza la virgola Python tratta `('a')` come un'espressione con una stringa tra parentesi tonde, che viene valutata come una stringa:
 
 ~~~~ {.python}
 >>> t2 = ('a')
 >>> type(t2)
-<type 'str'>
+<class 'str'>
 ~~~~
 
-Un altro modo per costruire una tupla è usare la funzione `tuple`. In assenza di argomenti, viene creata una tupla vuota:
+Un altro modo per costruire una tupla è la funzione built-in `tuple`. Senza argomenti, crea una tupla vuota:
 
-\index{funzione tupla}
+\index{funzione tuple}
 \index{funzione!tuple}
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> t = tuple()
 >>> print(t)
 ()
 ~~~~
 
-Utilizzando come argomento di tuple una sequenza (stringa, elenco o tupla), il risultato che otterrai sarà a sua volta una tupla composta dagli elementi della sequenza:
+Se l'argomento è una sequenza (stringa, lista o tupla), il risultato della chiamata a `tuple` è una tupla con gli elementi della sequenza:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> t = tuple('lupins')
 >>> print(t)
 ('l', 'u', 'p', 'i', 'n', 's')
 ~~~~
 
-Dato che `tuple` è il nome di una funzione di Python, devi evitare di usarlo come nome di variabile.
+Poiché `tuple` è il nome di un costruttore, dovresti evitare di usarlo come nome di variabile.
 
-La maggior parte degli operatori degli elenchi funziona anche sulle tuple. L'operatore parentesi quadra permette di indicare la posizione di un elemento:
+La maggior parte degli operatori delle liste funziona anche sulle tuple. L'operatore parentesi quadre indicizza un elemento:
 
-\index{operatore parentesi}
-\index{operatore!parentesi}
+\index{operatore parentesi quadre}
+\index{operatore!parentesi quadre}
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> t = ('a', 'b', 'c', 'd', 'e')
 >>> print(t[0])
-'a'
+a
 ~~~~
 
-L'operatore slice ti permette di indicare un intervallo di elementi.
+E l'operatore slice seleziona un intervallo di elementi.
 
 \index{operatore slice}
 \index{operatore!slice}
-\index{tuple!slice}
-\index{tagliare!tupla}
+\index{tupla!slice}
+\index{slice!tupla}
 
 ~~~~ {.python}
 >>> print(t[1:3])
 ('b', 'c')
 ~~~~
 
-Se cerchi però di modificare uno degli elementi della tupla, tutto quello che otterrai è un messaggio di errore:
+Ma se provi a modificare uno degli elementi della tupla, ottieni un errore:
 
 \index{eccezione!TypeError}
 \index{TypeError}
-\index{assegnazione di un item}
-\index{assegnazione!item}
+\index{assegnazione di un elemento}
+\index{assegnazione!elemento}
 
 ~~~~ {.python}
 >>> t[0] = 'A'
-TypeError: object doesn't support item assignment
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    t[0] = 'A'
+    ~^^^
+TypeError: 'tuple' object does not support item assignment
 ~~~~
 
-Pur non essendo possibile modificare gli elementi di una tupla, puoi sostituirla con un'altra:
+Non puoi modificare gli elementi di una tupla, ma puoi sostituire una tupla con un'altra:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> t = ('A',) + t[1:]
 >>> print(t)
 ('A', 'b', 'c', 'd', 'e')
@@ -118,51 +120,52 @@ Pur non essendo possibile modificare gli elementi di una tupla, puoi sostituirla
 Confronto tra tuple
 ----------------
 
-\index{comparazione!tupla}
-\index{tuple!comparazione}
+\index{confronto!tupla}
+\index{tupla!confronto}
 \index{metodo sort}
 \index{metodo!sort}
 
-Gli operatori di confronto funzionano con le tuple e le altre sequenze. Python inizia con il confrontare il primo elemento di ogni sequenza, se sono uguali, passa all'elemento successivo, e così via, finché non ne trova due diversi. Gli elementi successivi non vengono considerati (anche se sono molto grandi).
+Gli operatori di confronto funzionano con le tuple e con le altre sequenze. Python inizia confrontando il primo elemento di ogni sequenza. Se sono uguali, passa all'elemento successivo, e così via, finché non trova elementi diversi. Gli elementi che seguono non vengono considerati (anche se sono davvero grandi).
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> (0, 1, 2) < (0, 3, 4)
 True
 >>> (0, 1, 2000000) < (0, 3, 4)
 True
 ~~~~
 
-La funzione `sort` funziona allo stesso modo: di base ordina iniziando dal primo elemento, ma nel caso di pari lunghezza, inizia dal secondo elemento, e così via.
+Il metodo `sort` si comporta allo stesso modo. Ordina prima di tutto in base al primo elemento, ma in caso di parità ordina in base al secondo elemento, e così via.
 
-Questa caratteristica torna utile nel modello chiamato *DSU* per
+Questa caratteristica si presta a uno schema chiamato *DSU*, che sta per
 
-decorare (decorate)
-: una sequenza costruendo un elenco di tuple con una o più chiavi di ordinamento che precedono gli elementi della sequenza,
+*Decorate* (decorare)
+:   una sequenza costruendo una lista di tuple con una o più chiavi di ordinamento che precedono gli elementi della sequenza,
 
-ordinare (sort)
-: l'elenco di tuple usando il `sort` incorporato in Python, e
+*Sort* (ordinare)
+:   la lista di tuple usando il `sort` built-in di Python e
 
-eliminare (undecorate)
-: la decorazione estraendo gli elementi della sequenza, una volta ordinati.
+*Undecorate* (togliere la decorazione)
+:   estraendo gli elementi ordinati della sequenza.
 
-\index{DSU pattern}
-\index{pattern!DSU}
-\index{decorate-sort-undecorate pattern}
-\index{pattern!decorate-sort-undecorate}
+\index{schema DSU}
+\index{schema!DSU}
+\index{schema decorate-sort-undecorate}
+\index{schema!decorate-sort-undecorate}
 \index{Romeo e Giulietta}
 
-Ad esempio, supponi di avere un elenco di parole da ordinare dalla più lunga alla più corta:
+Ad esempio, supponi di avere una lista di parole e di volerle ordinare dalla più lunga alla più corta:
 
-\VerbatimInput{../code3/soft.py}
+\VerbatimInput{../code3/soft.py} 
 
-Il primo ciclo crea un elenco di tuple, ognuna delle quali è una parola preceduta da un numero che indica la sua lunghezza. `sort` confronta il primo elemento, la lunghezza, mentre il secondo elemento viene preso in considerazione solo se necessario per superare i casi in cui la lunghezza sia la stessa.
-L'argomento `reverse = True` imposta l'esecuzione di `sort` in ordine decrescente.
+Il primo ciclo costruisce una lista di tuple, in cui ogni tupla è una parola preceduta dalla sua lunghezza.
 
-\index{parola chiave argument}
-\index{argomento!parola chiave}
-\index{traversal}
+`sort` confronta innanzitutto il primo elemento, la lunghezza, e considera il secondo elemento solo per risolvere i casi di parità. L'*argomento chiave-valore* (keyword argument) `reverse=True` dice a `sort` di procedere in ordine decrescente.
 
-Il secondo ciclo scorre l'elenco di tuple e crea un elenco delle parole in ordine decrescente di lunghezza. Le parole di quattro caratteri sono ordinate in ordine alfabetico *inverso*: "what" apparirà prima di "soft" nell'elenco che segue.
+\index{argomento chiave-valore}
+\index{argomento!chiave-valore}
+\index{scorrimento}
+
+Il secondo ciclo scorre la lista di tuple e costruisce una lista di parole in ordine decrescente di lunghezza. Le parole di quattro caratteri sono in ordine alfabetico *inverso*, quindi `'what'` compare prima di `'soft'` nella lista seguente.
 
 L'output del programma è il seguente:
 
@@ -171,21 +174,33 @@ L'output del programma è il seguente:
 'soft', 'but', 'in']
 ~~~~
 
-Ovviamente i versi perdono molto del loro impatto poetico quando sono trasformati in una lista di parole ordinate in ordine di lunghezza decrescente.
+Naturalmente il verso perde molto del suo impatto poetico quando viene trasformato in una lista Python e ordinato per lunghezza decrescente delle parole.
 
 Assegnazione di tupla
 ----------------
 
-\index{tuple!assegnamento}
+\index{tupla!assegnazione}
 \index{assegnazione!tupla}
-\index{swap pattern}
-\index{pattern!swap}
+\index{schema di scambio}
+\index{schema!scambio}
 
-Una delle caratteristiche sintattiche uniche del linguaggio Python è la possibilità di avere una tupla sul lato sinistro di un'istruzione di assegnazione. Ciò consente di assegnare più di una variabile alla volta quando il lato sinistro è una sequenza.
+Una delle caratteristiche sintattiche peculiari del linguaggio Python è la possibilità di avere una tupla sul lato sinistro e una sequenza sul lato destro di un'istruzione di assegnazione. Questo ti permette di assegnare più di una variabile alla volta a partire dalla sequenza data.
 
-In questo esempio abbiamo un elenco di due elementi (quindi una sequenza) e assegniamo il primo e il secondo elemento della sequenza alle variabili `x` e `y` con una singola istruzione.
+In questo esempio abbiamo una tupla di due elementi e assegniamo il primo e il secondo elemento della tupla alle variabili `x` e `y` con una sola istruzione.
 
-~~~~ {.python .trinket}
+~~~~ {.python}
+>>> m = ( 'have', 'fun' )
+>>> x, y = m
+>>> x
+'have'
+>>> y
+'fun'
+>>>
+~~~~
+
+Questa sintassi è più generale di un'assegnazione da tupla a tupla. Sia le tuple sia le liste sono sequenze, quindi funziona anche con una lista di due elementi.
+
+~~~~ {.python}
 >>> m = [ 'have', 'fun' ]
 >>> x, y = m
 >>> x
@@ -195,10 +210,10 @@ In questo esempio abbiamo un elenco di due elementi (quindi una sequenza) e asse
 >>>
 ~~~~
 
-Non si tratta di magia: Python traduce *approssimativamente* la sintassi dell'assegnazione della tupla come segue: ^ [Python non traduce la sintassi alla lettera. Ad esempio, se provate a fare la stessa cosa con un dizionario, non funzionerà come previsto.]
+Non è magia: Python traduce *approssimativamente* la sintassi dell'assegnazione di tupla nel codice seguente:^[Python non traduce la sintassi alla lettera. Ad esempio, se provi a farlo con un dizionario, non funzionerà come potresti aspettarti.]
 
-~~~~ {.python .trinket}
->>> m = [ 'have', 'fun' ]
+~~~~ {.python}
+>>> m = ( 'have', 'fun' )
 >>> x = m[0]
 >>> y = m[1]
 >>> x
@@ -208,10 +223,10 @@ Non si tratta di magia: Python traduce *approssimativamente* la sintassi dell'as
 >>>
 ~~~~
 
-Da un punto di cista meramente stilistico, solitamente quando viene utilizzata una tupla sul lato sinistro dell'istruzione di assegnazione non vengono utilizzate le parentesi. In ogni caso la sintassi seguente è altrettanto valida:
+Per una questione di stile, quando usiamo una tupla sul lato sinistro dell'istruzione di assegnazione omettiamo le parentesi tonde, ma la sintassi seguente è altrettanto valida:
 
 ~~~~ {.python}
->>> m = [ 'have', 'fun' ]
+>>> m = ( 'have', 'fun' )
 >>> (x, y) = m
 >>> x
 'have'
@@ -220,25 +235,29 @@ Da un punto di cista meramente stilistico, solitamente quando viene utilizzata u
 >>>
 ~~~~
 
-Un'applicazione particolarmente ingegnosa dell'assegnazione di tuple ci consente di *scambiare* i valori di due variabili con una singola istruzione:
+Un'applicazione particolarmente ingegnosa dell'assegnazione di tupla ci permette di *scambiare* i valori di due variabili con una sola istruzione:
 
 ~~~~ {.python}
 >>> a, b = b, a
 ~~~~
 
-Entrambi i lati di questa istruzione sono tuple: sul lato sinistro c'è una tupla di variabili, nel lato destro c'è una tupla di espressioni. Ogni valore sul lato destro viene assegnato alla rispettiva variabile sul lato sinistro. Tutte le espressioni sul lato destro sono valutate prima di qualsiasi assegnazione.
+Entrambi i lati di questa istruzione sono tuple, ma il lato sinistro è una tupla di variabili; il lato destro è una tupla di espressioni. Ogni valore sul lato destro viene assegnato alla rispettiva variabile sul lato sinistro. Tutte le espressioni sul lato destro vengono valutate prima di qualsiasi assegnazione.
 
-Il numero di variabili a sinistra e il numero di valori a destra devono essere uguali:
+Il numero delle variabili a sinistra e il numero dei valori a destra devono essere uguali:
 
 \index{eccezione!ValueError}
 \index{ValueError}
 
 ~~~~ {.python}
 >>> a, b = 1, 2, 3
-ValueError: too many values to unpack
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    a, b = 1, 2, 3
+    ^^^^
+ValueError: too many values to unpack (expected 2, got 3)
 ~~~~
 
-Più in generale, il lato destro può contenere un qualsiasi tipo di sequenza (stringa, elenco o tupla). Ad esempio, per suddividere un indirizzo email in nome utente e dominio, è possibile scrivere:
+Più in generale, il lato destro può essere qualsiasi tipo di sequenza (stringa, lista o tupla). Ad esempio, per dividere un indirizzo email in nome utente e dominio, potresti scrivere:
 
 \index{metodo split}
 \index{metodo!split}
@@ -249,7 +268,7 @@ Più in generale, il lato destro può contenere un qualsiasi tipo di sequenza (s
 >>> uname, domain = addr.split('@')
 ~~~~
 
-Il valore restituito da `split` è un elenco composto da due elementi; il primo assegnato a `uname`, il secondo a `domain`.
+Il valore di ritorno di `split` è una lista di due elementi; il primo elemento viene assegnato a `uname`, il secondo a `domain`.
 
 ~~~~ {.python}
 >>> print(uname)
@@ -263,24 +282,24 @@ Dizionari e tuple
 
 \index{dizionario}
 \index{metodo items}
-\index{metodo!item}
+\index{metodo!items}
 \index{coppia chiave-valore}
 
-I dizionari supportano un metodo chiamato `items` che restituisce un elenco di tuple, in cui ogni tupla è una coppia chiave-valore:
+I dizionari hanno un metodo chiamato `items` che restituisce le coppie chiave-valore del dizionario, ognuna sotto forma di tupla:
 
-~~~~ {.python .trinket}
->>> d = {'a':10, 'b':1, 'c':22}
+~~~~ {.python}
+>>> d = {'b':1, 'a':10, 'c':22}
 >>> t = list(d.items())
 >>> print(t)
 [('b', 1), ('a', 10), ('c', 22)]
 ~~~~
 
-Come dovresti aspettarti da un dizionario, gli elementi non sono in un ordine particolare.
+Gli elementi sono nell'ordine di inserimento, che qui non è alfabetico.
 
-Tuttavia, poiché l'elenco di tuple è un elenco e le tuple sono comparabili, possiamo ordinare l'elenco di tuple. Convertire un dizionario in un elenco di tuple è un modo per far sì che sia possibile ordinare il contenuto di un dizionario in base a una chiave:
+Però, dato che la lista di tuple è una lista e le tuple sono confrontabili, ora possiamo ordinarla. Convertire un dizionario in una lista di tuple è un modo per ottenere in output il contenuto di un dizionario ordinato per chiave:
 
 ~~~~ {.python}
->>> d = {'a':10, 'b':1, 'c':22}
+>>> d = {'b':1, 'a':10, 'c':22}
 >>> t = list(d.items())
 >>> t
 [('b', 1), ('a', 10), ('c', 22)]
@@ -289,37 +308,39 @@ Tuttavia, poiché l'elenco di tuple è un elenco e le tuple sono comparabili, po
 [('a', 10), ('b', 1), ('c', 22)]
 ~~~~
 
-Il nuovo elenco viene ordinato secondo un ordine alfabetico crescente del valore della chiave.
+Ora la lista di tuple è ordinata per chiave, in ordine alfabetico crescente.
 
-Assegnazione multipla con dizionari
+Assegnazione multipla con i dizionari
 -------------------------------------
 
-\index{traverse!dictionary}
-\index{dictionary!attraversamento}
+\index{scorrimento!dizionario}
+\index{dizionario!scorrimento}
 
-Combinando `items`, assegnazione di tuple e `for` è possibile individuare un modello di codice molto carino che scorra le chiavi e i valori di un dizionario in un singolo ciclo:
+Combinando `items`, l'assegnazione di tupla e `for`, puoi vedere uno schema di codice elegante per scorrere le chiavi e i valori di un dizionario in un solo ciclo:
 
 ~~~~ {.python}
-for key, val in list(d.items()):
+d = {'a':10, 'b':1, 'c':22}
+for key, val in d.items():
     print(val, key)
 ~~~~
 
-Questo ciclo ha due *variabili di iterazione*, perché `items` restituisce un elenco di **tuple** e **`key, val`** è un'assegnazione di tupla che successivamente si ripete nel dizionario attraverso ciascuna delle coppie chiave-valore.
+Questo ciclo ha due *variabili di iterazione*, perché `items` dà una tupla per ogni coppia e `key, val` è un'assegnazione di tupla che scorre in successione le coppie chiave-valore del dizionario.
 
-Per ogni iterazione nel ciclo, sia `key` che `value` avanzano alla successiva coppia chiave-valore nel dizionario (sempre in ordine di hash).
+A ogni iterazione del ciclo, sia `key` sia `val` avanzano alla coppia chiave-valore successiva del dizionario (sempre nell'ordine di inserimento).
+
 L'output di questo ciclo è:
 
 ~~~~
 10 a
-22 c
 1 b
+22 c
 ~~~~
 
-Di nuovo, l'ordine è basato sul valore dell'hash (cioè, nessun ordine particolare).
+Di nuovo, l'ordine è quello in cui le chiavi sono state inserite.
 
-Se combiniamo queste due tecniche, possiamo visualizzare il contenuto di un dizionario ordinato per il *valore* memorizzato in ciascuna coppia chiave-valore.
+Se combiniamo queste due tecniche, possiamo stampare il contenuto di un dizionario ordinato in base al *valore* memorizzato in ciascuna coppia chiave-valore.
 
-Per fare questo, prima dobbiamo creare un elenco di tuple in cui ogni tupla è `(valore, chiave)`. Il metodo `items` ci fornisce un elenco di tuple `(chiave, valore)`, che questa volta vogliamo ordinare per valore e non per chiave. Una volta creato l'elenco con le tuple chiave-valore è semplice ordinare l'elenco in ordine inverso e visualizzare il nuovo elenco.
+Per farlo, creiamo prima una lista di tuple in cui ogni tupla è `(value, key)`. Il metodo `items` ci darebbe delle tuple `(key, value)`, ma questa volta vogliamo ordinare per valore, non per chiave. Una volta costruita la lista con le tuple valore-chiave, è semplice ordinarla in senso inverso e stamparla.
 
 ~~~~ {.python}
 >>> d = {'a':10, 'b':1, 'c':22}
@@ -328,34 +349,31 @@ Per fare questo, prima dobbiamo creare un elenco di tuple in cui ogni tupla è `
 ...     l.append( (val, key) )
 ...
 >>> l
-[(10, 'a'), (22, 'c'), (1, 'b')]
+[(10, 'a'), (1, 'b'), (22, 'c')]
 >>> l.sort(reverse=True)
 >>> l
 [(22, 'c'), (10, 'a'), (1, 'b')]
 >>>
 ~~~~
 
-Costruendo attentamente l'elenco di tuple in modo da avere il valore come primo elemento di ogni tupla possiamo ordinare l'elenco di tuple in base al valore.
+Costruendo con cura la lista di tuple in modo che il valore sia il primo elemento di ogni tupla, possiamo ordinarla e stampare il contenuto del dizionario ordinato per valore.
 
 Le parole più comuni
 ---------------------
 
 \index{Romeo e Giulietta}
 
-Torniamo al testo di *Romeo e Giulietta* Atto 2 - Scena 2: in questo modo possiamo implementare il nostro programma per utilizzare questa tecnica per visualizzare le dieci parole più comuni contenute nel testo:
+Tornando al nostro esempio ricorrente, il testo di *Romeo e Giulietta*, atto II, scena II, possiamo ampliare il programma e usare questa tecnica per stampare le dieci parole più comuni del testo, come segue:
 
-\VerbatimInput{../code3/count3.py}
-\begin{trinketfiles}
-../code3/romeo-full.txt
-\end{trinketfiles}
+\VerbatimInput{../code3/count3.py} 
 
-La prima parte del programma, quella che analizza il file e produce il dizionario che associa ogni parola al numero di volte che viene ripetuta nel testo, è rimasta invariata. Ora, piuttosto che visualizzare semplicemente i "conteggi" e terminare il programma, costruiamo un elenco di tuple "(val, key)" che poi ordineremo in ordine inverso.
+La prima parte del programma non è cambiata: legge il file e calcola il dizionario che fa corrispondere ogni parola al suo conteggio nel documento. Ma invece di stampare semplicemente `counts` e terminare il programma, costruiamo una lista di tuple `(val, key)` e poi la ordiniamo in senso inverso.
 
-Dato che il valore è a sinistra, verrà utilizzato per i confronti. Se è presente più di una tupla con lo stesso valore, verrà esaminato il secondo elemento (la chiave), in altre parole le tuple con lo stesso valore verranno ordinate in ordine alfabetico della chiave.
+Poiché il valore viene per primo, sarà usato per i confronti. Se c'è più di una tupla con lo stesso valore, verrà esaminato il secondo elemento (la chiave), quindi le tuple con lo stesso valore saranno ordinate ulteriormente secondo l'ordine alfabetico inverso della chiave.
 
-Alla fine scriviamo un bel ciclo `for` che esegue un'iterazione di assegnazione multipla e visualizza le dieci parole più comuni ripetendo una parte dell'elenco (`lst[:10]`).
+Alla fine scriviamo un bel ciclo `for` che esegue un'iterazione con assegnazione multipla e stampa le dieci parole più comuni scorrendo una slice della lista (`lst[:10]`).
 
-Ora l'output sembra finalmente quello che vorremmo per la nostra analisi della frequenza delle parole.
+Così ora l'output ha finalmente l'aspetto che vogliamo per la nostra analisi della frequenza delle parole.
 
 ~~~~
 61 i
@@ -370,176 +388,158 @@ Ora l'output sembra finalmente quello che vorremmo per la nostra analisi della f
 24 thee
 ~~~~
 
-Il fatto che questa complessa analisi dei dati possa essere eseguita con un programma Python di 19 righe di facile comprensione è una delle ragioni per cui Python è un buon candidato quale linguaggio per l'esplorazione delle informazioni.
+Il fatto che questa complessa analisi del testo e dei dati si possa fare con un programma Python di 19 righe, facile da capire, è uno dei motivi per cui Python è una buona scelta come linguaggio per esplorare le informazioni.
 
-Usare tuple come chiavi nei dizionari
+Usare le tuple come chiavi nei dizionari
 ------------------------------------
 
-\index{tuple!come chiave in un dizionario}
+\index{tupla!come chiave in un dizionario}
 \index{hashable}
 
-dato che le tuple sono *hashabili*, a differenza degli elenchi, se vogliamo creare una chiave *composta* da usare in un dizionario dobbiamo utilizzare una tupla.
+Poiché le tuple sono *hashable* e le liste no, se vogliamo creare una chiave *composta* per un dizionario dobbiamo usare come chiave una tupla.
 
-Abbiamo bisogno di una chiave composta per creare una rubrica telefonica che associ le coppie cognome/nome a numeri di telefono. Supponendo di aver definito le variabili `last`, `first` e `number`, potremmo scrivere un'istruzione di assegnazione del dizionario come la seguente:
+Avremmo a che fare con una chiave composta se volessimo creare una rubrica telefonica che fa corrispondere coppie cognome-nome a numeri di telefono. Supponendo di aver definito le variabili `last`, `first` e `number`, potremmo scrivere un'istruzione di assegnazione al dizionario come segue:
 
 ~~~~ {.python}
 directory[last,first] = number
 ~~~~
 
-L'espressione tra parentesi quadre è una tupla. Potremmo usare l'assegnazione della tupla in un ciclo `for` per scorrere questo dizionario.
-\index{tuple!in brackets}
+L'espressione tra parentesi quadre è una tupla. Potremmo usare l'assegnazione di tupla in un ciclo `for` per scorrere questo dizionario.
+
+\index{tupla!tra parentesi quadre}
 
 ~~~~ {.python}
 for last, first in directory:
     print(first, last, directory[last,first])
 ~~~~
 
-Questo ciclo scorre le chiavi in `directory`, che in realtà sono tuple. Assegna poi gli elementi di ciascuna tupla alle variabili `last` e `first`, infine visualizza il nome e il numero di telefono corrispondente.
+Questo ciclo scorre le chiavi di `directory`, che sono tuple. Assegna gli elementi di ogni tupla a `last` e `first`, poi stampa il nome e il numero di telefono corrispondente.
 
-Sequenze: stringhe, elenchi e tuple - Oh cavolo!
+Sequenze: stringhe, liste e tuple - Oh cavolo!
 --------------------------------------------
 
 \index{sequenza}
 
-Ci siamo concentrati su elenchi di tuple, ma quasi tutti gli esempi in questo capitolo funzionano anche con elenchi di elenchi, tuple di tuple e tuple di elenchi. Per evitare di elencare le possibili combinazioni a volte è più semplice parlare di sequenze di sequenze.
+Mi sono concentrato sulle liste di tuple, ma quasi tutti gli esempi di questo capitolo funzionano anche con liste di liste, tuple di tuple e tuple di liste. Per evitare di elencare le combinazioni possibili, a volte è più semplice parlare di sequenze di sequenze.
 
-In molti casi, i diversi tipi di sequenze (stringhe, elenchi e tuple) possono essere utilizzati in modo intercambiabile. Quindi come e perché sceglierne uno rispetto agli altri?
+In molti contesti i diversi tipi di sequenze (stringhe, liste e tuple) possono essere usati in modo intercambiabile. Allora come e perché ne scegli uno invece degli altri?
 
 \index{stringa}
-\index{elenco}
+\index{lista}
 \index{tupla}
 \index{mutabilità}
-\index{immutabile}
+\index{immutabilità}
 
-Ovviamente, le stringhe sono più limitate di altre sequenze perché gli elementi devono essere caratteri, per di più immutabili. Se hai bisogno della possibilità di cambiare i caratteri in una stringa (invece di crearne una nuova), potresti piuttosto usare un elenco di caratteri.
+Per cominciare dall'ovvio, le stringhe sono più limitate delle altre sequenze perché gli elementi devono essere caratteri. Sono anche immutabili. Se ti serve poter cambiare i caratteri di una stringa (invece di creare una nuova stringa), ti conviene usare piuttosto una lista di caratteri.
 
-Gli elenchi sono usati più frequentemente delle tuple soprattutto perché sono modificabili. Ma ci sono alcuni casi in cui sono preferibili le tuple:
+Le liste sono più comuni delle tuple, soprattutto perché sono mutabili. Ma ci sono alcuni casi in cui potresti preferire le tuple:
 
-1.  In alcuni contesti, come in un'istruzione `return`, è sintatticamente più semplice creare una tupla anziché un elenco. In altri contesti potrebbe essere preferibile un elenco.
-2.   Se devi utilizzare una sequenza come chiave di un dizionario, è necessario utilizzare un tipo immutabile le tuple o le stringhe.
-3.   Se devi passare una sequenza come argomento di una funzione, l'utilizzo di tuple riduce le possibilità di comportamenti imprevisti dovuti agli alias.
+1.  In alcuni contesti, come un'istruzione `return`, è sintatticamente più semplice creare una tupla che una lista. In altri contesti potresti preferire una lista.
 
-Poiché le tuple sono immutabili, non sono disponibili metodi come `sort` e `reverse`, che possono modificare elenchi esistenti. Comunque Python ti mette a disposizione le funzioni integrate `sorted` e `reversed`, che accettano qualsiasi sequenza come parametro e restituiscono una nuova sequenza composta dagli stessi elementi ordinati diversamente.
+2.  Se vuoi usare una sequenza come chiave di un dizionario, devi usare un tipo immutabile come una tupla o una stringa.
 
-\index{funzione ordinamento}
+3.  Se passi una sequenza come argomento a una funzione, usare le tuple riduce la possibilità di comportamenti inattesi dovuti all'aliasing.
+
+Poiché le tuple sono immutabili, non forniscono metodi come `sort` e `reverse`, che modificano liste esistenti. Python però fornisce le funzioni built-in `sorted` e `reversed`, che accettano qualsiasi sequenza come parametro e restituiscono una nuova sequenza con gli stessi elementi in un ordine diverso.
+
+\index{funzione sorted}
 \index{funzione!sorted}
-\index{funzione inversa}
+\index{funzione reversed}
 \index{funzione!reversed}
+
+Comprensione di lista
+------------------
+
+A volte vuoi creare una sequenza usando i dati di un'altra sequenza. Puoi farlo scrivendo un ciclo `for` e aggiungendo un elemento alla volta. Ad esempio, se volessi convertire una lista di stringhe -- ognuna delle quali contiene delle cifre -- in numeri da sommare, scriveresti:
+
+~~~~ {.python}
+list_of_ints_in_strings = ['42', '65', '12']
+list_of_ints = []
+for x in list_of_ints_in_strings:
+    list_of_ints.append(int(x))
+
+print(sum(list_of_ints))
+~~~~
+
+Con la *comprensione di lista* (list comprehension), il codice qui sopra si può scrivere in modo più compatto:
+
+~~~~ {.python}
+list_of_ints_in_strings = ['42', '65', '12']
+list_of_ints = [ int(x) for x in list_of_ints_in_strings ]
+print(sum(list_of_ints))
+~~~~
+
+\index{comprensione di lista}
 
 Debug
 ---------
 
-\index{debugging}
-\index{struttura dei dati}
+\index{debug}
+\index{struttura dati}
 \index{errore di forma}
-\index{error!shape}
+\index{errore!forma}
 
-Elenchi, dizionari e tuple sono conosciuti genericamente come *strutture di dati*. In questo capitolo abbiamo iniziato ad esaminare strutture di dati composte, come elenchi di tuple o dizionari che contengono tuple come chiavi ed elenchi come valori. Le strutture di dati composti sono utili ma sono soggette a ciò che chiamiamo *errori di formato*: errori, cioè, causati dal fatto che una struttura di dati è di tipo, dimensione o struttura sbagliati. Capita che mentre scrivi codice ti possa dimenticare del formato dei dati e possa introdurre un errore.
-
-Ad esempio, un programma che si aspetta un elenco contenente un numero intero e tu gli passi un intero puro e semplice (non incluso in un elenco), ti darà errore.
-
-Quando esegui il debug di un programma, specialmente se stai lavorando su un bug particolarmente ostico, ci sono quattro cose da provare:
-
-**lettura**
-: esamina il tuo codice, rileggilo a te stesso e controlla che faccia quello che volevi facesse.
-
-**esecuzione**
-: sperimenta apportando modifiche e eseguendo versioni diverse. Spesso se indichi la cosa giusta nel posto giusto del programma, il problema diventa ovvio. A volte dovrai passare un po' di tempo per costruire un'impalcatura (scaffolding).
-
-**riflessione**: prenditi un po' di tempo per pensare di che tipo di errore parliamo: sintassi, runtime, semantica? Quali informazioni puoi ottenere dai messaggi di errore o dall'output del programma? Che tipo di errore potrebbe causare il problema che stai osservando? Cosa hai cambiato per ultimo, prima che apparisse il problema?
-
-**ritirata**
-: a volte la cosa migliore da fare è tornare indietro, annullare le modifiche recenti, fino a quando non torni a un programma funzionante e che comprendi, da cui iniziare la ricostruzione.
-
-Gli sviluppatori principianti a volte rimangono bloccati in una di queste attività, dimenticando le altre. Ognuna di queste attività ha il suo modo di portarti al disastro.
-
-\index{errore tipografico}
-
-Ad esempio, leggere il codice potrebbe essere d'aiuto se il problema è un errore tipografico, ma non serve se il problema è un errore concettuale. Se non capisci cosa fa esattamente il tuo programma, puoi leggerlo 100 volte e non vedere mai l'errore, perché l'errore è nella tua testa.
-
-\index{debugging sperimentale}
-
-Fare esperimenti può essere d'aiuto, specialmente se si eseguono test semplici e circoscritti. Ma se fai esperimenti senza pensare o leggere il tuo codice, potresti cadere in uno schema che chiamo **"programmazione per mezzo di una passeggiata aleatoria"** che consiste nel processo di apportare modifiche casuali fino a quando il programma non fa la cosa giusta. Inutile dire che questo tipo di attività può richiedere molto tempo.
-
-\index{random walk programming}
-\index{development plan!random walk programming}
-
-Devi trovare il tempo per pensare. Il debug è come una scienza sperimentale. Dovresti almeno formulare un'ipotesi su quale sia il problema. Se ci sono due o più possibilità, prova a pensare a un test che ne elimini una.
-
-Prendersi una pausa aiuta a pensare, proprio come parlarne. Se spieghi il problema a qualcun altro (o anche a te stesso), spesso capita di trovare la risposta prima di finire la domanda.
-
-Anche le migliori tecniche di debug falliranno se ci sono troppi errori o se il codice che stai cercando di risolvere è troppo grande e complesso. A volte l'opzione migliore è ritirarsi, semplificando il programma fino ad arrivare a qualcosa che funziona e che riesci a capire.
-
-I programmatori principianti sono spesso riluttanti a ritirarsi perché non sopportano di eliminare una riga di codice (anche se è sbagliata). Se ti fa sentire meglio, copia il tuo programma in un altro file prima di iniziare a ridurlo a pezzi, sarà poi possibile di nuovo rimettere insieme i pezzi un po' alla volta.
-
-Per trovare e correggere un bug particolarmente ostico occorre leggere, correre, riflettere e talvolta ritirarsi. Se rimani impantanato in una di queste attività, prova a passare alle altre.
+Liste, dizionari e tuple sono chiamati genericamente *strutture dati*; in questo capitolo cominciamo a vedere strutture dati composte, come liste di tuple e dizionari che contengono tuple come chiavi e liste come valori. Le strutture dati composte sono utili, ma sono soggette a quelli che io chiamo *errori di forma* (shape error), cioè errori causati da una struttura dati che ha il tipo, la dimensione o la composizione sbagliati; oppure magari scrivi del codice, dimentichi la forma dei dati e introduci un errore. Ad esempio, se ti aspetti una lista con un solo intero e io ti do un semplice intero (non dentro una lista), non funzionerà.
 
 Glossario
 --------
-**Comparabile**
-: Un tipo di dato di cui è possibile controllare il valore per vedere se è maggiore, minore o uguale a un altro dello stesso tipo. I tipi che sono comparabili possono essere messi in un elenco e ordinati.
-\index{comparabile}
 
-**Struttura di dati**
-: Una raccolta di valori correlati, spesso organizzati in elenchi, dizionari, tuple, ecc.
-\index{struttura dei dati}
+**Assegnazione di tupla**
+: Un'assegnazione con una sequenza sul lato destro e una tupla di variabili sul lato sinistro. Il lato destro viene valutato e poi i suoi elementi vengono assegnati alle variabili sul lato sinistro.
+\index{assegnazione di tupla}
+\index{assegnazione!tupla}
+
+**Confrontabile**
+: Relativo a un tipo in cui si può controllare se un valore è maggiore o minore di un altro valore dello stesso tipo, o uguale a esso. I tipi confrontabili possono essere messi in una lista e ordinati.
+\index{confrontabile}
 
 **DSU**
-: Abbreviazione di "decorare-ordinare-rimuovere la decorazione", un modello che comporta la creazione di un elenco di tuple, il successivo ordinamento e l'estrazione parziale del risultato.
-\index{DSU pattern}
+: L'abbreviazione di *decorate-sort-undecorate* (decorare, ordinare, togliere la decorazione), uno schema che consiste nel costruire una lista di tuple, ordinarla ed estrarre una parte del risultato.
+\index{schema DSU}
 
-**Gather**
-: L'operazione di assemblaggio di una tupla di argomenti a lunghezza variabile.
-\index{raccogliere}
-
-**Hashabile**
-: Un tipo di dato a cui è applicabile una funzione di hash. I tipi immutabili come gli interi, virgola mobile e stringhe sono hashabili, mentre quelli mutabili come gli elenchi e i dizionari non lo sono.
-\index{hashable}
-
-**Scatter**
-: L'operazione di trattare una sequenza come un elenco di argomenti.
-\index{scatter}
-
-**Formato (di una struttura dati)**
-: Un riepilogo del tipo, delle dimensioni e della composizione di una struttura di dati.
+**Forma (di una struttura dati)**
+: Un riepilogo del tipo, della dimensione e della composizione di una struttura dati.
 \index{forma}
 
+**Hashable**
+: Relativo a un tipo che ha una funzione hash. I tipi immutabili come gli interi, i numeri in virgola mobile e le stringhe sono hashable; i tipi mutabili come le liste e i dizionari non lo sono.
+\index{hashable}
+
 **Singleton**
-: Un elenco (o altra sequenza) composto da un singolo elemento.
+: Una lista (o un'altra sequenza) con un solo elemento.
 \index{singleton}
+
+**Struttura dati**
+: Una collezione di valori correlati, spesso organizzati in liste, dizionari, tuple, ecc.
+\index{struttura dati}
 
 **Tupla**
 : Una sequenza immutabile di elementi.
 \index{tupla}
 
-**Assegnazione di tupla**
-: Una assegnazione con una sequenza sul lato destro e una tupla di variabili sul lato sinistro. Il lato destro viene valutato e quindi i suoi elementi vengono assegnati alle variabili di sinistra.
-\index{assegnazione tuple}
-\index{assegnazione!tupla}
-
 Esercizi
 ---------
 
-**Esercizio 1:** Rivedi uno degli script precedenti nel modo seguente: leggi e analizza le righe contenenti "From" ed estrai gli indirizzi dalla riga. Conta il numero di messaggi provenienti da ogni persona usando un dizionario.
-Dopo aver letto tutti i dati, visualizza la persona con il maggior numero di occorrenze creando un elenco di tuple (count, email) dal dizionario. Quindi ordina l'elenco in ordine inverso e visualizza la persona che ha il maggior numero di occorrenze.
+**Esercizio 1:** Rivedi un programma precedente come segue: leggi e analizza le righe `"From "` ed estraine gli indirizzi. Conta il numero di messaggi di ogni persona usando un dizionario.
+
+Dopo aver letto tutti i dati, stampa la persona con più commit creando dal dizionario una lista di tuple `(count, email)`. Poi ordina la lista in senso inverso e stampa la persona che ha più commit.
 
 ~~~~
-Esempio di riga:
-From stephen.marquard@uct.ac.za Sat 5 Jan 09:14:16 2008
-Inserire un nome per il file: mbox-short.txt
+Riga di esempio:
+From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
+
+Inserisci il nome del file: mbox-short.txt
 cwen@iupui.edu 5
 
-Immettere un nome file: mbox.txt
+Inserisci il nome del file: mbox.txt
 zqian@umich.edu 195
 ~~~~
 
-**Esercizio 2:** Questo programma conta la distribuzione delle ore del giorno in cui è stato spedito ciascuno dei messaggi. Puoi estrarre l'ora dalla riga "From" trovando la stringa dell'orario e quindi suddividendo quella stringa usando il carattere dei due punti. Dopo aver registrato i conteggi per ogni timestamp, visualizzali, uno per riga, ordinandoli in base all'ora come mostrato di seguito.
-
-Esempio di esecuzione:
+**Esercizio 2:** Questo programma conta la distribuzione dei messaggi per ora del giorno. Puoi estrarre l'ora dalla riga `"From "` trovando la stringa dell'orario e poi dividendo quella stringa in parti con il carattere dei due punti. Dopo aver accumulato i conteggi per ogni ora, stampali, uno per riga, ordinati per ora, come mostrato qui sotto.
 
 ~~~~
 python timeofday.py
-Enter a file name: mbox-short.txt
+Inserisci il nome del file: mbox-short.txt
 04 3
 06 1
 07 1
@@ -554,8 +554,97 @@ Enter a file name: mbox-short.txt
 19 1
 ~~~~
 
-**Esercizio 3:** Scrivi un programma che legga un file e visualizzi *le lettere* in ordine di frequenza decrescente. Il tuo programma dovrebbe convertire tutti gli input in lettere minuscole e contare solo le lettere dalla a alla z. Il programma non dovrebbe contare spazi, cifre, segni di punteggiatura o altro oltre alle lettere dalla a alla z. Trova esempi di testo in diverse lingue e scopri come varia la frequenza delle lettere in base alla lingua in esame. Confronta i risultati con le tabelle presenti in
-[wikipedia.org/wiki/Letter\_frequencies](wikipedia.org/wiki/Letter_frequencies).
+**Esercizio 3:** Scrivi un programma che legga un file e stampi le *lettere* in ordine decrescente di frequenza.
 
-\index{frequenza della lettera}
+Il programma dovrebbe convertire tutto l'input in minuscolo e contare solo le lettere a-z. Non dovrebbe contare spazi, cifre, segni di punteggiatura o qualsiasi cosa diversa dalle lettere a-z. Trova campioni di testo in diverse lingue e guarda come varia la frequenza delle lettere da una lingua all'altra. Confronta i risultati con le tabelle su <https://wikipedia.org/wiki/Letter_frequencies>.
+
+\index{frequenza delle lettere}
 \index{frequenza!lettera}
+
+Facciamolo assieme
+------------------
+
+**Obiettivo:** Alla fine di questo esercizio avrai scritto una funzione che restituisce due valori insieme, dentro una tupla. Poi assegnerai i due valori a due variabili con un'assegnazione di tupla.
+
+**Passaggi:**
+
+1.  Crea un file chiamato `voti.py`.
+
+2.  Definisci una funzione `min_and_max(numbers)` che restituisca `min(numbers), max(numbers)`. I due valori sono separati da una virgola, quindi Python li mette insieme in una tupla, come in `t = 'a', 'b', 'c', 'd', 'e'` all'inizio di questo capitolo.
+
+3.  Crea una lista `grades`, ad esempio `[7, 9, 6, 8, 10, 5]`.
+
+4.  Chiama la funzione e assegna il risultato a due variabili con un'assegnazione di tupla: `smallest, largest = min_and_max(grades)`.
+
+5.  Stampa le due variabili, ognuna su una riga.
+
+6.  Chiama di nuovo la funzione, questa volta senza assegnare il risultato a due variabili, e stampa la tupla intera.
+
+7.  Esegui il programma con `python voti.py` (su Linux e macOS spesso `python3 voti.py`).
+
+**Il programma finito:**
+
+~~~~ {.python}
+def min_and_max(numbers):
+    return min(numbers), max(numbers)
+
+grades = [7, 9, 6, 8, 10, 5]
+
+smallest, largest = min_and_max(grades)
+print('Voto più basso:', smallest)
+print('Voto più alto:', largest)
+print('Coppia completa:', min_and_max(grades))
+~~~~
+
+Quando lo esegui, stampa:
+
+~~~~
+$ python voti.py
+Voto più basso: 5
+Voto più alto: 10
+Coppia completa: (5, 10)
+~~~~
+
+Nell'ultima riga `print` stampa la tupla così com'è, tra parentesi tonde.
+
+Prova da solo
+-------------
+
+**Consegna:** Hai una lista di tuple `(name, score)`:
+
+~~~~ {.python}
+scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]
+~~~~
+
+Scrivi un programma che ordini i concorrenti dal punteggio più alto al più basso, stampi la classifica e poi il nome del primo classificato. Ricorda che `sort` confronta le tuple a partire dal primo elemento: costruisci una nuova lista di tuple con il punteggio al primo posto, `(score, name)`, come nella sezione "Assegnazione multipla con i dizionari", e ordinala con `reverse=True`.
+
+**Una possibile soluzione:**
+
+~~~~ {.python}
+scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]
+
+ranking = list()
+for name, score in scores:
+    ranking.append((score, name))
+
+ranking.sort(reverse=True)
+
+print('Classifica:')
+for score, name in ranking:
+    print(name, '->', score)
+
+print('Primo classificato:', ranking[0][1])
+~~~~
+
+Se salvi il programma in `classifica.py` e lo esegui, stampa:
+
+~~~~
+$ python classifica.py
+Classifica:
+Marco -> 95
+Gaia -> 82
+Marta -> 78
+Primo classificato: Marco
+~~~~
+
+Dopo l'ordinamento ogni tupla è `(score, name)`, quindi il nome del primo classificato è `ranking[0][1]`: il secondo elemento della prima tupla.

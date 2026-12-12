@@ -1,15 +1,15 @@
-fname = input('Enter the file name: ')
+fname = input('Inserisci il nome del file: ')
 if fname == 'na na boo boo':
-    print('NA NA BOO BOO TO YOU - You have been punkd!')
+    print('GNE GNE GNE - Ci sei cascato!')
     exit()
 
 try:
     fhand = open(fname)
 except:
-    print('File cannot be opened:', fname)
+    print('Impossibile aprire il file:', fname)
     exit()
 count = 0
 for line in fhand:
     if line.startswith('Subject:'):
         count = count + 1
-print('There were', count, 'subject lines in', fname)
+print('Ci sono', count, "righe 'Subject' in", fname)

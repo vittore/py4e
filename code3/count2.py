@@ -1,16 +1,17 @@
 import string
 
-fname = input('Enter the file name: ')
+fname = input('Inserisci il nome del file: ')
 try:
     fhand = open(fname)
 except:
-    print('File cannot be opened:', fname)
+    print('Impossibile aprire il file:', fname)
     exit()
 
 counts = dict()
 for line in fhand:
     line = line.rstrip()
-    line = line.translate(line.maketrans('', '', string.punctuation))
+    # First two parameters are empty strings
+    line = line.translate(line.maketrans("", "", string.punctuation))
     line = line.lower()
     words = line.split()
     for word in words:

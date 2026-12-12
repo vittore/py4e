@@ -3,72 +3,79 @@ Dizionari
 ============
 
 \index{dizionario}
-\index{dizionario}
 
 \index{tipo!dict}
 \index{chiave}
 \index{coppia chiave-valore}
 \index{indice}
 
+Un *dizionario* è come una lista, ma più generale. In una lista gli indici devono essere numeri interi; in un dizionario possono essere di (quasi) qualsiasi tipo.
 
-Un *dizionario* è come un elenco, ma più generico: in un elenco gli indici di posizione devono essere numeri interi; in un dizionario gli indici possono essere (più o meno) di qualsiasi tipo. Puoi pensare a un dizionario come una correlazione tra un insieme di indici (chiamati *chiavi*) e un insieme di valori.
-Ogni chiave viene associata ad un valore. Questa associazione è chiamata *coppia chiave-valore* o talvolta *elemento*.  
-Ad esempio, costruiremo un dizionario che associ parole inglesi e spagnole dove, quindi, le chiavi e i valori saranno tutte stringhe.  
-Puoi creare un dizionario vuoto tramite la funzione `dict`. Poiché `dict` è il nome di una funzione integrata, dovresti evitare di usarlo come nome di variabile.
+Puoi pensare a un dizionario come a una mappatura tra un insieme di indici (chiamati *chiavi*) e un insieme di valori. Ogni chiave corrisponde a un valore. L'associazione tra una chiave e un valore è chiamata *coppia chiave-valore* o, a volte, *elemento*.
+
+Come esempio costruiremo un dizionario che fa corrispondere parole inglesi a parole spagnole, quindi le chiavi e i valori sono tutti stringhe.
+
+La funzione `dict` crea un nuovo dizionario senza elementi. Poiché `dict` è il nome di una funzione built-in, dovresti evitare di usarlo come nome di variabile.
 
 \index{funzione dict}
 \index{funzione!dict}
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> eng2sp = dict()
 >>> print(eng2sp)
 {}
 ~~~~
 
-Le parentesi graffe `{}`, rappresentano un dizionario vuoto. Per aggiungere elementi al dizionario, puoi usare le parentesi quadre:
+Le parentesi graffe, `{}`, rappresentano un dizionario vuoto. Per aggiungere elementi al dizionario puoi usare le parentesi quadre:
 
-\index{parentesi ondulata}
-\index{parentesi ondulata}
+\index{parentesi graffa}
+\index{parentesi!graffa}
 
 ~~~~ {.python}
 >>> eng2sp['one'] = 'uno'
 ~~~~
 
-Questa linea crea un oggetto che associa la chiave "one" al valore "uno". Se visualizzi nuovamente il dizionario, vedrai una coppia chiave-valore con due punti tra la chiave e il valore:
+Questa riga crea un elemento che fa corrispondere la chiave `'one'` al valore `'uno'`. Se stampiamo di nuovo il dizionario, vediamo una coppia chiave-valore con i due punti tra la chiave e il valore:
 
 ~~~~ {.python}
 >>> print(eng2sp)
 {'one': 'uno'}
 ~~~~
 
-Questo formato di output è anche un formato di input. Ad esempio, puoi creare un nuovo dizionario con tre elementi. Ma se visualizzi `eng2sp`, potresti rimanere sorpreso:
+Questo formato di output è anche un formato di input. Ad esempio, puoi creare un nuovo dizionario con tre elementi.
 
 ~~~~ {.python}
 >>> eng2sp = {'one': 'uno', 'two': 'dos', 'three': 'tres'}
 >>> print(eng2sp)
-{'one': 'uno', 'three': 'tres', 'two': 'dos'}
+{'one': 'uno', 'two': 'dos', 'three': 'tres'}
 ~~~~
 
-L'ordine delle coppie chiave-valore non è lo stesso. Se digiti lo stesso esempio sul tuo computer, potresti ottenere un risultato ancora diverso. In generale, l'ordine degli elementi in un dizionario è imprevedibile.
+Da Python 3.7 l'ordine delle coppie chiave-valore è quello in cui sono state inserite, cioè i dizionari ora sono strutture ordinate.
 
-Ma questo non è un problema perché gli elementi di un dizionario non sono mai indicizzati con indici interi. Invece, vanno usate le chiavi per cercare i valori corrispondenti:
+Ma questo non conta poi molto, perché gli elementi di un dizionario non sono mai indicizzati con indici interi. Usi invece le chiavi per cercare i valori corrispondenti:
 
 ~~~~ {.python}
 >>> print(eng2sp['two'])
-'dos'
+dos
 ~~~~
 
-La chiave `'two'` si associa sempre al valore "dos" in modo che l'ordine degli oggetti non abbia importanza. Se provi a visualizzare una chiave non presente nel dizionario, otterrai un'eccezione:
+La chiave `'two'` corrisponde sempre al valore `'dos'`, quindi l'ordine degli elementi non conta.
+
+Se la chiave non è nel dizionario, ottieni un'eccezione:
 
 \index{eccezione!KeyError}
 \index{KeyError}
 
 ~~~~ {.python}
 >>> print(eng2sp['four'])
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+    print(eng2sp['four'])
+          ~~~~~~^^^^^^^^
 KeyError: 'four'
 ~~~~
 
-La funzione `len` può essere utilizzata sui dizionari: restituisce il numero di coppie chiave-valore:
+La funzione `len` si applica ai dizionari; restituisce il numero di coppie chiave-valore:
 
 \index{funzione len}
 \index{funzione!len}
@@ -78,9 +85,9 @@ La funzione `len` può essere utilizzata sui dizionari: restituisce il numero di
 3
 ~~~~
 
-L'operatore `in` lavora sui dizionari: ti dice se quello che cerchi risulta essere una *chiave* del dizionario (non è sufficiente che risulti come un valore).
+L'operatore `in` funziona sui dizionari; ti dice se qualcosa compare come *chiave* nel dizionario (comparire come valore non basta).
 
-\index{membership!dictionary}
+\index{appartenenza!dizionario}
 \index{operatore in}
 \index{operatore!in}
 
@@ -91,10 +98,10 @@ True
 False
 ~~~~
 
-Per vedere se qualcosa risulta come valore in un dizionario, puoi usare il metodo `values`, che restituisce i valori come un elenco e successivamente l'operatore `in`:
+Per vedere se qualcosa compare come valore in un dizionario, puoi usare il metodo `values`, che restituisce i valori sotto forma di un tipo che si può convertire in una lista, e poi usare l'operatore `in`:
 
 \index{metodo values}
-\index{metodo!valori}
+\index{metodo!values}
 
 ~~~~ {.python}
 >>> vals = list(eng2sp.values())
@@ -102,43 +109,40 @@ Per vedere se qualcosa risulta come valore in un dizionario, puoi usare il metod
 True
 ~~~~
 
-L'operatore `in` utilizza algoritmi diversi per elenchi e dizionari. Per gli elenchi, utilizza un algoritmo di ricerca lineare. Man mano che l'elenco si allunga, il tempo di ricerca si allunga in proporzione diretta alla dimensione dello stesso. Per i dizionari Python utilizza un algoritmo chiamato *tabella degli hash* che ha una proprietà notevole: l'operatore `in` richiede circa la stessa quantità di tempo indipendentemente dal numero di elementi presenti in un dizionario. Non ti spiegherò perché le funzioni di hash siano così magiche, ma puoi ottenere ulteriori informazioni da
-[wikipedia.org/wiki/Hash\_table](wikipedia.org/wiki/Hash_table).
+L'operatore `in` usa algoritmi diversi per le liste e per i dizionari. Per le liste usa un algoritmo di ricerca lineare. Man mano che la lista si allunga, il tempo di ricerca cresce in modo direttamente proporzionale alla lunghezza della lista. Per i dizionari, Python usa un algoritmo chiamato *tabella hash* (hash table), che ha una proprietà notevole: l'operatore `in` impiega circa lo stesso tempo, non importa quanti elementi ci siano in un dizionario. Non spiegherò perché le funzioni hash sono così magiche, ma puoi saperne di più su [wikipedia.org/wiki/Hash\_table](https://wikipedia.org/wiki/Hash_table).^[Se vuoi davvero saperne di più sulle tabelle hash, c'è un corso su https://www.cc4e.com che esamina come il linguaggio di programmazione C implementa un dizionario Python.]
 
 \index{tabella hash}
+\index{appartenenza a un insieme}
+\index{appartenenza!insieme}
 
-**Esercizio 1:**
+**Esercizio 1:** Scarica una copia del file
 
-Scarica una copia del file:
 [www.py4e.com/code3/words.txt](http://www.py4e.com/code3/words.txt)
 
-\index{set membership}
-\index{membership!set}
+Scrivi un programma che legga le parole di `words.txt` e le memorizzi come chiavi in un dizionario. Non importa quali siano i valori. Poi puoi usare l'operatore `in` come modo rapido per controllare se una stringa è nel dizionario.
 
-Scrivi un programma che legga le parole in `words.txt` e le memorizzi come chiavi in un dizionario. Non importa quali siano i valori. Quindi puoi usare l'operatore `in` per verificare rapidamente se una stringa è contenuta nel dizionario.   
-
-Dizionario come insieme di contatori
+Il dizionario come insieme di contatori
 -------------------------------
 
 \index{contatore}
 
-Supponiamo di avere una stringa di cui vuoi contare quante volte appaia ogni lettera. Ci sono diversi modi per farlo:
+Supponi di ricevere una stringa e di voler contare quante volte compare ogni lettera. Potresti farlo in diversi modi:
 
-1.   Potresti creare 26 variabili, una per ogni lettera dell'alfabeto. Quindi potresti scorrere la stringa e, per ogni carattere, incrementare il contatore corrispondente probabilmente usando una condizione concatenata.
+1.  Potresti creare 26 variabili, una per ogni lettera dell'alfabeto. Poi potresti scorrere la stringa e, per ogni carattere, incrementare il contatore corrispondente, probabilmente usando una condizione concatenata.
 
-2.   Potresti creare una lista con 26 elementi per poi convertire ciascuno in un numero (utilizzando la funzione `ord`), infine utilizzare il numero come indice nell'elenco e incrementare il contatore appropriato.
+2.  Potresti creare una lista con 26 elementi. Poi potresti convertire ogni carattere in un numero (usando la funzione built-in `ord`), usare il numero come indice nella lista e incrementare il contatore appropriato.
 
-3.   Potresti creare un dizionario con caratteri come chiavi e contatori come valori corrispondenti. La prima volta che trovi un nuovo carattere, dovrai aggiungere un elemento al dizionario. Successivamente, dovresti incrementare il valore di un elemento esistente.
+3.  Potresti creare un dizionario con i caratteri come chiavi e i contatori come valori corrispondenti. La prima volta che vedi un carattere, aggiungeresti un elemento al dizionario. In seguito incrementeresti il valore di un elemento esistente.
 
-Ognuna di queste opzioni esegue lo stesso calcolo, ma ognuna di esse lo implementa in un modo diverso.
+Ognuna di queste opzioni esegue lo stesso calcolo, ma ognuna lo implementa in modo diverso.
 
 \index{implementazione}
 
-Un'*implementazione* è un modo di eseguire un calcolo; alcune sono migliori di altre. Ad esempio, un vantaggio dell'adozione di un dizionario è che non dobbiamo sapere in anticipo quali lettere saranno presenti nella stringa ma dobbiamo solo far spazio per quelle che appariranno.
+Un'*implementazione* è un modo di eseguire un calcolo; alcune implementazioni sono migliori di altre. Ad esempio, un vantaggio dell'implementazione con il dizionario è che non abbiamo bisogno di sapere in anticipo quali lettere compaiono nella stringa e dobbiamo fare spazio solo per quelle che compaiono davvero.
 
-Ecco come potrebbe apparire il codice:
+Ecco come potrebbe essere il codice:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 word = 'brontosaurus'
 d = dict()
 for c in word:
@@ -149,32 +153,30 @@ for c in word:
 print(d)
 ~~~~
 
-Stiamo in realtà calcolando un *istogramma*, che è un termine statistico per un insieme di contatori (o frequenze).
+Di fatto stiamo calcolando un *istogramma*, termine statistico che indica un insieme di contatori (o frequenze).
 
 \index{istogramma}
 \index{frequenza}
-\index{traversal}
+\index{scorrimento}
 
-Il ciclo `for` analizza la stringa: ogni volta che viene eseguito il ciclo, se il carattere contenuto nella variabile `c` non è nel dizionario, viene creato un nuovo elemento con la chiave `c` e con valore iniziale 1 (poiché abbiamo visto questa lettera una sola volta). Se `c` è già presente nel dizionario incrementiamo `d[c]`.
+Il ciclo `for` scorre la stringa. A ogni passaggio del ciclo, se `c` non è nel dizionario, creiamo un nuovo elemento con chiave `c` e valore iniziale `1` (dato che abbiamo visto questa lettera una volta). Se `c` è già nel dizionario, incrementiamo `d[c]`.
 
 \index{istogramma}
 
 Ecco l'output del programma:
 
-~~~~ {.python}
-{'a': 1, 'b': 1, 'o': 2, 'n': 1, 's': 2, 'r': 2, 'u': 2, 't': 1}
+~~~~
+{'b': 1, 'r': 2, 'o': 2, 'n': 1, 't': 1, 's': 2, 'a': 1, 'u': 2}
 ~~~~
 
-L'istogramma indica che le lettere "a" e "b" compaiono una sola volta; "o" appare due volte e così via.
+L'istogramma indica che le lettere `a` e `b` compaiono una volta; `o` compare due volte, e così via.
 
 \index{metodo get}
 \index{metodo!get}
 
-I dizionari hanno un metodo chiamato `get` che riceve una chiave e un valore predefinito. Se la chiave è presente nel dizionario, `get` restituisce il valore corrispondente, altrimenti restituisce il valore predefinito.
+I dizionari hanno un metodo chiamato `get` che accetta una chiave e un valore predefinito. Se la chiave compare nel dizionario, `get` restituisce il valore corrispondente; altrimenti restituisce il valore predefinito. Ad esempio:
 
-Per esempio:
-
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
 >>> print(counts.get('jan', 0))
 100
@@ -182,7 +184,7 @@ Per esempio:
 0
 ~~~~
 
-Possiamo usare `get` per scrivere il nostro istogramma in modo più rapido. Dato che il metodo `get` gestisce automaticamente il caso in cui una chiave non è presente in un dizionario, possiamo ridurre quattro righe ad una sola ed eliminare l'istruzione `if`.
+Possiamo usare `get` per scrivere in modo più conciso il ciclo dell'istogramma. Poiché il metodo `get` gestisce automaticamente il caso in cui una chiave non è in un dizionario, possiamo ridurre quattro righe a una ed eliminare l'istruzione `if`.
 
 ~~~~ {.python}
 word = 'brontosaurus'
@@ -192,64 +194,61 @@ for c in word:
 print(d)
 ~~~~
 
-L'uso del metodo `get` per semplificare questo ciclo di conteggio sarà un "idioma" usato molto comunemente in Python e lo vedrai molte altre volte nel resto del libro. Quindi dovresti fermarti un momento e confrontare il ciclo che utilizza l'istruzione `if` e l'operatore `in` con il ciclo che utilizza il metodo `get`. Fanno esattamente la stessa cosa, ma il secondo è più conciso.
+L'uso del metodo `get` per semplificare questo ciclo di conteggio si rivela un "idioma" molto diffuso in Python, e lo useremo molte volte nel resto del libro. Quindi dovresti fermarti un momento a confrontare il ciclo che usa l'istruzione `if` e l'operatore `in` con il ciclo che usa il metodo `get`. Fanno esattamente la stessa cosa, ma uno dei due è più conciso.
 
 \index{idioma}
 
 Dizionari e file
 ----------------------
 
-Uno degli usi più comuni di un dizionario è contare la frequenza di parole in un file di testo. Iniziamo con un semplice file tratto dal testo di *Romeo e Giulietta*.
+Uno degli usi comuni di un dizionario è contare le occorrenze delle parole in un file che contiene del testo scritto. Cominciamo con un file di parole molto semplice, preso dal testo di *Romeo e Giulietta*.
 
-Per i primi esempi utilizzeremo una versione abbreviata e semplificata del testo senza segni di punteggiatura. Successivamente lavoreremo con il testo di scena con punteggiatura inclusa.
+Per la prima serie di esempi useremo una versione abbreviata e semplificata del testo, senza punteggiatura. Più avanti lavoreremo con il testo della scena, punteggiatura compresa.
 
-~~~~
-But soft what light through yonder window breaks
-It is the east and Juliet is the sun
-Arise fair sun and kill the envious moon
-Who is already sick and pale with grief`
-~~~~
+    But soft what light through yonder window breaks
+    It is the east and Juliet is the sun
+    Arise fair sun and kill the envious moon
+    Who is already sick and pale with grief
 
-Scriveremo un programma Python per leggere le righe del file, suddividerle in un elenco di parole, quindi contare ogni parola presente utilizzando un dizionario.
+Scriveremo un programma Python che legge le righe del file, spezza ogni riga in una lista di parole, poi scorre le parole della riga e conta ogni parola usando un dizionario.
 
-\index{cicli annidati}
-\index{ciclo!inestato}
+\index{ciclo annidato}
+\index{ciclo!annidato}
 
-Vedrai che avremo bisogno di due cicli `for`. Il ciclo esterno legge ognuna delle righe del file e il ciclo interno si ripete su ciascuna delle parole presenti in quella particolare riga. Questo è un esempio dello schema chiamato *cicli annidati* in quanto uno dei cicli è il ciclo *esterno* e l'altro il ciclo *interno*. Poiché il ciclo interno esegue tutte le sue iterazioni ogni volta che il ciclo esterno effettua una singola iterazione, pensiamo come se il ciclo interno iterasse "più rapidamente" e il ciclo esterno iterasse più lentamente.
+Vedrai che abbiamo due cicli `for`. Il ciclo esterno legge le righe del file e il ciclo interno itera su ogni parola di quella riga. Questo è un esempio di uno schema chiamato *cicli annidati*, perché uno dei cicli è quello *esterno* e l'altro è quello *interno*.
+
+Poiché il ciclo interno esegue tutte le sue iterazioni ogni volta che il ciclo esterno fa una sola iterazione, consideriamo il ciclo interno come quello che itera "più velocemente" e il ciclo esterno come quello che itera più lentamente.
 
 \index{Romeo e Giulietta}
 
-La combinazione dei due cicli annidati garantisce che conteremo ogni parola di ogni riga del file in input.
+La combinazione dei due cicli annidati garantisce che conteremo ogni parola di ogni riga del file di input.
 
 \VerbatimInput{../code3/count1.py}
-\begin{trinketfiles}
-../code3/romeo.txt
-\end{trinketfiles}
 
-Quando esegui lo script, vedrai un output grezzo di tutti i conteggi in una serie di hash disordinati (il file `romeo.txt` è disponibile su
-[www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt)).
+Nell'istruzione `else` usiamo l'alternativa più compatta per incrementare una variabile. `counts[word] += 1` è equivalente a `counts[word] = counts[word] + 1`. Entrambi i modi si possono usare per cambiare di una quantità qualsiasi il valore di una variabile. Esistono alternative simili per `-=`, `*=` e `/=`.
+
+Quando eseguiamo il programma, vediamo una stampa grezza di tutti i conteggi, non in ordine alfabetico ma nell'ordine in cui le parole sono state inserite nel dizionario. (Il file `romeo.txt` è disponibile su [www.py4e.com/code3/romeo.txt](http://www.py4e.com/code3/romeo.txt).)
 
 ~~~~
 python count1.py
-Enter the file name: romeo.txt
-{'and': 3, 'envious': 1, 'already': 1, 'fair': 1,
-'is': 3, 'through': 1, 'pale': 1, 'yonder': 1,
-'what': 1, 'sun': 2, 'Who': 1, 'But': 1, 'moon': 1,
-'window': 1, 'sick': 1, 'east': 1, 'breaks': 1,
-'grief': 1, 'with': 1, 'light': 1, 'It': 1, 'Arise': 1,
-'kill': 1, 'the': 3, 'soft': 1, 'Juliet': 1}
+Inserisci il nome del file: romeo.txt
+{'But': 1, 'soft': 1, 'what': 1, 'light': 1, 'through': 1, 'yonder': 1,
+'window': 1, 'breaks': 1, 'It': 1, 'is': 3, 'the': 3, 'east': 1, 'and': 3,
+'Juliet': 1, 'sun': 2, 'Arise': 1, 'fair': 1, 'kill': 1, 'envious': 1,
+'moon': 1, 'Who': 1, 'already': 1, 'sick': 1, 'pale': 1, 'with': 1,
+'grief': 1}
 ~~~~
 
-È un po' scomodo cercare nel dizionario le parole più comuni e i loro conteggi, quindi abbiamo bisogno di aggiungere altro codice Python per ottenere un output che ci sarà più leggibile.  
+È un po' scomodo esaminare il dizionario per trovare le parole più comuni e i loro conteggi, quindi dobbiamo aggiungere altro codice Python per ottenere un output più utile.
 
 Cicli e dizionari
 ------------------------
 
-\index{dictionary!looping con}
-\index{ciclo!con dizionari}
-\index{traversal}
+\index{dizionario!nel ciclo}
+\index{ciclo!su un dizionario}
+\index{scorrimento}
 
-Quando utilizzi un dizionario come argomento in un'istruzione `for`, tutte le chiavi contenute nel dizionario verranno controllate dal ciclo. Questo ciclo visualizza ogni chiave ed il suo corrispondente valore:
+Se usi un dizionario come sequenza in un'istruzione `for`, questa scorre le chiavi del dizionario. Questo ciclo stampa ogni chiave e il valore corrispondente:
 
 ~~~~ {.python}
 counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
@@ -257,19 +256,19 @@ for key in counts:
     print(key, counts[key])
 ~~~~
 
-Ecco come appare il suo output:
+Ecco come appare l'output:
 
 ~~~~
-jan 100
 chuck 1
 annie 42
+jan 100
 ~~~~
 
-Anche qui le chiavi non seguono alcun ordine particolare.
+Anche qui le chiavi sono ordinate.
 
 \index{idioma}
 
-Possiamo usare questo schema per implementare i vari cicli idiomatici che abbiamo descritto in precedenza. Ad esempio, se volessimo trovare tutte le voci in un dizionario con un valore superiore a dieci, potremmo scrivere il seguente codice:
+Possiamo usare questo schema per implementare i vari idiomi di ciclo che abbiamo descritto prima. Ad esempio, se volessimo trovare tutte le voci di un dizionario con un valore superiore a dieci, potremmo scrivere il seguente codice:
 
 ~~~~ {.python}
 counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
@@ -278,25 +277,26 @@ for key in counts:
         print(key, counts[key])
 ~~~~
 
-Il ciclo `for` scorre le *chiavi* del dizionario, quindi dobbiamo utilizzare l'operatore di indice per recuperare il *valore* corrispondente per ogni chiave. Ecco come appare l'output:
+Il ciclo `for` itera sulle *chiavi* del dizionario, quindi dobbiamo usare l'operatore di indicizzazione per recuperare il *valore* corrispondente a ogni chiave. Ecco come appare l'output:
 
 ~~~~
-jan 100
 annie 42
+jan 100
 ~~~~
 
 Vediamo solo le voci con un valore superiore a 10.
 
 \index{metodo keys}
-\index{metodo!chiavi}
+\index{metodo!keys}
 
-Se desiderassi visualizzare le chiavi in ordine alfabetico, sarebbe necessario prima creare un elenco delle chiavi nel dizionario utilizzando il metodo `keys`, quindi ordinare l'elenco e scorrere l'elenco ordinato, cercando ogni chiave e visualizzando l'elenco ordinato delle coppie chiave-valore come segue:
+Se vuoi stampare le chiavi in ordine alfabetico, per prima cosa crei una lista delle chiavi del dizionario usando il metodo `keys` disponibile negli oggetti dizionario, poi ordini quella lista e scorri la lista ordinata, cercando ogni chiave e stampando le coppie chiave-valore in ordine, come segue:
 
 ~~~~ {.python}
 counts = { 'chuck' : 1 , 'annie' : 42, 'jan': 100}
 lst = list(counts.keys())
 print(lst)
 lst.sort()
+print(lst)
 for key in lst:
     print(key, counts[key])
 ~~~~
@@ -304,20 +304,21 @@ for key in lst:
 Ecco come appare l'output:
 
 ~~~~
-['jan', 'chuck', 'annie']
+['chuck', 'annie', 'jan']
+['annie', 'chuck', 'jan']
 annie 42
 chuck 1
 jan 100
 ~~~~
 
-Per prima cosa vedrai la lista delle chiavi in modo non ordinato che otteniamo dal metodo `keys`. Quindi vedrai le coppie chiave-valore ordinate dal ciclo `for`.  
+Prima vedi la lista delle chiavi in ordine non alfabetico che otteniamo dal metodo `keys`. Poi vediamo le coppie chiave-valore in ordine alfabetico prodotte dal ciclo `for`.
 
 Analisi avanzata del testo
 ---------------------
 
 \index{Romeo e Giulietta}
 
-Nell'esempio precedente, utilizzando il file `romeo.txt`, abbiamo reso il file il più semplice possibile rimuovendo manualmente tutti i segni di punteggiatura. Il testo reale ha molta punteggiatura, come puoi vedere qui sotto.
+Nell'esempio qui sopra, che usa il file `romeo.txt`, abbiamo reso il file il più semplice possibile togliendo a mano tutta la punteggiatura. Il testo vero ha molta punteggiatura, come si vede qui sotto.
 
 ~~~~
 But, soft! what light through yonder window breaks?
@@ -326,18 +327,17 @@ Arise, fair sun, and kill the envious moon,
 Who is already sick and pale with grief,
 ~~~~
 
-Dato che la funzione `split` cerca spazi e tratta le parole come elementi separati da spazi, tratteremo le parole "soft!" e "soft" come parole *differenti* e creeremo una voce di dizionario separata per ognuna di queste.
+Poiché il metodo `split` di Python cerca gli spazi e tratta le parole come token separati da spazi, tratteremmo `soft!` e `soft` come parole *diverse* e creeremmo nel dizionario una voce separata per ciascuna.
 
-Inoltre, poiché il file è in maiuscolo, considereremo "who" e "Who" come parole diverse con diversi conteggi.
+Inoltre, poiché nel file ci sono le maiuscole, tratteremmo `who` e `Who` come parole diverse con conteggi diversi.
 
-Possiamo risolvere entrambi i problemi usando i metodi per le stringhe `lower`, `punctuation` e `translate`.
-Il metodo `translate` è il più subdolo. Ecco la documentazione del metodo `translate`:
+Possiamo risolvere entrambi i problemi usando i metodi delle stringhe `lower` e `translate` e la stringa `punctuation` del modulo `string`. Il meno intuitivo dei metodi è `translate`. Ecco la documentazione di `translate`:
 
 `line.translate(str.maketrans(fromstr, tostr, deletestr))`
 
-*Sostituisce i caratteri in `fromstr` con il carattere nella stessa posizione in `tostr` ed elimina tutti i caratteri che sono in `deletestr`. `Fromstr` e `tostr` possono essere stringhe vuote e il parametro `deletestr` può essere omesso.*
+*Sostituisce i caratteri di `fromstr` con il carattere nella stessa posizione in `tostr` ed elimina tutti i caratteri che sono in `deletestr`. `fromstr` e `tostr` possono essere stringhe vuote e il parametro `deletestr` può essere omesso.*
 
-Non specificheremo la `tostr`, ma useremo il parametro `deletestr` per eliminare tutta la punteggiatura. Lasceremo persino che Python ci fornisca la lista dei caratteri che considera "punteggiatura":
+Non specificheremo `tostr`, ma useremo il parametro `deletestr` per eliminare tutta la punteggiatura. Lasceremo perfino che sia Python a dirci l'elenco dei caratteri che considera "punteggiatura":
 
 ~~~~ {.python}
 >>> import string
@@ -345,126 +345,129 @@ Non specificheremo la `tostr`, ma useremo il parametro `deletestr` per eliminare
 '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 ~~~~
 
-I parametri utilizzati dal metodo `translate` erano diversi in Python 2.0.
+I parametri usati da `translate` erano diversi in Python 2.0.
 
-Ora effettuiamo le seguenti modifiche al nostro programma:
+Facciamo le seguenti modifiche al programma:
 
 \VerbatimInput{../code3/count2.py}
-\begin{trinketfiles}
-../code3/romeo-full.txt
-\end{trinketfiles}
 
-Parte dell'imparare l'"Arte di Python" o il "Pensiero Pythonico" è comprendere che Python ha spesso funzionalità integrate per molti problemi comuni di analisi dei dati. Nel tempo, vedrete abbastanza codice di esempio e leggerete abbastanza documentazione per sapere dove guardare per vedere se qualcuno ha già scritto qualcosa che renderà il vostro lavoro molto più facile. Quanto segue è una versione abbreviata dell'output:
+Imparare l'"Arte di Python" o il "Pensare in modo Pythonic" significa anche rendersi conto che Python ha spesso funzionalità built-in per molti problemi comuni di analisi dei dati. Con il tempo vedrai abbastanza codice di esempio e leggerai abbastanza documentazione da sapere dove guardare per vedere se qualcuno ha già scritto qualcosa che rende il tuo lavoro molto più facile.
+
+Quella che segue è una versione abbreviata dell'output:
 
 ~~~~
-Enter the file name: romeo-full.txt
-{'swearst': 1, 'all': 6, 'afeard': 1, 'leave': 2, 'these': 2,
-'kinsmen': 2, 'what': 11, 'thinkst': 1, 'love': 24, 'cloak': 1,
-a': 24, 'orchard': 2, 'light': 5, 'lovers': 2, 'romeo': 40,
-'maiden': 1, 'whiteupturned': 1, 'juliet': 32, 'gentleman': 1,
-'it': 22, 'leans': 1, 'canst': 1, 'having': 1, ...}
+Inserisci il nome del file: romeo-full.txt
+{'romeo': 40, 'and': 42, 'juliet': 32, 'act': 1, '2': 2, 'scene': 2,
+'ii': 1, 'capulets': 1, 'orchard': 2, 'enter': 1, 'he': 5, 'jests': 1,
+'at': 9, 'scars': 1, 'that': 30, 'never': 2, 'felt': 1, 'a': 24,
+'wound': 1, 'appears': 1, 'above': 6, 'window': 2, 'but': 18,
+'soft': 1, 'what': 11, 'light': 5, 'through': 2, 'yonder': 2,
+'breaks': 1, ...}
 ~~~~
 
-Osserva questo output: è ancora poco gestibile ma possiamo usare Python per darci esattamente quello che stiamo cercando. Per farlo però ho bisogno di spiegarti come funzionano le *tuple* di Python. Riprenderemo questo esempio una volta che avrai familiarità con queste cose.  
+Esaminare questo output è ancora poco pratico e possiamo usare Python per ottenere esattamente ciò che stiamo cercando, ma per farlo dobbiamo conoscere le *tuple* di Python. Riprenderemo questo esempio quando conosceremo le tuple.
 
 Debug
 ---------
 
-\index{debugging}
+\index{debug}
 
-Nel lavorare con insiemi di dati più grandi può risultare poco pratico eseguire il debug visualizzando e controllando i dati manualmente. Ecco alcuni suggerimenti per il debug di insiemi di dati di grandi dimensioni:
+Quando lavori con insiemi di dati più grandi, può diventare poco pratico fare il debug stampando e controllando i dati a mano. Ecco alcuni suggerimenti per il debug di grandi insiemi di dati:
 
-Ridimensionare l'input: se possibile, ridurre la dimensione del dataset. Ad esempio, se il programma deve analizzare un file di testo, inizia con solo le prime 10 righe o con il campione più piccolo che riesci a trovare. Puoi quindi modificare il file stesso o (meglio) lo script in modo che legga solo le prime `n` righe.
+Riduci l'input
+:   Se possibile, riduci le dimensioni dell'insieme di dati. Ad esempio, se il programma legge un file di testo, comincia solo con le prime 10 righe, o con l'esempio più piccolo che riesci a trovare. Puoi modificare direttamente i file oppure (meglio) modificare il programma in modo che legga solo le prime `n` righe.
 
-Se c'è un errore, riduci `n` al numero minore di righe in cui si manifesta l'errore, poi aumentalo gradualmente man mano che trovi e correggi gli errori che si presentano.
+    Se c'è un errore, puoi ridurre `n` al valore più piccolo con cui l'errore si manifesta e poi aumentarlo gradualmente man mano che trovi e correggi gli errori.
 
-Controllare i riepiloghi e i tipi: anziché visualizzare e controllare l'intero set di dati, prendi in considerazione la visualizzazione di riepiloghi dei dati: ad esempio, il numero di elementi in un dizionario o il totale di un elenco di numeri.
+Controlla i riepiloghi e i tipi
+:   Invece di stampare e controllare l'intero insieme di dati, valuta se stampare dei riepiloghi dei dati: ad esempio, il numero di elementi di un dizionario o il totale di una lista di numeri.
 
-Una causa comune negli errori di runtime è un valore del tipo errato. Per eseguire il debug di questo tipo di errore è spesso sufficiente visualizzarne il tipo e agire di conseguenza.
+    Una causa comune di errori di runtime è un valore che non è del tipo giusto. Per il debug di questo genere di errore, spesso basta stampare il tipo di un valore.
 
-Inserire autocontrolli: a volte puoi scrivere del codice per verificare automaticamente i possibili errori. Ad esempio, se si calcola la media di un elenco di numeri, è possibile verificare che il risultato non sia più grande o più piccolo di tutti gli elementi presenti. Questo viene definito "controllo di integrità" perché individua risultati "completamente illogici".
+Scrivi controlli automatici
+:   A volte puoi scrivere del codice che controlla in modo automatico se ci sono errori. Ad esempio, se calcoli la media di una lista di numeri, potresti controllare che il risultato non sia maggiore dell'elemento più grande della lista né minore del più piccolo. Questo si chiama *controllo di plausibilità* (sanity check) perché rileva i risultati "completamente illogici".
+\index{controllo di plausibilità}
+\index{controllo di coerenza}
 
-\index{controllo della sanità}
-\index{controllo della consistenza}
+    Un altro tipo di controllo confronta i risultati di due calcoli diversi per vedere se sono coerenti. Questo si chiama *controllo di coerenza* (consistency check).
 
-Un altro tipo di controllo confronta i risultati di due diversi calcoli per verificare se sono coerenti. Questo è chiamato "controllo di coerenza".
+Formatta bene l'output
+:   Formattare l'output di debug può rendere più facile individuare un errore.
 
-Visualizzare bene l'output: la formattazione dell'output di debug può rendere più facile l'individuazione di un errore.
-
-Ancora una volta, il tempo speso per la costruzione di impalcature (scaffolding) può ridurre il tempo che dovrai spendere nel debugging.
-
+Ancora una volta, il tempo che dedichi a costruire impalcature può ridurre il tempo che dedichi al debug.
 \index{impalcatura}
 
 Glossario
 --------
 
-**Dizionario**
-: Una correlazione tra una serie di chiavi e i corrispondenti valori.
-\index{dizionario}
-
-**Tabella di hash**
-: L'algoritmo utilizzato per implementare i dizionari Python.
-\index{tabella hash}
-
-**Funzione di hash**
-: Una funzione utilizzata da una tabella di hash per calcolare la posizione di una chiave.
-\index{funzione hash}
-
-**Istogramma**
-: Una serie di contatori.
-\index{istogramma}
-
-**Implementazione**
-: Il modo utilizzato per eseguire un calcolo.
-\index{implementazione}
-
-**Elemento**
-: Un altro nome utilizzato per una coppia chiave-valore.
-\index{item!dizionario}
-
 **Chiave**
-: L'oggetto che appare in un dizionario come prima parte di una coppia chiave-valore.
+: Un oggetto che compare in un dizionario come prima parte di una coppia chiave-valore.
 \index{chiave}
 
+**Cicli annidati**
+: Uno o più cicli che stanno "dentro" un altro ciclo. Il ciclo interno viene eseguito fino alla fine ogni volta che il ciclo esterno viene eseguito una volta.
+\index{ciclo annidato}
+\index{ciclo!annidato}
+
 **Coppia chiave-valore**
-: La rappresentazione della correlazione da una chiave a un valore.
+: La rappresentazione della mappatura da una chiave a un valore.
 \index{coppia chiave-valore}
 
+**Dizionario**
+: Una mappatura da un insieme di chiavi ai valori corrispondenti.
+\index{dizionario}
+
+**Elemento**
+: Un altro nome della coppia chiave-valore.
+\index{elemento!dizionario}
+
+**Funzione hash**
+: Una funzione usata da una tabella hash per calcolare la posizione di una chiave.
+\index{funzione hash}
+
+**Implementazione**
+: Un modo di eseguire un calcolo.
+\index{implementazione}
+
+**Istogramma**
+: Un insieme di contatori.
+\index{istogramma}
+
 **Ricerca**
-: L'operazione nel dizionario che permette di trovare una chiave e il valore corrispondente.
+: Un'operazione sul dizionario che accetta una chiave e trova il valore corrispondente.
 \index{ricerca}
 
-**Cicli annidati**
-: Uno o più cicli contenuti "all'interno" di un altro ciclo. Il ciclo interno viene completato ogni volta che viene eseguito il ciclo esterno.
-\index{cicli annidati}
-\index{ciclo!inestato}
+**Tabella hash**
+: L'algoritmo usato per implementare i dizionari di Python.
+\index{tabella hash}
 
 **Valore**
-: l'oggetto che appare in un dizionario come seconda parte di una coppia chiave-valore. Questo è un modo più specifico di utilizzare la parola "valore".
+: Un oggetto che compare in un dizionario come seconda parte di una coppia chiave-valore. È un uso della parola "valore" più specifico di quello precedente.
 \index{valore}
 
 Esercizi
 ---------
 
-**Esercizio 2:** Scrivi un programma che classifichi ogni messaggio di posta in base al giorno della settimana in cui è stato inviato. Per fare ciò, cerca le righe che iniziano con "From", quindi cerca la terza parola e aggiorna il conteggio di ciascuno dei giorni della settimana. Alla fine del programma visualizza i contenuti del tuo dizionario (l'ordine non ha importanza).  
+**Esercizio 2:** Scrivi un programma che classifichi ogni messaggio di posta in base al giorno della settimana in cui è stato fatto il commit. Per farlo cerca le righe che iniziano con `From`, poi cerca la terza parola e tieni un conteggio progressivo per ciascun giorno della settimana. Alla fine del programma stampa il contenuto del dizionario (l'ordine non conta).
+
 Riga di esempio:
 
 ~~~~
-    From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
+From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 ~~~~
 
 Esempio di esecuzione:
 
 ~~~~
 python dow.py
-Enter a file name: mbox-short.txt
+Inserisci il nome del file: mbox-short.txt
 {'Fri': 20, 'Thu': 6, 'Sat': 1}
 ~~~~
 
-**Esercizio 3:** Scrivi un programma che analizzi un log di posta, crei un istogramma utilizzando un dizionario per contare quanti messaggi sono arrivati da ciascun indirizzo di posta elettronica ed infine visualizzi il dizionario.
+**Esercizio 3:** Scrivi un programma che legga un log di posta, costruisca un istogramma usando un dizionario per contare quanti messaggi sono arrivati da ciascun indirizzo email, e stampi il dizionario.
 
 ~~~~
-Enter file name: mbox-short.txt
+Inserisci il nome del file: mbox-short.txt
 {'gopal.ramasammycook@gmail.com': 1, 'louis@media.berkeley.edu': 3,
 'cwen@iupui.edu': 5, 'antranig@caret.cam.ac.uk': 1,
 'rjlowe@iupui.edu': 2, 'gsilver@umich.edu': 3,
@@ -473,24 +476,125 @@ Enter file name: mbox-short.txt
 'ray@media.berkeley.edu': 1}
 ~~~~
 
-**Esercizio 4:** Aggiungi del codice allo script dell'esercizio precedente che indichi chi ha il maggior numero di messaggi nel file.
-
-Dopo che sono stati analizzati tutti i dati ed i risultati sono salvati nel dizionario sono stati letti e il dizionario è stato creato, tramite un ciclo "massimo" (vedi nel capitolo 5  la sezione 5.7.2 per limitare i cicli) trova chi ha più messaggi e visualizzane il numero.
+**Esercizio 4:** Aggiungi al programma qui sopra del codice per scoprire chi ha inviato più messaggi nel file. Una volta letti tutti i dati e creato il dizionario, scorri il dizionario usando un ciclo per il massimo (vedi Capitolo 5: Cicli per il massimo e il minimo) per trovare chi ha più messaggi e stampa quanti messaggi ha quella persona.
 
 ~~~~
-Enter a file name: mbox-short.txt
+Inserisci il nome del file: mbox-short.txt
 cwen@iupui.edu 5
 
-Enter a file name: mbox.txt
+Inserisci il nome del file: mbox.txt
 zqian@umich.edu 195
 ~~~~
 
-**Esercizio 5:** Scrivi uno script che registri il nome di dominio (anziché l'indirizzo) da cui è stato inviato il messaggio anziché il mittente (ovvero, l'intero indirizzo email). Alla fine fai in modo che il programma visualizzi i contenuti del dizionario.
-
+**Esercizio 5:** Questo programma registra il nome di dominio (invece dell'indirizzo) da cui è stato inviato il messaggio, e non chi ha inviato la posta (cioè l'intero indirizzo email). Alla fine del programma stampa il contenuto del dizionario.
 
 ~~~~
 python schoolcount.py
-Enter a file name: mbox-short.txt
+Inserisci il nome del file: mbox-short.txt
 {'media.berkeley.edu': 4, 'uct.ac.za': 6, 'umich.edu': 7,
 'gmail.com': 1, 'caret.cam.ac.uk': 1, 'iupui.edu': 8}
 ~~~~
+
+Facciamolo assieme
+------------------
+
+**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che conta, con un dizionario, quante volte compare ogni lettera di una parola. Poi userai il metodo `get` per chiedere il conteggio di una lettera qualsiasi, anche di una che nella parola non c'è.
+
+**Passaggi:**
+
+1.  Crea un file chiamato `conta_lettere.py`.
+
+2.  Memorizza una parola in una variabile `word`, ad esempio `'programmazione'`.
+
+3.  Crea un dizionario vuoto `counts` con `dict()`.
+
+4.  Scorri la parola lettera per lettera con un ciclo `for`. Per ogni lettera aggiorna il conteggio con `counts[letter] = counts.get(letter, 0) + 1`: se la lettera non è ancora nel dizionario, `get` restituisce 0.
+
+5.  Stampa la parola, poi ogni lettera con il suo conteggio, scorrendo il dizionario con un ciclo `for`.
+
+6.  Chiedi all'utente una lettera con `input()` e memorizzala in una variabile `searched`. Poi stampa quante volte compare, con `counts.get(searched, 0)`.
+
+7.  Esegui il programma con `python conta_lettere.py` (su Linux e macOS spesso `python3 conta_lettere.py`) e, quando ti chiede una lettera, digita `x`.
+
+**Il programma finito:**
+
+~~~~ {.python}
+word = 'programmazione'
+
+counts = dict()
+for letter in word:
+    counts[letter] = counts.get(letter, 0) + 1
+
+print('Parola:', word)
+for letter in counts:
+    print(letter, '->', counts[letter])
+
+searched = input('Quale lettera cerchi? ')
+times = counts.get(searched, 0)
+print('La lettera', searched, 'compare', times, 'volte')
+~~~~
+
+Quando lo esegui e digiti `x`, stampa:
+
+~~~~
+$ python conta_lettere.py
+Parola: programmazione
+p -> 1
+r -> 2
+o -> 2
+g -> 1
+a -> 2
+m -> 2
+z -> 1
+i -> 1
+n -> 1
+e -> 1
+Quale lettera cerchi? x
+La lettera x compare 0 volte
+~~~~
+
+Le lettere compaiono nell'ordine in cui sono state inserite nel dizionario, cioè nell'ordine in cui compaiono per la prima volta nella parola. La `x` non è nel dizionario, quindi `get` restituisce il valore predefinito 0. Con `counts[searched]` al posto di `get`, Python avrebbe segnalato un `KeyError`, come hai visto all'inizio di questo capitolo.
+
+Prova da solo
+-------------
+
+**Consegna:** Hai un dizionario con i prezzi in euro di alcuni articoli e una lista di articoli da comprare:
+
+~~~~ {.python}
+prices = {'pane': 2, 'latte': 1, 'uova': 3, 'pasta': 1}
+to_buy = ['pane', 'uova', 'formaggio']
+~~~~
+
+Scrivi un programma che stampi il prezzo di ogni articolo della lista, o dica che non lo trova, e poi calcoli il totale degli articoli trovati. Usa l'operatore `in` per sapere se un articolo è nel dizionario e il metodo `get` per il totale.
+
+**Una possibile soluzione:**
+
+~~~~ {.python}
+prices = {'pane': 2, 'latte': 1, 'uova': 3, 'pasta': 1}
+
+to_buy = ['pane', 'uova', 'formaggio']
+
+for item in to_buy:
+    if item in prices:
+        print(item, '->', prices[item], 'euro')
+    else:
+        print(item, '-> prezzo non trovato')
+
+total = 0
+for item in to_buy:
+    total = total + prices.get(item, 0)
+
+print('Totale articoli trovati:', total, 'euro')
+~~~~
+
+Se salvi il programma in `prezzi.py` e lo esegui, stampa:
+
+~~~~
+$ python prezzi.py
+pane -> 2 euro
+uova -> 3 euro
+formaggio -> prezzo non trovato
+Totale articoli trovati: 5 euro
+~~~~
+
+Il formaggio non è nel dizionario: nel totale `get` gli dà il valore 0, così la somma comprende solo gli articoli trovati.

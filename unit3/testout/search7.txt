@@ -1,1 +1,1 @@
-Enter the file name: There were 27 subject lines in mbox-short.txt
+Inserisci il nome del file: Ci sono 27 righe 'Subject' in mbox-short.txt
