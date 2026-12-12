@@ -309,7 +309,7 @@ Le informazioni su come installare BeautifulSoup con `pip`, lo strumento del Pyt
 
 <https://packaging.python.org/tutorials/installing-packages/>
 
-Useremo `urllib` per leggere la pagina e poi `BeautifulSoup` per estrarre gli attributi `href` dai *tag ancora* (anchor tag, `a`).
+Useremo `urllib` per leggere la pagina e poi `BeautifulSoup` per estrarre gli attributi `href` dai tag `a` (in inglese *anchor tag*, cioè "àncora").
 
 \index{BeautifulSoup}
 \index{HTML}
@@ -317,7 +317,7 @@ Useremo `urllib` per leggere la pagina e poi `BeautifulSoup` per estrarre gli at
 
 \VerbatimInput{../code3/urllinks.py}
 
-Il programma chiede un indirizzo web, poi apre la pagina web, ne legge i dati e li passa al parser di BeautifulSoup, quindi recupera tutti i tag ancora e stampa l'attributo `href` di ogni tag.
+Il programma chiede un indirizzo web, poi apre la pagina web, ne legge i dati e li passa al parser di BeautifulSoup, quindi recupera tutti i tag `a` e stampa l'attributo `href` di ogni tag.
 
 Durante l'esecuzione, il programma produce l'output seguente:
 
@@ -368,7 +368,7 @@ bugs.html
 http://sphinx.pocoo.org/
 ~~~~
 
-Questo elenco è molto più lungo perché alcuni tag ancora dell'HTML contengono percorsi relativi (ad esempio `tutorial/index.html`) o riferimenti interni alla pagina (ad esempio `#`) che non includono `http://` o `https://`, richiesti invece dalla nostra espressione regolare.
+Questo elenco è molto più lungo perché alcuni tag `a` dell'HTML contengono percorsi relativi (ad esempio `tutorial/index.html`) o riferimenti interni alla pagina (ad esempio `#`) che non includono `http://` o `https://`, richiesti invece dalla nostra espressione regolare.
 
 Puoi usare BeautifulSoup anche per estrarre le varie parti di ogni tag:
 

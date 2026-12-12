@@ -81,7 +81,7 @@ Termini che ricorrono nel testo di più capitoli.
 | retrieve, download | recuperare, scaricare |  |
 | request, response | richiesta, risposta |  |
 | URL, tag | URL, tag | maschili: «un URL», «un tag» |
-| anchor tag | tag ancora | alla prima comparsa «*tag ancora* (anchor tag, `a`)» |
+| anchor tag | tag `a` | alla prima comparsa «tag `a` (in inglese *anchor tag*, cioè "àncora")»; «tag ancora» si legge come l'avverbio |
 | bytes object | oggetto bytes | tutorial ufficiale: «oggetto bytes»; «byte» per la misura |
 | plain text | solo testo | «un file di solo testo» |
 | flow control | controllo di flusso |  |
