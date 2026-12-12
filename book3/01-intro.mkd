@@ -143,6 +143,8 @@ information.
 >>>
 ~~~~
 
+Il codice di questa edizione del libro è stato testato per funzionare con Python 3.15.x, cioè con la versione 3.15 e i suoi aggiornamenti.
+
 Il prompt `>>>` è il modo in cui l'interprete Python ti chiede: "Cosa vuoi che faccia adesso?". Python è pronto a conversare con te. Devi solo sapere come si parla il linguaggio Python.
 
 
