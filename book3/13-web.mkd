@@ -1,37 +1,31 @@
 
-Utilizzo di servizi Web
-=======================
+Usare i servizi web
+==================
 
+Quando è diventato facile recuperare e analizzare documenti via HTTP con dei programmi, non ci è voluto molto per sviluppare un approccio in cui abbiamo cominciato a produrre documenti pensati apposta per essere usati da altri programmi (cioè non HTML da visualizzare in un browser).
 
-Una volta che fu più semplice scambiare i documenti via HTTP e analizzarli utilizzando appositi script, non passò molto tempo prima che venissero sviluppati e prodotti documenti realizzati specificamente per essere utilizzati da altri programmi (ovvero pagine HTML destinate ad essere visualizzate in un browser).
-
-Esistono due formati principali che utilizziamo per scambiare dati sul Web:
-
-1. L'eXtensible Markup Language o XML, in uso da molto tempo, è più adatto per lo scambio di dati in stile documento.
-2. Quando i programmi devono scambiare solo dizionari, elenchi o altre informazioni interne, viene preferita la JavaScript Object Notation o JSON (si veda [www.json.org](http://www.json.org)).
-
-Noi daremo un'occhiata ad entrambi i formati.
+Per scambiare dati sul web usiamo due formati comuni. L'eXtensible Markup Language (XML) è in uso da moltissimo tempo ed è il più adatto per scambiare dati in forma di documento. Quando i programmi vogliono solo scambiarsi dizionari, liste o altre informazioni interne, usano la JavaScript Object Notation (JSON) (vedi [www.json.org](http://www.json.org)). Vedremo entrambi i formati.
 
 eXtensible Markup Language - XML
 --------------------------------
 
-XML è molto simile all'HTML, anche se è più strutturato di quest'ultimo.
-
-Ecco un esempio di un documento XML:
+XML somiglia molto a HTML, ma è più strutturato. Ecco un esempio di documento XML:
 
 ~~~~ {.xml}
 <person>
   <name>Chuck</name>
   <phone type="intl">
-     +1 734 303 4456
-   </phone>
-   <email hide="yes"/>
+    +1 734 303 4456
+  </phone>
+  <email hide="yes" />
 </person>
 ~~~~
 
-Ti suggerisco di pensare questo documento XML come una struttura ad albero in cui è presente un tag principale `person` e altri tag secondari come `phone`, rappresentati come figli dei nodi padre.
+Ogni coppia formata da un tag di apertura (come `<person>`) e da uno di chiusura (come `</person>`) rappresenta un *elemento* o *nodo* che ha lo stesso nome del tag (ad esempio `person`). Ogni elemento può avere del testo, alcuni attributi (ad esempio `hide`) e altri elementi annidati. Se un elemento XML è vuoto (cioè non ha contenuto), lo si può rappresentare con un *tag a chiusura automatica* (self-closing tag), come `<email />`.
 
-![XML rappresentato come albero](height=2.0in@../images/xml-tree)
+Spesso è utile pensare a un documento XML come a una struttura ad albero, in cui c'è un elemento di primo livello (qui `person`) e gli altri tag (ad esempio `phone`) sono disegnati come *figli* dei rispettivi elementi *padre*.
+
+![Rappresentazione ad albero dell'XML](height=2.0in@../images/xml-tree)
 
 Analizzare XML
 -----------
@@ -40,41 +34,90 @@ Analizzare XML
 \index{ElementTree!fromstring}
 \index{ElementTree!find}
 
-Ecco un semplice script che analizza documenti XML e ne estrae alcuni elementi:
+Ecco una semplice applicazione che analizza un po' di XML e ne estrae alcuni dati:
 
-\VerbatimInput{../code3/xml1.py}
+\VerbatimInput{../code3/xml1.py} 
 
-Tramite la chiamata a `fromstring` abbiamo convertito la rappresentazione a stringa dell'XML in un "albero" di nodi. In questo modo possiamo utilizzare vari metodi che possiamo chiamare per estrarre dati dall'XML.
+Le triple virgolette singole (`'''`), così come le triple virgolette doppie (`"""`), permettono di creare stringhe che si estendono su più righe.
 
-Ad esempio la funzione `find` scorre l'albero XML e recupera i *nodi* che corrispondono al tag specificato. Ogni nodo può contenere testo, degli attributi (come hide) e alcuni nodi "figli", può contenere a sua volta un altro albero di nodi.
+La chiamata a `fromstring` converte la stringa che rappresenta l'XML in un "albero" di elementi XML. Una volta che l'XML è in forma di albero, abbiamo una serie di metodi che possiamo chiamare per estrarre parti dei dati dalla stringa XML. Il metodo `find` cerca nell'albero XML e recupera l'elemento che corrisponde al tag indicato.
 
 ~~~~
-Name: Chuck
-Attr: yes
+Nome: Chuck
+Attributo: yes
 ~~~~
 
-È possibile utilizzare un parser XML come `ElementTree` anche con file XML molto più complessi di quello utilizzato in questo esempio, avendo a disposizione molte regole per l'interpretazione del codice XML e l'estrazione di dati senza preoccuparci troppo delle regole della sintassi.
+Usare un parser XML come `ElementTree` ha un vantaggio: l'XML di questo esempio è piuttosto semplice, ma in realtà le regole che rendono valido un documento XML sono molte; con `ElementTree` possiamo estrarre dati da XML senza preoccuparci delle regole della sua sintassi.
 
-Cicli con i nodi degli XML
+Scorrere i nodi
 ---------------------
 
 \index{ElementTree!findall}
 \index{ElementTree!get}
 
-Spesso abbiamo bisogno di scrivere un ciclo che elabori i vari nodi presenti in XML. Nello script seguente, abbiamo la possibilità di applicare un loop a tutti i nodi `user`:
+Spesso l'XML ha più nodi e dobbiamo scrivere un ciclo per elaborarli tutti. Nel programma seguente scorriamo tutti i nodi `user`:
 
-\VerbatimInput{../code3/xml2.py}
+\VerbatimInput{../code3/xml2.py} 
 
-Il metodo `findall` produce un elenco composto da sottoalberi che rappresentano le strutture `user` nel file XML. Quindi tramite un ciclo `for` possiamo esaminare ciascuno dei nodi user e visualizzare gli elementi di testo `name`, `id` e l'attributo `x` del nodo `user`.
+Il metodo `findall` recupera una lista Python di sottoalberi che rappresentano le strutture `user` nell'albero XML. Poi possiamo scrivere un ciclo `for` che esamina ogni nodo `user` e ne stampa gli elementi di testo `name` e `id`, oltre all'attributo `x`.
 
 ~~~~
-User count: 2
-Name Chuck
+Numero di utenti: 4
+Nome Chuck
 Id 001
-Attribute 2
-Name Brent
+Attributo 2
+Nome Brent
 Id 009
-Attribute 7
+Attributo 7
+Nome Vittore
+Id 017
+Attributo 3
+Nome Sandro
+Id 025
+Attributo 4
+~~~~
+
+È importante includere nella chiamata al metodo `findall` tutti gli elementi padre, tranne quello di primo livello (ad esempio `users/user`). Altrimenti Python non troverà i nodi desiderati.
+
+~~~~ {.python}
+import xml.etree.ElementTree as ET
+
+input = '''
+<stuff>
+  <users>
+    <user x="2">
+      <id>001</id>
+      <name>Chuck</name>
+    </user>
+    <user x="7">
+      <id>009</id>
+      <name>Brent</name>
+    </user>
+    <user x="3">
+      <id>017</id>
+      <name>Vittore</name>
+    </user>
+    <user x="4">
+      <id>025</id>
+      <name>Sandro</name>
+    </user>
+  </users>
+</stuff>'''
+
+stuff = ET.fromstring(input)
+
+lst = stuff.findall('users/user')
+print('Numero di utenti:', len(lst))
+
+lst2 = stuff.findall('user')
+print('Numero di utenti:', len(lst2))
+~~~~
+
+`lst` contiene tutti gli elementi `user` annidati nel loro padre `users`. `lst2` cerca gli elementi `user` che stanno direttamente nell'elemento di primo livello `stuff`, senza essere annidati in un altro elemento, e lì non ce n'è nessuno.
+
+~~~~
+Numero di utenti: 4
+Numero di utenti: 0
 ~~~~
 
 JavaScript Object Notation - JSON
@@ -83,9 +126,9 @@ JavaScript Object Notation - JSON
 \index{JSON}
 \index{JavaScript Object Notation}
 
-Il formato JSON si rifà ai formati oggetto e array utilizzati nel linguaggio JavaScript. Ma poiché Python è stato inventato prima di JavaScript, la sua sintassi utilizzata per i dizionari e le liste ha influenzato quelle di JSON. In altre parole il formato di JSON è praticamente una combinazione di quello degli elenchi e dei dizionari Python.
+Il formato JSON si è ispirato a quello degli oggetti e degli array del linguaggio JavaScript. Ma poiché Python è stato inventato prima di JavaScript, la sintassi di Python per dizionari e liste ha influenzato quella di JSON. Per questo il formato di JSON è quasi identico a una combinazione di liste e dizionari Python.
 
-Qui sotto puoi vedere una codifica JSON che è approssimativamente equivalente al XML visto in precedenza:
+Ecco una codifica JSON più o meno equivalente al semplice XML visto sopra:
 
 ~~~~ {.json}
 {
@@ -100,303 +143,193 @@ Qui sotto puoi vedere una codifica JSON che è approssimativamente equivalente a
 }
 ~~~~
 
-Avrai notato alcune differenze: per prima cosa, nel formato XML possiamo aggiungere attributi come "intl" al tag "phone", mentre con il formato JSON ciò non è possibile: abbiamo solo coppie chiave-valore. Anche il tag XML "person" è scomparso, sostituito da una serie di parentesi graffe.
+Noterai alcune differenze. Innanzitutto, in XML possiamo aggiungere al tag `phone` attributi come `type="intl"`. In JSON abbiamo semplicemente coppie chiave-valore. Inoltre il tag XML `person` è scomparso, sostituito da una coppia di parentesi graffe esterne.
 
-In generale le strutture JSON sono più semplici perché JSON dispone di meno funzionalità rispetto al linguaggio XML. Il formato JSON ha però il vantaggio di mappare *direttamente* alcune combinazioni di dizionari ed elenchi di Python. Poiché quasi tutti i linguaggi di programmazione hanno qualcosa di equivalente ai dizionari e agli elenchi di Python, JSON è un formato ideale con cui far scambiare dati a due programmi.
+In generale le strutture JSON sono più semplici di quelle XML, perché JSON offre meno funzionalità di XML. Ma JSON ha il vantaggio di corrispondere *direttamente* a una qualche combinazione di dizionari e liste. E poiché quasi tutti i linguaggi di programmazione hanno qualcosa di equivalente ai dizionari e alle liste di Python, JSON è un formato molto naturale per far scambiare dati a due programmi che collaborano.
 
-Esso sta rapidamente diventando il formato scelto per quasi tutti gli scambi di dati tra applicazioni grazie alla sua relativa semplicità rispetto al formato XML.
+JSON sta diventando rapidamente il formato preferito per quasi tutti gli scambi di dati tra applicazioni, grazie alla sua relativa semplicità rispetto a XML.
 
-Analizzare codice JSON
+Analizzare JSON
 ------------
 
-Costruiamo il nostro codice JSON annidando dizionari (oggetti) ed elenchi in base alle nostre necessità. In questo esempio vogliamo rappresentare un elenco di utenti in cui ogni utente è una coppia chiave-valore (es.: un dizionario). Quindi abbiamo un elenco di dizionari.
+Costruiamo il JSON annidando dizionari e liste secondo le necessità. In questo esempio rappresentiamo una lista di utenti in cui ogni utente è un insieme di coppie chiave-valore (cioè un dizionario). Abbiamo quindi una lista di dizionari.
 
-Nel seguente programma usiamo la libreria *json* per analizzare il codice JSON e leggerne i dati. Prova a confrontare i corrispondenti dati in XML e il codice precedente. Il JSON, dato che ha meno dettagli, dobbiamo sapere in anticipo che stiamo ottenendo una lista di utenti e che ogni utente è un set di coppie chiave-valore. Il JSON è più succinto (un vantaggio) ma è anche meno descrittivo (uno svantaggio).
+Nel programma seguente usiamo la libreria built-in `json` per analizzare il JSON e leggerne i dati. Confronta attentamente questo programma con i dati e il codice XML equivalenti visti sopra. Il JSON ha meno dettagli, quindi dobbiamo sapere in anticipo che riceviamo una lista, che i suoi elementi sono utenti e che ogni utente è un insieme di coppie chiave-valore. Il JSON è più conciso (un vantaggio), ma è anche meno autodescrittivo (uno svantaggio).
 
 \VerbatimInput{../code3/json2.py}
 
-Se confronti il codice per estrarre i dati dal JSON e dall'XML, vedrai che ciò che otteniamo da *json.loads()* è un elenco Python, che possiamo scorrere con un ciclo `for`, in cui ogni elemento è un dizionario Python. Una volta analizzato il JSON, possiamo usare l'operatore indice per estrarre i vari dati di ciascun utente. Non abbiamo bisogno di utilizzare la libreria JSON per effettuare una ricerca all'interno del JSON analizzato, dal momento che i dati restituiti sono strutture native di Python.
+Se confronti il codice che estrae i dati dal JSON e dall'XML analizzati, vedrai che ciò che otteniamo da `json.loads()` è una lista Python, che scorriamo con un ciclo `for` e i cui elementi sono dizionari Python. Una volta analizzato il JSON, possiamo usare l'operatore di indicizzazione di Python per estrarre i vari dati di ogni utente. Non abbiamo bisogno di usare la libreria `json` per frugare nel JSON analizzato, perché i dati restituiti sono semplicemente strutture native di Python.
 
-L'output di questo programma è esattamente lo stesso di quello estratto dall'XML precedentemente analizzato.
+L'output di questo programma è identico a quello della versione XML vista sopra.
 
 ~~~~
-User count: 2
-Name Chuck
+Numero di utenti: 4
+Nome Chuck
 Id 001
-Attribute 2
-Name Brent
+Attributo 2
+Nome Brent
 Id 009
-Attribute 7
+Attributo 7
+Nome Vittore
+Id 017
+Attributo 3
+Nome Sandro
+Id 025
+Attributo 4
 ~~~~
 
-In generale per i servizi web c'è una tendenza ad abbandonare il formato XML in favore del formato JSON; dato che il formato JSON è più semplice e più direttamente associabile alle strutture di dati native che troviamo già presenti nei linguaggi di programmazione, l'analisi e l'estrazione dei dati sono in genere più semplici e dirette. D'altro canto l'XML è più auto-descrittivo e per questo ci sono alcune applicazioni in cui XML risulta essere la scelta migliore. Ad esempio, la maggior parte dei word processor memorizza internamente i documenti utilizzando il formato XML piuttosto che il JSON.
+In generale, per i servizi web il settore tende ad abbandonare XML in favore di JSON. Poiché JSON è più semplice e corrisponde in modo più diretto alle strutture dati native che abbiamo già nei linguaggi di programmazione, con JSON il codice che analizza ed estrae i dati è di solito più semplice e più diretto. Ma XML è più autodescrittivo di JSON, e per questo ci sono alcune applicazioni in cui XML conserva un vantaggio. Ad esempio, la maggior parte dei programmi di videoscrittura memorizza internamente i documenti in XML invece che in JSON.
 
-Interfacce per la programmazione di applicazioni
+Interfacce di programmazione delle applicazioni
 ----------------------------------
 
-Ora hai la possibilità di scambiare dati tra applicazioni utilizzando l'HyperText Transport Protocol (HTTP) e due alternative per rappresentare dati complessi scegliendo tra l'eXtensible Markup Language (XML) o il la JavaScript Object Notation (JSON).
+Ora possiamo scambiare dati tra applicazioni con l'Hypertext Transfer Protocol (HTTP) e abbiamo un modo per rappresentare i dati complessi che queste applicazioni si scambiano, con l'eXtensible Markup Language (XML) o la JavaScript Object Notation (JSON).
 
-Il prossimo passo è iniziare a definire e documentare "contratti" tra le applicazioni che utilizzano queste tecniche. Il nome generico per questi contratti tra applicazioni è *Application Program Interfaces* o API. Quando usiamo un'API generalmente un programma rende disponibili alcuni *servizi* per altre applicazioni e pubblica le API (cioè le "regole") che devono essere seguite per accedervi.
+Il passo successivo è cominciare a definire e documentare, con queste tecniche, dei "contratti" tra applicazioni. Questi contratti tra un'applicazione e l'altra si chiamano in generale *interfacce di programmazione delle applicazioni* (API, Application Program Interfaces). Quando usiamo un'API, di solito un programma mette a disposizione di altre applicazioni un insieme di *servizi* e pubblica le API (cioè le "regole") da seguire per accedere ai servizi forniti dal programma.
 
-Quando iniziamo a progettare dei programmi dotati di funzionalità che prevedono l'accesso ai servizi forniti da altri programmi, stiamo utilizzando un approccio chiamato *Service-Oriented Architecture* o SOA. L'approccio non è "SOA" quando abbiamo una singola applicazione stand-alone che contiene tutto il codice necessario per far funzionare l'applicazione.
+Quando cominciamo a costruire programmi le cui funzionalità comprendono l'accesso a servizi forniti da altri programmi, chiamiamo questo approccio *architettura orientata ai servizi* (SOA, Service-Oriented Architecture). In un approccio SOA l'applicazione nel suo complesso usa i servizi di altre applicazioni. In un approccio non SOA l'applicazione è unica e autonoma e contiene tutto il codice necessario per implementarla.
 
-Puoi vedere molti esempi di SOA quando navighi in rete: da un unico sito web puoi prenotare viaggi aerei, hotel e automobili. Naturalmente i dati per gli hotel non sono memorizzati nei computer delle compagnie aeree: piuttosto i server delle compagnie aeree contattano i servizi sui computer dell'hotel e recuperano i dati che poi presentano all'utente. Quando l'utente accetta di effettuare una prenotazione alberghiera utilizzando il sito della compagnia aerea, il sito della compagnia aerea utilizza un altro servizio Web dei sistemi dell'hotel per effettuare concretamente la prenotazione. Quando arriva il momento di addebitare il costo sulla tua carta di credito per l'intera transazione vengono coinvolti anche altri computer.
+Quando usiamo il web vediamo molti esempi di SOA. Possiamo prenotare voli, alberghi e automobili, tutto da un solo sito web. I dati degli alberghi non sono memorizzati sui computer della compagnia aerea: sono questi computer a contattare i servizi sui computer degli alberghi, a recuperarne i dati e a presentarli all'utente. Quando l'utente accetta di prenotare un albergo tramite il sito della compagnia aerea, il sito usa un altro servizio web dei sistemi dell'albergo per fare la prenotazione vera e propria. E quando arriva il momento di addebitare l'intera transazione sulla tua carta di credito, entrano in gioco altri computer ancora.
 
-![Architettura orientata ai servizi (SOA)](height=3.0in@../images/soa)
+![Architettura orientata ai servizi](height=3.0in@../images/soa)
 
-Un'architettura orientata ai servizi (SOA) presenta molti vantaggi tra cui: (1) mantiene sempre una sola copia di dati (questo è particolarmente importante in casi come prenotazioni di hotel in cui non vogliamo sovrapporre azioni) e (2) i proprietari dei dati possono gestire le regole sull'uso dei propri dati. Con questi vantaggi, un sistema SOA deve essere progettato oculatamente per avere buone prestazioni e soddisfare le esigenze dell'utente.
+Un'architettura orientata ai servizi ha molti vantaggi, tra cui: (1) manteniamo sempre una sola copia dei dati (cosa particolarmente importante in casi come le prenotazioni degli alberghi, in cui non vogliamo accettarne più di quante sono le camere disponibili) e (2) i proprietari dei dati possono stabilire le regole per il loro uso. A fronte di questi vantaggi, un sistema SOA deve essere progettato con cura per avere buone prestazioni e soddisfare le esigenze dell'utente.
 
-I servizi messi a disposizione in rete dalle applicazioni tramite le API vengono chiamati *servizi web*.
+Quando un'applicazione mette a disposizione sul web un insieme di servizi della sua API, li chiamiamo *servizi web*.
 
-Servizio web di geocodifica di Google
-----------------------------
-
-\index{Google}
-\index{geocoding}
-\index{servizio web}
-
-Google ha un eccellente servizio web che ti consente di utilizzare il suo ampio database di informazioni geografiche. Possiamo inviare una stringa di ricerca geografica come "Ann Arbor, MI" alla sua API di geocodifica e ricevere da Google l'ipotesi migliore su dove potremmo trovare in una mappa il nostro target ed ottenere informazioni sui punti di riferimento circostanti.
-
-Il servizio di geocodifica è gratuito ma limitato, rendendo impossibile l'utilizzo illimitato dell'API in un'applicazione commerciale. Tuttavia, se si dispone di dati di sondaggi in cui un utente finale ha inserito una posizione in una casella di immissione a formato libero, è possibile utilizzare questa API per pulire i dati in modo da renderli più gradevoli.
-
-*Quando utilizzi un'API gratuita come l'API di geocodifica di Google, è necessario essere rispettosi nell'uso di queste risorse. Se troppe persone abusano del servizio Google potrebbe abbandonare o ridurre significativamente le funzionalità del suo servizio gratuito.*
-
-\index{limitazione del flusso}
-
-Puoi leggere la documentazione online di questo servizio, che è abbastanza semplice e puoi persino testarlo digitando in un browser il seguente URL:
-
-[http://maps.googleapis.com/maps/api/geocode/json?address=Ann+Arbor%2C+MI](http://maps.googleapis.com/maps/api/geocode/json?address= Ann+ Arbor% 2C + MI)
-
-Assicurati di estrarre l'URL e rimuovere gli spazi prima di incollarlo nel tuo browser.
-
-Il seguente è no script basilare che richiede all'utente una stringa di ricerca, chiama l'API di geocodifica di Google ed estrae informazioni dal JSON ricevuto.
-
-\VerbatimInput{../code3/geojson.py}
-
-Il programma costruisce un URL con la stringa di ricerca come parametro opportunamente codificato, quindi tramite *urllib* recupera il testo dall'API di geocodifica di Google. A differenza di una pagina web fissa, i dati che possiamo ottenere dipendono dai parametri che inviamo e dai dati geografici memorizzati nei server di Google.
-
-Una volta recuperati i JSON, li analizziamo con la libreria *json* e facciamo alcuni controlli per assicurarci di aver ricevuto dati validi, infine estraiamo le informazioni che stiamo cercando.
-
-L'output del programma è il seguente (è stato rimosso parte del codice JSON ricevuto):
-
-~~~~
-$ python3 geojson.py
-Enter location: Ann Arbor, MI
-Retrieving http://maps.googleapis.com/maps/api/
-  geocode/json?address=Ann+Arbor%2C+MI
-Retrieved 1669 characters
-~~~~
-
-~~~~ {.json}
-{
-    "status": "OK",
-    "results": [
-        {
-            "geometry": {
-                "location_type": "APPROXIMATE",
-                "location": {
-                    "lat": 42.2808256,
-                    "lng": -83.7430378
-                }
-            },
-            "address_components": [
-                {
-                    "long_name": "Ann Arbor",
-                    "types": [
-                        "locality",
-                        "political"
-                    ],
-                    "short_name": "Ann Arbor"
-                }
-            ],
-            "formatted_address": "Ann Arbor, MI, USA",
-            "types": [
-                "locality",
-                "political"
-            ]
-        }
-    ]
-}
-lat 42.2808256 lng -83.7430378
-Ann Arbor, MI, USA
-~~~~
-
-~~~~
-Enter location:
-~~~~
-
-
-Puoi scaricare lo script [www.py4e.com/code3/geoxml.py](http://www.py4e.com/code3/geoxml.py) per testare la variante XML dell'API di geocodifica di Google.
-
-Sicurezza e utilizzo delle API
+Sicurezza e uso delle API
 ----------------------
 
 \index{OAuth}
 \index{API!chiave}
 
-È abbastanza comune che sia richiesta un qualche tipo di "chiave API" per utilizzare l'API di un vendor. L'idea generale è che vogliono sapere chi e quanto stia usando i loro servizi. Potrebbero offrire degli account gratuiti e a pagamento dei loro servizi o potrebbero avere la politica di limitare il numero di richieste che un singolo individuo può effettuare durante un determinato arco di tempo.
+Capita spesso che ti serva una chiave API per usare l'API di un fornitore. L'idea generale è che il fornitore voglia sapere chi usa i suoi servizi e quanto li usa ogni utente. Magari offre i suoi servizi con piani gratuiti e piani a pagamento, o applica una politica che limita il numero di richieste che una sola persona può fare in un certo periodo di tempo.
 
-A volte, dopo aver ottenuto la chiave API, è sufficiente includere la chiave come parte dei dati POST o forse come parametro nell'URL di chiamata all'API.
+A volte, dopo aver ottenuto la chiave API, ti basta includerla tra i dati `POST`, o magari come parametro dell'URL, quando chiami l'API.
 
-Altre volte, i venditori desiderano una maggiore garanzia sulla fonte delle richieste e quindi pretendono di ricevere messaggi firmati utilizzando chiavi crittografiche condivise segrete. Una tecnologia molto comune utilizzata per firmare le richieste su Internet è *OAuth*. Puoi leggere ulteriori informazioni sul protocollo OAuth su [www.oauth.net](http://www.oauth.net).
+Altre volte il fornitore vuole più garanzie sulla provenienza delle richieste: per questo si aspetta che tu invii messaggi firmati crittograficamente con chiavi e segreti condivisi. Una tecnologia molto diffusa per firmare le richieste su Internet si chiama *OAuth*. Puoi saperne di più sul protocollo OAuth all'indirizzo [oauth.net](https://oauth.net).
 
-Man mano che l'API di Twitter diventava sempre più preziosa, Twitter è passato da un'API pubblica e aperta a un'API che richiedeva l'uso delle firme OAuth per ogni richiesta. Fortunatamente ci sono ancora un certo numero di librerie OAuth convenienti e gratuite, che ti permettono di evitare di scrivere un'implementazione OAuth da zero. Queste librerie hanno complessità variabile e hanno vari gradi di completezza. Il sito web OAuth contiene informazioni su varie librerie OAuth.
-
-Per il nostro prossimo script di esempio scarica i file *twurl.py*, *hidden.py*, *oauth.py* e *twitter1.py* da
-[www.py4e.com/code](http://www .py4e.com/code3) e salvali in una cartella del tuo computer.
-
-Per utilizzare questi programmi è necessario che tu disponga di un account Twitter e che autorizzi il tuo codice Python come applicazione, imposti una chiave, secret, un token e un token segreto. Modificherai il file *hidden.py* per inserire questi dati tra le variabili del file:
-
-\VerbatimInput{../code3/hidden.py}
-
-Il servizio web di Twitter è accessibile tramite un URL simile a questo:
-
-<https://api.twitter.com/1.1/statuses/user_timeline.json>
-
-Una volta aggiunte tutte le informazioni di sicurezza, l'URL sarà più simile a:
-
-~~~~
-https://api.twitter.com/1.1/statuses/user_timeline.json?count=2
-&oauth_version=1.0&oauth_token=101...SGI&screen_name=drchuck
-&oauth_nonce=09239679&oauth_timestamp=1380395644
-&oauth_signature=rLK...BoD&oauth_consumer_key=h7Lu...GNg
-&oauth_signature_method=HMAC-SHA1
-~~~~
-
-Puoi leggere le specifiche OAuth se vuoi ottenere maggiori informazioni dei vari parametri che vengono aggiunti per soddisfare i requisiti di sicurezza.
-
-Per i programmi destinati a lavorare con Twitter, abbiamo nascosto tutta la parte più complessa nei file *oauth.py* e *twurl.py*. È sufficiente inserire i segreti in *hidden.py* e inviare l'URL desiderato alla funzione *twurl.augment()*, il codice della libreria aggiungere tutti gli altri parametri all'URL per conto nostro.
-
-Questo programma recupera la cronologia di un particolare utente Twitter e ci restituisce i dati richiesti in una stringa in formato JSON. Visualizziamo semplicemente i primi 250 caratteri della stringa:
-
-\VerbatimInput{../code3/twitter1.py}
-\begin{trinketfiles}
-../code3/twurl.py
-\end{trinketfiles}
-
-Una volta avviato, il programma visualizza l'output seguente:
-
-~~~~
-Enter Twitter Account:drchuck
-Retrieving https://api.twitter.com/1.1/ ...
-[{"created_at":"Sat Sep 28 17:30:25 +0000 2013","
-id":384007200990982144,"id_str":"384007200990982144",
-"text":"RT @fixpert: See how the Dutch handle traffic
-intersections: http:\/\/t.co\/tIiVWtEhj4\n#brilliant",
-"source":"web","truncated":false,"in_rep
-Remaining 178
-
-Enter Twitter Account:fixpert
-Retrieving https://api.twitter.com/1.1/ ...
-[{"created_at":"Sat Sep 28 18:03:56 +0000 2013",
-"id":384015634108919808,"id_str":"384015634108919808",
-"text":"3 months after my freak bocce ball accident,
-my wedding ring fits again! :)\n\nhttps:\/\/t.co\/2XmHPx7kgX",
-"source":"web","truncated":false,
-Remaining 177
-
-Enter Twitter Account:
-~~~~
-
-Insieme ai dati della cronologia, Twitter restituisce anche i metadati relativi alla richiesta nelle intestazioni delle risposte HTTP. In particolare l'intestazione *x-rate-limit-remaining* ci informa su quante altre richieste possiamo fare prima di venire bloccati per un breve periodo di tempo. Potrai notare che le richieste rimanenti diminuiscono ogni volta di uno.
-
-Nell'esempio seguente vogliamo recuperare gli amici di Twitter di un utente, analizzare il JSON che riceveremo per estrarre alcune informazioni sugli amici. Inoltre eseguiremo il dump del JSON dopo averlo analizzato e "stampato" con un rientro di quattro caratteri per consentirci di analizzare i dati nel caso volessimo consultare più campi.
-
-\VerbatimInput{../code3/twitter2.py}
-\begin{trinketfiles}
-../code3/twurl.py
-\end{trinketfiles}
-
-Dato che il JSON viene trasformato in una serie di elenchi e dizionari annidati, possiamo usare una combinazione di operazioni su indici e cicli `for` per scorrere le strutture dati scrivendo pochissimo codice Python.
-
-L'output del programma sarà simile al seguente (alcuni elementi dei dati sono stati abbreviati per adattarsi alle dimensioni della pagina):
-
-~~~~
-Enter Twitter Account:drchuck
-Retrieving https://api.twitter.com/1.1/friends ...
-Remaining 14
-~~~~
-
-~~~~ {.json}
-{
-    "next_cursor": 1444171224491980205,
-    "users": [
-        {
-            "id": 662433,
-            "followers_count": 28725,
-            "status": {
-                "text": "@jazzychad I just bought one .__.",
-                "created_at": "Fri Sep 20 08:36:34 +0000 2013",
-                "retweeted": false,
-            },
-            "location": "San Francisco, California",
-            "screen_name": "leahculver",
-            "name": "Leah Culver",
-        },
-        {
-            "id": 40426722,
-            "followers_count": 2635,
-            "status": {
-                "text": "RT @WSJ: Big employers like Google ...",
-                "created_at": "Sat Sep 28 19:36:37 +0000 2013",
-            },
-            "location": "Victoria Canada",
-            "screen_name": "_valeriei",
-            "name": "Valerie Irvine",
-    ],
-    "next_cursor_str": "1444171224491980205"
-}
-~~~~
-
-~~~~
-leahculver
-   @jazzychad I just bought one .__.
-_valeriei
-   RT @WSJ: Big employers like Google, AT&amp;T are h
-ericbollens
-   RT @lukew: sneak peek: my LONG take on the good &a
-halherzog
-   Learning Objects is 10. We had a cake with the LO,
-scweeker
-   @DeviceLabDC love it! Now where so I get that "etc
-
-Enter Twitter Account:
-~~~~
-
-Nella parte finale dell'output é contenuto il ciclo for che legge i cinque "amici" più recenti dell'account Twitter *drchuck* e ne visualizza l'ultimo stato anche se nel JSON che ti viene restituito sono contenuti molti più dati.
-
-Se osservi l'output del programma noterai che il "trova gli amici" di un determinato account ha una diversa velocità in base al numero di query sulla cronologia che ti è possibile eseguire per ogni periodo di tempo.
-
-Queste chiavi API sicure consentono a Twitter di conoscere con certezza chi sta usando le sue API e i suoi dati. Le limitazioni della velocità ci consentono di eseguire semplici query dei dati personali, impedendoci di creare un prodotto che raccolga massivamente dati interrogando le API milioni di volte al giorno.
+Per fortuna esistono diverse librerie OAuth comode e gratuite, così puoi evitare di scrivere da zero un'implementazione di OAuth partendo dalla specifica. Queste librerie sono di complessità diversa e offrono funzionalità più o meno ricche. Il sito web di OAuth contiene informazioni su varie librerie OAuth.
 
 Glossario
 --------
 
 **API**
-: Application Program Interface - Una sorta di contratto che definisce le modalità di interazione tra le componenti di una o più applicazioni.
+: Application Program Interface (interfaccia di programmazione delle applicazioni) - Un contratto tra applicazioni che definisce gli schemi di interazione tra due componenti applicativi.
 \index{API}
 
-**ElementTree**
-: Una libreria di Python utilizzata per analizzare i dati XML.
+**`ElementTree`**
+: Una libreria built-in di Python usata per analizzare dati XML.
 \index{ElementTree}
 
 **JSON**
-: JavaScript Object Notation. Un formato che consente il markup di dati strutturati sulla base della sintassi degli oggetti JavaScript.
+: JavaScript Object Notation - Un formato, basato sulla sintassi degli oggetti JavaScript, che permette il markup di dati strutturati.
 \index{JSON}
 \index{JavaScript Object Notation}
 
 **SOA**
-: Service-Oriented Architecture. Indica un'applicazione composta da componenti connessi attraverso una rete.
+: Service-Oriented Architecture (architettura orientata ai servizi) - Un'architettura in cui un'applicazione è formata da componenti collegati attraverso una rete.
 \index{SOA}
-\index{Service Oriented Architecture}
+\index{architettura orientata ai servizi}
 
 **XML**
-: eXtensible Markup Language. Un metalinguaggio per la definizione del markup di dati strutturati.
+: eXtensible Markup Language - Un formato che permette il markup di dati strutturati.
 \index{XML}
 \index{eXtensible Markup Language}
 
-Esercizi
----------
+Facciamolo assieme
+------------------
 
-**Esercizio 1:** Modifica uno degli script [www.py4e.com/code3/geojson.py](http://www.py4e.com/code3/geojson.py) o [www.py4e.com/code3/ geoxml.py](http://www.py4e.com/code3/geoxml.py) in modo da visualizzare i die caratteri del codice paese inseriti dai dati recuperati.
-Aggiungi il controllo degli errori in modo che il tuo script non vada in errore se il codice del paese non è presente. Una volta completato con successo questo compito, fagli cercare "Atlantic Ocean" e assicurati che possa gestire luoghi che non si trovano in nessun paese.
+**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che analizza una rubrica in formato XML con `ElementTree` ed estrae il nome e il telefono di ogni contatto.
+
+**Passaggi:**
+
+1.  Crea un file chiamato `rubrica.py`.
+
+2.  Importa la libreria con `import xml.etree.ElementTree as ET`.
+
+3.  Scrivi in una variabile `data` una stringa XML con l'elemento di primo livello `rubrica`, che contiene due elementi `contatto`. Ogni `contatto` contiene un elemento `nome` e un elemento `telefono`. Come in `xml1.py`, metti la stringa tra tre virgolette singole (`'''`), così può occupare più righe.
+
+4.  Converti la stringa in un albero con `ET.fromstring()` e memorizzalo in una variabile `tree`.
+
+5.  Chiama `tree.findall('contatto')` per ottenere la lista dei contatti e stampa quanti sono con `len()`.
+
+6.  Scorri la lista con un ciclo `for`. Per ogni contatto prendi il testo del nome con `find('nome').text` e quello del telefono con `find('telefono').text`, poi stampali.
+
+7.  Esegui il programma con `python rubrica.py` (su Linux e macOS spesso `python3 rubrica.py`).
+
+**Il programma finito:**
+
+~~~~ {.python}
+import xml.etree.ElementTree as ET
+
+data = '''
+<rubrica>
+  <contatto>
+    <nome>Gaia</nome>
+    <telefono>02 1234567</telefono>
+  </contatto>
+  <contatto>
+    <nome>Marco</nome>
+    <telefono>06 7654321</telefono>
+  </contatto>
+</rubrica>'''
+
+tree = ET.fromstring(data)
+contacts = tree.findall('contatto')
+print('Numero di contatti:', len(contacts))
+for contact in contacts:
+    name = contact.find('nome').text
+    phone = contact.find('telefono').text
+    print(name, '->', phone)
+~~~~
+
+Quando lo esegui, stampa:
+
+~~~~
+$ python rubrica.py
+Numero di contatti: 2
+Gaia -> 02 1234567
+Marco -> 06 7654321
+~~~~
+
+In `findall('contatto')` non devi scrivere `rubrica`, perché è l'elemento di primo livello: gli elementi `contatto` sono suoi figli diretti.
+
+Prova da solo
+-------------
+
+**Consegna:** Scrivi un programma che analizzi con `json.loads()` una lista di libri in formato JSON. Ogni libro ha un `titolo` e un `anno` di pubblicazione. Stampa quanti sono i libri, poi il titolo e l'anno di ciascuno, e alla fine l'anno medio di pubblicazione, arrotondato a un intero con la funzione built-in `round` (ad esempio `round(2.7)` restituisce `3`).
+
+**Una possibile soluzione:**
+
+~~~~ {.python}
+import json
+
+data = '''
+[
+  {"titolo": "Il nome della rosa", "anno": 1980},
+  {"titolo": "Se questo è un uomo", "anno": 1947},
+  {"titolo": "Il visconte dimezzato", "anno": 1952}
+]'''
+
+books = json.loads(data)
+print('Numero di libri:', len(books))
+year_sum = 0
+for book in books:
+    print(book['titolo'], '-', book['anno'])
+    year_sum += book['anno']
+print('Anno medio di pubblicazione:', round(year_sum / len(books)))
+~~~~
+
+Se salvi il programma in `libri_json.py` e lo esegui, stampa:
+
+~~~~
+$ python libri_json.py
+Numero di libri: 3
+Il nome della rosa - 1980
+Se questo è un uomo - 1947
+Il visconte dimezzato - 1952
+Anno medio di pubblicazione: 1960
+~~~~
+
+`json.loads()` restituisce una lista di dizionari, quindi ogni `book` è un dizionario e `book['anno']` è già un intero: puoi sommarlo senza convertirlo. Prima dell'arrotondamento la media è circa `1959.67`; `round` la arrotonda all'intero più vicino, `1960`.

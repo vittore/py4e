@@ -22,16 +22,16 @@
     <g id="Canvas_1: Layer 1">
       <title>Layer 1</title>
       <g id="Graphic_11">
-        <rect x="18" y="18" width="135" height="180" fill="white"/>
-        <rect x="18" y="18" width="135" height="180" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="18" y="18" width="135" height="180" rx="8" ry="8" fill="white"/>
+        <rect x="18" y="18" width="135" height="180" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
         <text transform="translate(23 23)" fill="black">
           <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="44.868" y="15">Il tuo</tspan>
           <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="21.148" y="33.448">programma</tspan>
         </text>
       </g>
       <g id="Graphic_14">
-        <rect x="135" y="72" width="27" height="108" fill="#00c9cc"/>
-        <rect x="135" y="72" width="27" height="108" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="135" y="72" width="27" height="108" rx="8" ry="8" fill="white"/>
+        <rect x="135" y="72" width="27" height="108" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
         <text transform="translate(140 76.824005)" fill="black">
           <tspan font-family="Helvetica Neue" font-size="14" font-weight="400" fill="black" x="3.964" y="13">S</tspan>
           <tspan font-family="Helvetica Neue" font-size="14" font-weight="400" fill="black" x="3.18" y="29.392">O</tspan>
@@ -43,29 +43,29 @@
       </g>
       <g id="Group_30">
         <g id="Graphic_34">
-          <rect x="63" y="72" width="72" height="27" fill="white"/>
-          <rect x="63" y="72" width="72" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <rect x="63" y="72" width="72" height="27" rx="8" ry="8" fill="white"/>
+          <rect x="63" y="72" width="72" height="27" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <text transform="translate(68 76.276)" fill="black">
             <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="7.144" y="15">socket</tspan>
           </text>
         </g>
         <g id="Graphic_33">
-          <rect x="63" y="99" width="72" height="27" fill="white"/>
-          <rect x="63" y="99" width="72" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <rect x="63" y="99" width="72" height="27" rx="8" ry="8" fill="white"/>
+          <rect x="63" y="99" width="72" height="27" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <text transform="translate(68 103.276)" fill="black">
             <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="2.104" y="15">connect</tspan>
           </text>
         </g>
         <g id="Graphic_32">
-          <rect x="63" y="126" width="72" height="27" fill="white"/>
-          <rect x="63" y="126" width="72" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <rect x="63" y="126" width="72" height="27" rx="8" ry="8" fill="white"/>
+          <rect x="63" y="126" width="72" height="27" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <text transform="translate(68 130.276)" fill="black">
             <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="13.512" y="15">send</tspan>
           </text>
         </g>
         <g id="Graphic_31">
-          <rect x="63" y="153" width="72" height="27" fill="white"/>
-          <rect x="63" y="153" width="72" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <rect x="63" y="153" width="72" height="27" rx="8" ry="8" fill="white"/>
+          <rect x="63" y="153" width="72" height="27" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <text transform="translate(68 157.276)" fill="black">
             <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="15.888" y="15">recv</tspan>
           </text>
@@ -74,7 +74,7 @@
       <g id="Group_40">
         <g id="Graphic_42">
           <path d="M 224.9866 127.63458 C 191.53125 117 204.8724 27.4743 258.24114 42.75 C 263.19258 12.97278 325.25325 17.80596 324.84753 42.75 C 363.76146 10.84626 413.49114 74.46168 380.13516 106.36542 C 420.1607 121.83318 379.6301 205.17138 346.78125 191.25 C 344.15235 214.45362 285.42852 222.5736 280.27422 191.25 C 247.02174 224.7021 177.68502 173.26764 224.9866 127.63458 Z" fill="white"/>
-          <path d="M 224.9866 127.63458 C 191.53125 117 204.8724 27.4743 258.24114 42.75 C 263.19258 12.97278 325.25325 17.80596 324.84753 42.75 C 363.76146 10.84626 413.49114 74.46168 380.13516 106.36542 C 420.1607 121.83318 379.6301 205.17138 346.78125 191.25 C 344.15235 214.45362 285.42852 222.5736 280.27422 191.25 C 247.02174 224.7021 177.68502 173.26764 224.9866 127.63458 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <path d="M 224.9866 127.63458 C 191.53125 117 204.8724 27.4743 258.24114 42.75 C 263.19258 12.97278 325.25325 17.80596 324.84753 42.75 C 363.76146 10.84626 413.49114 74.46168 380.13516 106.36542 C 420.1607 121.83318 379.6301 205.17138 346.78125 191.25 C 344.15235 214.45362 285.42852 222.5736 280.27422 191.25 C 247.02174 224.7021 177.68502 173.26764 224.9866 127.63458 Z" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
         </g>
         <g id="Graphic_41">
           <text transform="translate(212 58.380005)" fill="black">
@@ -87,8 +87,8 @@
         </g>
       </g>
       <g id="Graphic_39">
-        <rect x="162" y="108" width="81" height="27" fill="#00c9cc"/>
-        <rect x="162" y="108" width="81" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="162" y="108" width="81" height="27" rx="8" ry="8" fill="white"/>
+        <rect x="162" y="108" width="81" height="27" rx="8" ry="8" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
         <text transform="translate(167 112.276)" fill="black">
           <tspan font-family="Helvetica Neue" font-size="16" font-weight="400" fill="black" x="10.248" y="15">Porta 80</tspan>
         </text>

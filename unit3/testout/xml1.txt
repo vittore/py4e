@@ -1,2 +1,2 @@
-Name: Chuck
-Attr: yes
+Nome: Chuck
+Attributo: yes

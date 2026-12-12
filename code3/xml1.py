@@ -10,5 +10,5 @@ data = '''
 </person>'''
 
 tree = ET.fromstring(data)
-print('Name:', tree.find('name').text)
-print('Attr:', tree.find('email').get('hide'))
+print('Nome:', tree.find('name').text)
+print('Attributo:', tree.find('email').get('hide'))

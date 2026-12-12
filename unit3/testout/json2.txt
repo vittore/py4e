@@ -1,7 +1,13 @@
-User count: 2
-Name Chuck
+Numero di utenti: 4
+Nome Chuck
 Id 001
-Attribute 2
-Name Brent
+Attributo 2
+Nome Brent
 Id 009
-Attribute 7
+Attributo 7
+Nome Vittore
+Id 017
+Attributo 3
+Nome Sandro
+Id 025
+Attributo 4

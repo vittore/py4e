@@ -9,13 +9,21 @@ data = '''
   { "id" : "009",
     "x" : "7",
     "name" : "Brent"
+  } ,
+  { "id" : "017",
+    "x" : "3",
+    "name" : "Vittore"
+  } ,
+  { "id" : "025",
+    "x" : "4",
+    "name" : "Sandro"
   }
 ]'''
 
 info = json.loads(data)
-print('User count:', len(info))
+print('Numero di utenti:', len(info))
 
 for item in info:
-    print('Name', item['name'])
+    print('Nome', item['name'])
     print('Id', item['id'])
-    print('Attribute', item['x'])
+    print('Attributo', item['x'])

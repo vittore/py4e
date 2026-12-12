@@ -1,94 +1,89 @@
 
 Espressioni regolari
-====================
+===================
 
+Finora abbiamo letto i file, cercando schemi ed estraendo varie parti delle righe che ci sembrano interessanti. Per estrarre porzioni delle righe abbiamo usato metodi delle stringhe come `split` e `find`, le liste e lo slicing delle stringhe.
 
-Finora abbiamo letto file, cercato modelli ed estratto porzioni di righe ritenute interessanti. Abbiamo usato metodi di stringa come `split` e `find`, o il frazionamento di elenchi e stringhe per estrarre parti delle righe.
-
-\index{espressioni regolari}
+\index{espressione regolare}
 \index{regex}
 \index{modulo re}
 
-la funzione di ricerca ed estrazione è talmente popolare che è stata sviluppata per Python la libreria *espressoni regolari* che gestisce con grande eleganza molte di queste attività. La ragione per cui non abbiamo presentato prima le espressioni regolari nel libro è perché, sebbene siano molto potenti, sono un po' complicate e il padroneggiare la loro sintassi richiede del tempo.
+Questo lavoro di ricerca ed estrazione è così comune che Python ha un modulo molto potente chiamato *espressioni regolari* (regular expressions), che gestisce molti di questi compiti in modo piuttosto elegante. Nel libro non abbiamo introdotto prima le espressioni regolari perché, per quanto molto potenti, sono un po' complicate e ci vuole del tempo per abituarsi alla loro sintassi.
 
-Le espressioni regolari sono quasi un piccolo linguaggio di programmazione dedicato alla ricerca e l'analisi delle stringhe. In effetti sono stati scritti interi libri sul tema delle espressioni regolari. In questo capitolo, parleremo solo delle basi delle espressioni regolari.
-Per maggiori dettagli sulle espressioni regolari, consulta:
+Le espressioni regolari sono quasi un piccolo linguaggio di programmazione a sé stante, per cercare e analizzare stringhe. In effetti, sulle espressioni regolari sono stati scritti libri interi. In questo capitolo ne tratteremo solo le basi. Per maggiori dettagli sulle espressioni regolari, vedi:
 
-<http://en.wikipedia.org/wiki/Regular_expression>
+<https://en.wikipedia.org/wiki/Regular_expression>
 
-<https://docs.python.org/3.5/library/re.html>
+<https://docs.python.org/library/re.html>
 
-La libreria delle espressioni regolari `re` deve essere importata nel tuo programma prima che tu possa usarla. L'uso più semplice della libreria di espressioni regolari è la funzione `search()`.
-Questo programma presenta un uso banale della funzione di ricerca:
+Puoi anche aggiungere ai segnalibri la pagina seguente, per fare esperimenti con le espressioni regolari mentre impari:
+
+<https://regex101.com/>
+
+Prima di poter usare il modulo delle espressioni regolari `re`, devi importarlo nel programma. L'uso più semplice del modulo delle espressioni regolari è la funzione `search()`. Il programma seguente mostra un uso banale della funzione `search`.
 
 \index{regex!search}
 
 \VerbatimInput{../code3/re01.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Il file viene aperto e viene letta ogni riga tramite un ciclo in cui viene utilizzata l'espressione regolare `search()` per visualizzare solo che contengono la stringa "From:". Questo programma non sfrutta il vero potere delle espressioni regolari: avremmo potuto usare altrettanto facilmente `line.find()` per ottenere lo stesso risultato.
+Apriamo il file, scorriamo ogni riga e usiamo la funzione `search()` delle espressioni regolari per stampare solo le righe che contengono la stringa `From:`. Questo programma non sfrutta la vera potenza delle espressioni regolari, perché avremmo potuto usare altrettanto facilmente `line.find()` per ottenere lo stesso risultato.
 
-\index{stringa!trova}
+\index{stringa!find}
 
-La potenza delle espressioni regolari viene raggiunta quando utilizzi i caratteri speciali nella stringa di ricerca che ti consentono di controllare con più precisione quali righe corrispondono alla stringa di ricerca. L'aggiunta di questi caratteri speciali alla nostra espressione regolare ci consente di eseguire abbinamenti ed estrazioni sofisticate tramite la stesura di un codice molto ridotto.
+La potenza delle espressioni regolari emerge quando aggiungiamo alla stringa di ricerca dei caratteri speciali, che ci permettono di controllare con più precisione quali righe corrispondono alla stringa. Aggiungendo questi caratteri speciali all'espressione regolare possiamo trovare corrispondenze ed estrarre dati in modo sofisticato, scrivendo pochissimo codice.
 
-Ad esempio, l'accento ^ viene utilizzato nelle espressioni regolari per trovare l'inizio di una riga. Potremmo modificare il nostro script per confrontare solo le righe in cui "From:" si trova all'inizio della riga, proprio come nell'esempio seguente:
+Ad esempio, nelle espressioni regolari l'accento circonflesso corrisponde all'"inizio" di una riga. Potremmo cambiare il programma in modo che trovi corrispondenze solo nelle righe in cui `From:` si trova all'inizio, come segue:
 
 \VerbatimInput{../code3/re02.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Ora lavora solo le righe che *iniziano con* la stringa "From:". Questo è un esempio molto elementare che avremmo potuto riprodurre utilizzando con il metodo `startswith()` incluso nella libreria delle stringhe. Ma serve per introdurre il concetto secondo cui le espressioni regolari possono contenere caratteri speciali che ci danno più controllo su ciò che confronterà l'espressione regolare.
+Ora troveremo corrispondenze solo nelle righe che *iniziano con* la stringa `From:`. È ancora un esempio molto semplice, che avremmo potuto realizzare in modo equivalente con il metodo `startswith()` delle stringhe. Ma serve a introdurre l'idea che le espressioni regolari contengono caratteri speciali che compiono un'azione e ci danno più controllo su ciò che corrisponderà all'espressione regolare.
 
-\index{stringa!iniziacon}
+\index{stringa!startswith}
 
-Confronto di caratteri nelle espressioni regolari
+Corrispondenza di caratteri nelle espressioni regolari
 -----------------------------------------
 
-Hai a disposizione un certo numero di caratteri speciali che ti permettono di costruire espressioni regolari molto potenti. Il carattere speciale più comunemente usato è il punto (.), che corrisponde a un qualsiasi carattere.
+Ci sono diversi altri caratteri speciali che ci permettono di costruire espressioni regolari ancora più potenti. Il carattere speciale più usato è il punto, che corrisponde a qualsiasi carattere.
 
 \index{carattere jolly}
-\index{regex!wild card}
+\index{regex!carattere jolly}
 
-Nell'esempio seguente, l'espressione regolare "F..m:" indica una qualsiasi stringa, come ad esempio "From:", "Fxxm:", "F12m:" o "F!@m:", data la presenza di due punti consecutivi (..).
+Nell'esempio seguente, l'espressione regolare `F..m:` corrisponderebbe a una qualsiasi delle stringhe `From:`, `Fxxm:`, `F12m:` o `F!@m:`, perché nell'espressione regolare i punti corrispondono a qualsiasi carattere.
 
 \VerbatimInput{../code3/re03.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-È una funzione particolarmente potente se combinata con la capacità di indicare che un carattere può essere ripetuto un numero qualsiasi di volte inserendo i caratteri "\*" o "+" nell'espressione regolare. Questi caratteri speciali fanno sì che invece di corrispondere a un singolo carattere nella stringa di ricerca, corrispondono a zero o più caratteri (nel caso dell'asterisco) o uno o più caratteri (nel caso del segno più).
+Questa caratteristica è particolarmente potente se combinata con la possibilità di indicare, con i caratteri `*` o `+` nell'espressione regolare, che un carattere può essere ripetuto un numero qualsiasi di volte. Questi caratteri speciali significano che, invece di corrispondere a un singolo carattere nella stringa di ricerca, corrispondono a zero o più caratteri (nel caso dell'asterisco) o a uno o più caratteri (nel caso del segno più).
 
-Possiamo ridurre ulteriormente le righe da controllare usando un carattere *wild card* ripetuto, come nel seguente esempio:
+Possiamo restringere ancora di più le righe che corrispondono, usando un *carattere jolly* (wild card) ripetuto, come nell'esempio seguente:
 
 \VerbatimInput{../code3/re04.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-La stringa di ricerca "`^`From:.+@" restringe l'analisi alle righe che iniziano con correttamente alle righe che iniziano con "From:", seguite da uno o più caratteri (".+"), dal carattere chiocciola, come nell'esempio seguente:
+La stringa di ricerca `^From:.+@` corrisponderà correttamente alle righe che iniziano con `From:`, seguito da uno o più caratteri (`.+`), seguiti da una chiocciola. Quindi corrisponderà alla riga seguente:
 
-*`From:stephen.marquard@`*`uct.ac.za`
+~~~~
+From: stephen.marquard@uct.ac.za
+~~~~
 
-Puoi pensare al carattere wildcard ".+" come all'estensione del controllo di tutti i caratteri inclusi tra i due punti e la chiocciola.
+Puoi immaginare che il carattere jolly `.+` si espanda fino a corrispondere a tutti i caratteri compresi tra il carattere dei due punti e la chiocciola.
 
-*`From :.+ @ `*
+~~~~
+From:.+@
+~~~~
 
-È bene pensare ai caratteri più e asterisco come "invadenti". Ad esempio, la stringa seguente corrisponderebbe all'ultimo carattere chiocciola mentre ".+" andrebbe oltre, come mostrato di seguito:
+È utile pensare al segno più e all'asterisco come "invadenti" o *avidi* (greedy). Ad esempio, nella stringa seguente la corrispondenza arriverebbe fino all'ultima chiocciola della stringa, quella in `cwen@iupui.edu`, perché `.+` spinge verso l'esterno.
 
-*`From: stephen.marquard@uct.ac.za, csev@umich.edu, e cwen @ `*` iupui.edu`
+~~~~
+From: stephen.marquard@uct.ac.za, csev@umich.edu, and cwen@iupui.edu
+~~~~
 
-È possibile far sì che l'asterisco o il segno più non siano così "avidi" aggiungendo un altro carattere. Fai riferimento alla documentazione dettagliata per informazioni su come disattivare questo avido comportamento.
+È possibile dire a un asterisco o a un segno più di non essere così "avido". Se aggiungi `?`, in modo da ottenere `.*?` o `.+?`, la tua regex corrisponderà alla primissima occorrenza anziché all'ultima. Nell'esempio qui sopra, usando `.+?@` la corrispondenza arriverebbe invece alla prima chiocciola, quella in `stephen.marquard@uct.ac.za`. Per maggiori dettagli, vedi la [documentazione di Python sui quantificatori avidi e non avidi](https://docs.python.org/3/library/re.html).
 
 \index{avido}
 
-Estrazione dei dati utilizzando le espressioni regolari
+Estrarre dati con le espressioni regolari
 -----------------------------------------
 
-Se vogliamo estrarre dei dati da una stringa in Python possiamo usare il metodo `findall()` per selezionare tutte le sottostringhe che corrispondono a un'espressione regolare. Pensiamo, ad esempio, di voler estrarre qualsiasi cosa che assomigli ad un indirizzo email da qualsiasi riga indipendentemente dalla posizione. Ad esempio vogliamo estrarre gli indirizzi email contenuti in ognuna delle seguenti righe:
+Se vogliamo estrarre dati da una stringa in Python, possiamo usare la funzione `findall()` per estrarre tutte le sottostringhe che corrispondono a un'espressione regolare. Supponiamo di voler estrarre da qualsiasi riga tutto ciò che somiglia a un indirizzo email, indipendentemente dal formato. Ad esempio, vogliamo ricavare gli indirizzi email da ognuna delle righe seguenti:
 
 ~~~~
 From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
@@ -98,50 +93,47 @@ Received: (from apache@localhost)
 Author: stephen.marquard@uct.ac.za
 ~~~~
 
-Chiaramente non vogliamo scrivere del codice per ciascun caso suddividendo e segmentando in modo diverso ogni riga. Questo programma seguente usa `findall()` per trovare le righe contenenti al loro interno indirizzi e-mail e ne estraggano quest'ultima.
+Non vogliamo scrivere codice per ciascun tipo di riga, con divisioni e slice diverse per ogni riga. Il programma seguente usa `findall()` per trovare le righe che contengono indirizzi email ed estrarre uno o più indirizzi da ciascuna di quelle righe.
 
 \index{findall}
 \index{regex!findall}
 
 \VerbatimInput{../code3/re05.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Il metodo `findall()` ricerca la stringa nel secondo argomento e restituisce un elenco di tutte le stringhe che sembrano indirizzi email. Stiamo usando una sequenza di due caratteri che corrisponde a un carattere diverso da spazio (`\`S). L'output dello script sarà:
+La funzione `findall()` cerca nella stringa del secondo argomento e restituisce una lista di tutte le stringhe che sembrano indirizzi email. Usiamo una sequenza di due caratteri che corrisponde a un carattere diverso dallo spazio bianco (`\S`). Noterai che abbiamo anche aggiunto la lettera `r` subito prima dell'espressione regolare; così diciamo a Python di interpretarla come una *stringa raw* (raw string) e di non trattare i backslash come caratteri di escape (come quello che usiamo in `\n`).
+
+L'output del programma sarebbe:
 
 ~~~~
 ['csev@umich.edu', 'cwen@iupui.edu']
 ~~~~
 
-Parafrasando l'espressione regolare stiamo cercando delle sottostringhe con almeno un carattere diverso da spazio seguito da un carattere chiocciola e da almeno un altro carattere diverso dallo spazio. "'\'S+" corrisponde a quanti più caratteri possibile diversi dallo spazio.
+Tradotta, l'espressione regolare dice che cerchiamo sottostringhe che hanno almeno un carattere diverso dallo spazio bianco, seguito da una chiocciola, seguita da almeno un altro carattere diverso dallo spazio bianco. `\S+` corrisponde al maggior numero possibile di caratteri diversi dallo spazio bianco.
 
-L'espressione regolare ha trovato due corrispondenze (csev@umich.edu e cwen@iupui.edu), ma ha scartato la stringa "@2PM" perché non sono presenti caratteri diversi dallo spazio *prima* del carattere chiocciola. Possiamo usare questa espressione regolare in un programma per leggere tutte le righe di un file e visualizzare qualsiasi cosa simile ad un indirizzo email come nell'esempio seguente:
+L'espressione regolare troverebbe due corrispondenze (`csev@umich.edu` e `cwen@iupui.edu`), ma non corrisponderebbe alla stringa `@2PM`, perché non ci sono caratteri diversi dallo spazio *prima* della chiocciola. Possiamo usare questa espressione regolare in un programma per leggere tutte le righe di un file e stampare tutto ciò che somiglia a un indirizzo email, come segue:
 
 \VerbatimInput{../code3/re06.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Viene letta ogni riga e quindi estratte tutte le sottostringhe che corrispondono alla nostra espressione regolare. Poiché `findall()` restituisce un elenco, controlliamo se il numero di elementi nel nostro elenco è maggiore di zero per visualizzare solo le righe in cui abbiamo trovato almeno una sottostringa che somigli ad un indirizzo email.
+Leggiamo ogni riga e poi estraiamo tutte le sottostringhe che corrispondono all'espressione regolare. Poiché `findall()` restituisce una lista, controlliamo semplicemente se il numero di elementi nella lista restituita è maggiore di zero, per stampare solo le righe in cui abbiamo trovato almeno una sottostringa che somiglia a un indirizzo email.
 
-Se utilizziamo il programma con `mbox.txt` otterremo il seguente risultato:
+Se eseguiamo il programma su `mbox-short.txt` otteniamo l'output seguente:
 
 ~~~~
-['wagnermr@iupui.edu']
-['cwen@iupui.edu']
-['<postmaster@collab.sakaiproject.org>']
-['<200801032122.m03LMFo4005148@nakamura.uits.iupui.edu>']
-['<source@collab.sakaiproject.org>;']
+...
 ['<source@collab.sakaiproject.org>;']
 ['<source@collab.sakaiproject.org>;']
 ['apache@localhost)']
 ['source@collab.sakaiproject.org;']
+['cwen@iupui.edu']
+['source@collab.sakaiproject.org']
+['cwen@iupui.edu']
+['cwen@iupui.edu']
+['wagnermr@iupui.edu']
 ~~~~
 
-Alcuni degli indirizzi email presentano all'inizio o alla fine caratteri non corretti come "`<`" o ";". Ora dobbiamo indicare che siamo interessati solo alle stringhe che iniziano e finiscono con una lettera o un numero.
+Alcuni degli indirizzi email hanno caratteri sbagliati come `<` o `;` all'inizio o alla fine. Stabiliamo che ci interessa solo la parte della stringa che inizia e finisce con una lettera o un numero.
 
-Per fare ciò sfruttiamo un'altra caratteristica delle espressioni regolari: le parentesi quadre. Queste vengono utilizzate per indicare un insieme di più caratteri accettabili che siamo disposti a considerare corrispondenti. In un certo senso, "'\'S" chiede di confrontare l'insieme di "caratteri diversi dallo spazio". Ora saremo un po' più espliciti in termini di caratteri che confronteremo.
+Per farlo, usiamo un'altra caratteristica delle espressioni regolari. Le parentesi quadre servono a indicare un insieme di più caratteri accettabili, che siamo disposti a considerare corrispondenti. In un certo senso, `\S` chiede la corrispondenza con l'insieme dei "caratteri diversi dallo spazio bianco". Ora saremo un po' più espliciti sui caratteri da far corrispondere.
 
 Ecco la nostra nuova espressione regolare:
 
@@ -149,16 +141,13 @@ Ecco la nostra nuova espressione regolare:
 [a-zA-Z0-9]\S*@\S*[a-zA-Z]
 ~~~~
 
-Sta diventando tutto un po' complicato e puoi iniziare a capire perché le espressioni regolari vanno considerate loro stesse un piccolo linguaggio. Per tradurre questa espressione regolare: cerchiamo sottostringhe che inizino con una *singola* lettera minuscola o maiuscola o un numero "[a-zA-Z0-9]", seguito da zero o più caratteri non vuoti ("\'S'\*"), da una chiocciola, da zero o più caratteri non vuoti ("\'S*"), da una lettera maiuscola o minuscola. Nota che siamo passati da "+" a "\*" per indicare zero o più caratteri non vuoti dato che "[a-zA-Z0-9]" è già considerato un carattere non vuoto. Ricorda che "\*" o "+" si applicano al singolo carattere immediatamente a sinistra del segno stesso.
+Sta diventando un po' complicato e puoi cominciare a capire perché le espressioni regolari sono un piccolo linguaggio a sé stante. Tradotta, questa espressione regolare dice che cerchiamo sottostringhe che iniziano con un *singolo* carattere (lettera minuscola, lettera maiuscola o numero) `[a-zA-Z0-9]`, seguito da zero o più caratteri diversi dallo spazio (`\S*`), seguiti da una chiocciola, seguita da zero o più caratteri diversi dallo spazio (`\S*`), seguiti da una lettera maiuscola o minuscola. Nota che siamo passati da `+` a `*` per indicare zero o più caratteri diversi dallo spazio, perché `[a-zA-Z0-9]` è già un carattere diverso dallo spazio. Ricorda che `*` o `+` si applica al singolo carattere immediatamente a sinistra del più o dell'asterisco.
 
-\index{regex!insiemi di caratteri (parentesi)}
+\index{regex!insieme di caratteri (parentesi quadre)}
 
-Se usiamo questa espressione nel nostro programma, i nostri dati appariranno molto più puliti:
+Se usiamo questa espressione nel programma, i dati sono molto più puliti:
 
 \VerbatimInput{../code3/re07.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
 ~~~~
 ...
@@ -172,61 +161,60 @@ Se usiamo questa espressione nel nostro programma, i nostri dati appariranno mol
 ['apache@localhost']
 ~~~~
 
-Nota che "source@collab.sakaiproject.org", la nostra espressione regolare ha eliminato due lettere ("`>`;") alla fine delle stringhe. Questo perché quando accodiamo "[a-zA-Z]" alla fine della nostra espressione regolare, vogliamo che qualsiasi stringa trovata debba terminare con una lettera. In altre parole, il carattere "'>'" dopo "sakaiproject.org`>`;" viene ignorato perchè il sistema si ferma sull'ultima lettera che rispetti i parametri di ricerca (ovvero "g" è l'ultima corrispondenza valida). Ricorda inoltre che l'output del programma è un elenco composto da un'unica.
+Nota che nelle righe con `source@collab.sakaiproject.org` l'espressione regolare ha eliminato due caratteri alla fine della stringa (`>;`). Questo succede perché, quando aggiungiamo `[a-zA-Z]` alla fine dell'espressione regolare, pretendiamo che qualsiasi stringa trovata dal parser delle espressioni regolari finisca con una lettera. Quindi, quando vede il `>` alla fine di `sakaiproject.org>;`, si ferma semplicemente all'ultima lettera "corrispondente" che ha trovato (cioè la `g` era l'ultima corrispondenza valida).
+
+Nota anche che l'output del programma è una lista Python che ha una stringa come unico elemento.
 
 Combinare ricerca ed estrazione
 ----------------------------------
 
-Immagina che si debbano trovare i numeri contenuti nelle righe che iniziano con "X-" come, ad esempio:
+Se vogliamo trovare i numeri nelle righe che iniziano con la stringa `X-`, come:
 
 ~~~~
 X-DSPAM-Confidence: 0.8475
 X-DSPAM-Probability: 0.0000
 ~~~~
 
-insomma non vogliamo i numeri in virgola mobile provenienti da una qualsiasi riga; vogliamo soltanto i numeri contenuti nelle righe che hanno la sintassi sopra indicata. Possiamo costruire la seguente espressione regolare per selezionare le righe che ci interessano:
+non vogliamo semplicemente tutti i numeri in virgola mobile di tutte le righe. Vogliamo estrarre i numeri solo dalle righe che hanno la sintassi qui sopra.
+
+Possiamo costruire la seguente espressione regolare per selezionare le righe:
 
 ~~~~
 ^X-.*: [0-9.]+
 ~~~~
 
-In altre parole, stiamo dicendo al pc che stiamo cercando le righe che iniziano con "X-", seguite da zero o più caratteri (".\*"), da due punti (":") e da uno spazio. Dopo lo spazio, cerchiamo uno o più caratteri numerici (0-9) o un punto "[0-9.]+". Nota che all'interno delle parentesi quadre il punto corrisponde a un punto (in altre parole non è un carattere wildcard tra parentesi quadre).
+Traducendo, diciamo che vogliamo le righe che iniziano con `X-`, seguito da zero o più caratteri (`.*`), seguiti dai due punti (`:`) e poi da uno spazio. Dopo lo spazio cerchiamo uno o più caratteri che siano una cifra (0-9) o un punto `[0-9.]+`. Nota che dentro le parentesi quadre il punto corrisponde a un punto vero e proprio (cioè tra le parentesi quadre non è un carattere jolly).
 
-Questa è un'espressione molto stringente che corrisponderà quasi solo alle righe che ci interessano:
+È un'espressione molto restrittiva, che corrisponderà praticamente solo alle righe che ci interessano, come segue:
 
 \VerbatimInput{../code3/re10.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Quando eseguirai il programma, vedrai che verranno visualizzate solo le righe che stiamo cercando.
+Quando eseguiamo il programma, vediamo i dati filtrati per bene, in modo da mostrare solo le righe che cerchiamo.
 
 ~~~~
 X-DSPAM-Confidence: 0.8475
 X-DSPAM-Probability: 0.0000
 X-DSPAM-Confidence: 0.6178
 X-DSPAM-Probability: 0.0000
+...
 ~~~~
 
-Ora dobbiamo risolvere il problema dell'estrazione dei numeri. Anche se sarebbe abbastanza semplice usare `split`, possiamo sfruttare un'altra caratteristica delle espressioni regolari per cercare e analizzare allo stesso tempo le righe.
+Ma ora dobbiamo risolvere il problema di estrarre i numeri. Anche se sarebbe abbastanza semplice usare `split`, possiamo usare un'altra caratteristica delle espressioni regolari per cercare e analizzare la riga allo stesso tempo.
 
-\index{string!split}
+\index{stringa!split}
 
-Le parentesi sono considerate un altro carattere speciale nelle espressioni regolari. Se aggiungi le parentesi a un'espressione regolare, queste vengono ignorate durante le operazioni di ricerca delle stringhe. Se però utilizzi `findall()`, le parentesi indicano che non solo vuoi effettuare una ricerca, ma vuoi estrarre la porzione di riga che corrisponde all'espressione regolare.
+Le parentesi tonde sono un altro carattere speciale delle espressioni regolari. Quando aggiungi le parentesi tonde a un'espressione regolare, vengono ignorate nella ricerca della corrispondenza con la stringa. Ma quando usi `findall()`, le parentesi tonde indicano che, anche se vuoi che corrisponda l'intera espressione, ti interessa estrarre solo una parte della sottostringa che corrisponde all'espressione regolare.
 
 \index{regex!parentesi}
-\index{parentesi!espressioni regolari}
+\index{parentesi!espressione regolare}
 
-Apportiamo ora la seguente modifica al nostro script:
+Quindi modifichiamo il programma come segue:
 
 \VerbatimInput{../code3/re11.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Invece di utilizzare `search()`, aggiungendo le parentesi attorno alla parte dell'espressione regolare che rappresenta il numero in virgola mobile, vogliamo che `findall()` ci restituisca solo la parte in virgola mobile della stringa confrontata.
+Invece di chiamare `search()`, aggiungiamo le parentesi tonde intorno alla parte dell'espressione regolare che rappresenta il numero in virgola mobile, per indicare che `findall()` ci deve restituire, della stringa corrispondente, solo la parte con il numero in virgola mobile.
 
-L'output di questo programma sarà il seguente:
+L'output di questo programma è il seguente:
 
 ~~~~
 ['0.8475']
@@ -235,23 +223,24 @@ L'output di questo programma sarà il seguente:
 ['0.0000']
 ['0.6961']
 ['0.0000']
-..
+...
 ~~~~
 
-Anche se i numeri sono ancora parte di un elenco e devono essere convertiti da stringhe a numeri in virgola mobile, grazie al potere delle espressioni regolari abbiamo potuto cercare ed estrarre le informazioni che ci interessano.
+I numeri sono ancora in una lista e devono essere convertiti da stringhe a numeri in virgola mobile, ma abbiamo sfruttato la potenza delle espressioni regolari per cercare ed estrarre le informazioni che ci interessavano.
 
-Voglio farti un altro esempio di questa tecnica: se dai un'occhiata al file, vedrai un certo numero di righe simili alla seguente:
+Ecco un altro esempio di questa tecnica: se guardi il file, ci sono diverse righe della forma:
 
+~~~~
 Details: http://source.sakaiproject.org/viewsvn/?view=rev&rev=39772
+~~~~
 
-Se volessimo estrarre tutti i numeri delle versioni (i numeri interi alla fine della riga) utilizzando la tecnica precedente, potremmo scrivere lo script seguente:
+Se volessimo estrarre tutti i numeri di revisione (il numero intero alla fine di queste righe) con la stessa tecnica vista sopra, potremmo scrivere il programma seguente:
 
 \VerbatimInput{../code3/re12.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Lasciami tradurre la nostra espressione regolare: stiamo cercando le righe che iniziano con "Details:", seguito da un numero qualsiasi di caratteri (".\*"), seguito da "rev=", e quindi da una o più cifre. Vogliamo trovare le righe che combacino con l'intera espressione ma deve essere estratto il numero intero presente alla fine della riga, come indicato da "[0-9] +" racchiuso tra parentesi. Quando eseguiamo il programma, otteniamo il seguente risultato:
+Tradotta, l'espressione regolare dice che cerchiamo le righe che iniziano con `Details:`, seguito da un numero qualsiasi di caratteri (`.*`), seguiti da `rev=` e poi da una o più cifre. Vogliamo trovare le righe che corrispondono all'intera espressione, ma vogliamo estrarre solo il numero intero alla fine della riga, quindi racchiudiamo `[0-9]+` tra parentesi tonde e aggiungiamo `$` per indicare che la corrispondenza deve trovarsi proprio alla fine della riga.
+
+Quando eseguiamo il programma, otteniamo l'output seguente:
 
 ~~~~
 ['39772']
@@ -261,38 +250,37 @@ Lasciami tradurre la nostra espressione regolare: stiamo cercando le righe che i
 ...
 ~~~~
 
-Ricorda che "[0-9] +" è "avido" e tenta di includere quante più cifre nella stringa prima di estrarla. Questo comportamento "avido" è il motivo per cui otteniamo tutte e cinque le cifre per ogni numero. La libreria di espressioni regolari si espande in entrambe le direzioni fino a quando non incontra un carattere non numerico o l'inizio o la fine di una riga.
+Ricorda che `[0-9]+` è "avido" e cerca di formare la stringa di cifre più lunga possibile prima di estrarle. Questo comportamento "avido" è il motivo per cui otteniamo tutte e cinque le cifre di ogni numero. Il modulo delle espressioni regolari si espande in entrambe le direzioni finché non incontra un carattere che non è una cifra, oppure l'inizio o la fine di una riga.
 
-Ora puoi utilizzare le espressioni regolari per rifare un esercizio visto in precedenza in cui eravamo interessati all'ora del giorno di ciascuna mail. Abbiamo cercato questo tipo di righe:
+Ora possiamo usare le espressioni regolari per rifare un esercizio che abbiamo visto prima nel libro, in cui ci interessava l'ora del giorno di ogni messaggio di posta. Cercavamo righe della forma:
 
 ~~~~
 From stephen.marquard@uct.ac.za Sat Jan  5 09:14:16 2008
 ~~~~
 
-ed in ognuna abbiamo estratto l'ora del giorno. In precedenza abbiamo utilizzato due chiamate a `split`: per prima cosa la riga è stata divisa in parole e poi abbiamo estratto la quinta parola e diviso nuovamente la riga al carattere due punti per tirare fuori i due caratteri che ci interessavano. Nonostante abbia funzionato, in realtà il nostro codice è piuttosto fragile: dato che presuppone che le righe siano ben formattate. Se dovessimo aggiungere un numero congruo di controlli degli errori (o un grande blocco try/except) per assicurarci che il programma non si blocchi quando incontra righe formattate in modo errato, il codice si espanderebbe di almeno 10-15 righe diventando piuttosto difficile da leggere.
+e volevamo estrarre l'ora del giorno da ogni riga. In precedenza l'abbiamo fatto con due chiamate a `split`. Prima la riga è stata divisa in parole, poi abbiamo estratto la sesta parola e l'abbiamo divisa di nuovo con il carattere dei due punti, per estrarre i due caratteri che ci interessavano.
 
-Possiamo farlo in un modo molto più semplice tramite la seguente espressione regolare:
+Anche se ha funzionato, in realtà il risultato è un codice piuttosto fragile, che presuppone che le righe siano ben formattate. Se dovessi aggiungere abbastanza controlli degli errori (o un grande blocco `try`/`except`) per garantire che il programma non fallisse mai davanti a righe formattate in modo sbagliato, il codice si gonfierebbe fino a 10-15 righe piuttosto difficili da leggere.
+
+Possiamo farlo in modo molto più semplice con la seguente espressione regolare:
 
 ~~~~
 ^From .* [0-9][0-9]:
 ~~~~
 
-Con questa espressione regolare stiamo cercando le righe che inizino con "From " (nota lo spazio), seguito da un numero qualsiasi di caratteri (".\*"), poi da uno spazio, da due cifre "[0-9][0-9] ", ed infine un carattere di due punti. Questa però è solo la definizione del tipo di righe che stiamo cercando.
+Tradotta, questa espressione regolare dice che cerchiamo le righe che iniziano con `"From "` (nota lo spazio), seguito da un numero qualsiasi di caratteri (`.*`), seguiti da uno spazio, seguito da due cifre `[0-9][0-9]`, seguite da un carattere dei due punti. Questa è la definizione del tipo di righe che cerchiamo.
 
-Per estrarre l'ora abbiamo bisogno di utilizzare `findall()`, e di aggiungere le parentesi attorno alle due cifre come indicato qui sotto:
+Per estrarre solo l'ora con `findall()`, aggiungiamo le parentesi tonde intorno alle due cifre, come segue:
 
 ~~~~
 ^From .* ([0-9][0-9]):
 ~~~~
 
-Ora possiamo scrivere il nostro script:
+Ne risulta il programma seguente:
 
 \VerbatimInput{../code3/re13.py}
-\begin{trinketfiles}
-../code3/mbox-short.txt
-\end{trinketfiles}
 
-Una volta eseguito il programma, produrrà il seguente output:
+Quando il programma viene eseguito, produce l'output seguente:
 
 ~~~~
 ['09']
@@ -302,74 +290,74 @@ Una volta eseguito il programma, produrrà il seguente output:
 ...
 ~~~~
 
-Carattere Escape
+Carattere di escape
 ----------------
 
-Dato che utilizziamo caratteri speciali nelle espressioni regolari per indicare l'inizio o la fine di una riga o specificare i caratteri wild card, abbiamo bisogno di un modo per indicare che questi sono caratteri "normali" e vogliamo confrontarli con caratteri reali come il segno di dollaro o un accento circonflesso.
+Le espressioni regolari usano caratteri speciali come `^` per corrispondere all'inizio di una riga, `$` per la fine di una riga e `.` come carattere jolly; a volte però vogliamo una corrispondenza letterale con quei caratteri. Ci serve un modo per indicare che vogliamo la corrispondenza con il carattere vero e proprio, come un accento circonflesso, un simbolo del dollaro o un punto.
 
-Possiamo indicare questa intenzione anteponendo backslash al carattere che ci interessa. Ad esempio, possiamo individuare gli importi in denaro tramite la seguente espressione regolare.
+Possiamo indicare che vogliamo semplicemente la corrispondenza con un carattere anteponendogli un backslash. Ad esempio, possiamo trovare importi di denaro con la seguente espressione regolare.
 
 ~~~~ {.python}
 import re
 x = 'We just received $10.00 for cookies.'
-y = re.findall('\$[0-9.]+',x)
+y = re.findall(r'\$[0-9.]+',x)
 ~~~~
 
-Dal momento che facciamo precedere backslash al simbolo del dollaro, questo verrà interpretato come simbolo del dollaro anziché "fine della riga". Il resto dell'espressione regolare corrisponderà a una o più cifre o al carattere del punto.
+Poiché anteponiamo un backslash al simbolo del dollaro, questo corrisponde davvero al simbolo del dollaro nella stringa di input, invece che alla "fine della riga", e il resto dell'espressione regolare corrisponde a una o più cifre o al carattere punto. Ricorda, come abbiamo visto sopra, che dentro le parentesi quadre i caratteri non sono "speciali". Quindi, quando diciamo `[0-9.]`, intendiamo proprio cifre o un punto. Fuori dalle parentesi quadre, il punto è il carattere "jolly" e corrisponde a qualsiasi carattere. Dentro le parentesi quadre, il punto è un punto.
 
-*Nota:* All'interno di parentesi quadre, i caratteri non sono considerati "speciali". Quindi quando diciamo "[0-9.]", indichiamo effettivamente numeri o il punto. Al di fuori delle parentesi quadre, il punto è visto come un carattere "wild card" che corrisponde a qualsiasi carattere. Te lo ripeto: all'interno delle parentesi quadre il punto è solo un punto.
-
-Sommario
+Riepilogo
 -------
 
-Anche se abbiamo solo scalfito la superficie del mondo delle espressioni regolari, ora hai un po' imparato la struttura del loro linguaggio. Sono stringhe di ricerca contenenti caratteri speciali che comunicano i tuoi desideri al sistema delle espressioni regolari definendo cosa è "coincidente" e cosa va estratto dalle stringhe corrispondenti.
+Anche se abbiamo solo scalfito la superficie delle espressioni regolari, abbiamo imparato un po' del loro linguaggio. Sono stringhe di ricerca con caratteri speciali al loro interno, che comunicano al sistema delle espressioni regolari ciò che vuoi: cosa definisce una "corrispondenza" e cosa viene estratto dalle stringhe corrispondenti. Ecco alcuni di quei caratteri speciali e di quelle sequenze di caratteri:
 
-Ecco alcuni di quei caratteri speciali e sequenze di caratteri:
+`^` Corrisponde all'inizio della riga.
 
-`^` Corrisponde all'inizio riga.
+`$` Corrisponde alla fine della riga.
 
-`$` Corrisponde alla fine riga.
+`.` Corrisponde a qualsiasi carattere (un carattere jolly).
 
-`.` Corrisponde a qualsiasi carattere (un carattere wild-card).
+`\s` Corrisponde a un carattere di spazio bianco.
 
-`\s` corrisponde a uno spazio.
+`\S` Corrisponde a un carattere diverso dallo spazio bianco (l'opposto di `\s`).
 
-`\S` corrisponde a un carattere diverso dallo spazio (opposto a `\s`).
+`*` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere zero o più volte.
 
-`*` Si applica al carattere immediatamente precedente e indica zero o più dei ripetizioni dello stesso.
+`*?` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere zero o più volte in "modalità non avida".
 
-`*?` Si applica al carattere immediatamente precedente e indica zero o più dei ripetizioni dello stesso in "modalità non avida".
+`+` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere una o più volte.
 
-`+` Si applica al carattere immediatamente precedente e indica uno o più dei caratteri precedenti.
+`+?` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere una o più volte in "modalità non avida".
 
-`+?` Si applica al carattere immediatamente precedente e indica uno o più dei caratteri precedenti in "modalità non avida".
+`?` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere zero o una volta.
 
-`[aeiou]` Corrisponde a un singolo carattere fintanto che quel carattere si trova nell'insieme specificato. In questo esempio, ricercherebbe "a", "e", "i", "o" o "u" e nessun altro carattere.
+`??` Si applica al carattere o ai caratteri immediatamente precedenti e indica che devono corrispondere zero o una volta in "modalità non avida".
 
-`[a-z0-9]` È possibile specificare intervalli di caratteri utilizzando il segno meno (-). In questo esempio si tratta di un singolo carattere che deve essere una lettera minuscola o una cifra.
+`[aeiou]` Corrisponde a un singolo carattere, purché quel carattere sia nell'insieme specificato. In questo esempio corrisponderebbe a `a`, `e`, `i`, `o` o `u`, ma a nessun altro carattere.
 
-`[^A-Za-z]` Quando il primo carattere nella notazione è un accento circonflesso, si inverte la logica. In questo esempio viene ricercato un qualsiasi singolo carattere *diverso da* una lettera maiuscola o minuscola.
+`[a-z0-9]` Puoi specificare intervalli di caratteri con il segno meno. Questo esempio è un singolo carattere che deve essere una lettera minuscola o una cifra.
 
-`()` Quando le parentesi vengono aggiunte a un'espressione regolare vengono ignorate ai fini della ricerca, ma consentono di estrarre un particolare sottoinsieme della stringa desiderata, diversamente da quanto accade con `findall()` dove viene considerata l'intera riga.
+`[^A-Za-z]` Quando il primo carattere nella notazione dell'insieme è un accento circonflesso, la logica si inverte. Questo esempio corrisponde a un singolo carattere qualsiasi, purché *diverso da* una lettera maiuscola o minuscola.
 
-`\`b Corrisponde alla stringa vuota ma solo all'inizio o alla fine di una parola.
+`( )` Quando si aggiungono parentesi tonde a un'espressione regolare, vengono ignorate ai fini della corrispondenza, ma ti permettono di estrarre un particolare sottoinsieme della stringa corrispondente, invece dell'intera stringa, quando usi `findall()`.
 
-`\`B Corrisponde alla stringa vuota ma non all'inizio o alla fine di una parola.
+`\b` Corrisponde alla stringa vuota, ma solo all'inizio o alla fine di una parola.
 
-`\`d Corrisponde a qualsiasi cifra decimale compresa nell'insieme [0-9].
+`\B` Corrisponde alla stringa vuota, ma non all'inizio o alla fine di una parola.
 
-`\`D Corrisponde a qualsiasi carattere non numerico ed è equivalente al set [`^`0-9].  
+`\d` Corrisponde a qualsiasi cifra decimale; equivale all'insieme `[0-9]`.
 
-Sezione bonus per utenti Unix/Linux
+`\D` Corrisponde a qualsiasi carattere che non sia una cifra; equivale all'insieme `[^0-9]`.
+
+Sezione bonus per gli utenti Unix / Linux
 ------------------------------------
 
-Il supporto per la ricerca di file tramite espressioni regolari è stato incorporato nel sistema operativo Unix sin dagli anni '60 ed è disponibile, in una forma o in un'altra, in quasi tutti i linguaggi di programmazione.
+Il supporto per la ricerca nei file con le espressioni regolari è incorporato nel sistema operativo Unix fin dagli anni '60 ed è disponibile, in una forma o nell'altra, in quasi tutti i linguaggi di programmazione.
 
 \index{grep}
 
-Esiste infatti un programma a riga di comando incorporato in Unix chiamato *grep* (Generalized Regular Expression Parser) che funziona più o meno come mostrato negli esempi di `search()` di questo capitolo. Quindi se usi un sistema Macintosh o Linux, puoi provare questo comando nella finestra della riga di comando:
+In effetti, c'è un programma a riga di comando incorporato in Unix, chiamato `grep` (dal comando `g/re/p` dell'editor `ed`: Global Regular Expression Print), che fa più o meno le stesse cose degli esempi con `search()` di questo capitolo. Quindi, se hai un sistema Macintosh o Linux, puoi provare i seguenti comandi nella finestra della riga di comando.
 
-~~~~ {.shell}
+~~~~ {.bash}
 $ grep '^From:' mbox-short.txt
 From: stephen.marquard@uct.ac.za
 From: louis@media.berkeley.edu
@@ -377,97 +365,185 @@ From: zqian@umich.edu
 From: rjlowe@iupui.edu
 ~~~~
 
-`Grep` mostra le righe che iniziano con la stringa "From:" presenti nel file `mbox-short.txt`. Quando farai un po' di pratica con il comando `grep` e studierai la sua documentazione, noterai alcune sottili differenze tra il funzionamento delle espressioni regolari in Python e in `grep`. Ad esempio, `grep` non supporta il carattere non vuoto "\S", quindi per ottenere lo stesso risultato dovrai usare una notazione per gli insiemi leggermente più complessa: "['^']" che indica di individuare un carattere diverso da uno spazio.  
+Questo comando dice a `grep` di mostrarti le righe che iniziano con la stringa `From:` nel file `mbox-short.txt`. Se fai qualche esperimento con il comando `grep` e leggi la documentazione di `grep`, troverai alcune sottili differenze tra il supporto delle espressioni regolari in Python e quello in `grep`. Ad esempio, alcune versioni di `grep` non supportano il carattere diverso dallo spazio `\S`: in quel caso dovrai usare la notazione degli insiemi, leggermente più complessa, `[^ ]`, che significa semplicemente: corrisponde a qualsiasi carattere tranne uno spazio.
 
 Debug
 ---------
 
-Python è dotato di una documentazione integrata semplice e rudimentale che può essere molto utile se hai bisogno di un rapido aggiornamento per rinfrescare la memoria sul nome di un particolare metodo. Questa documentazione può essere visualizzata in modalità interattiva nell'interprete Python. Tramite il comando `help()`.
+Python ha una documentazione built-in semplice e rudimentale, che può essere molto utile se ti serve un rapido ripasso per rinfrescarti la memoria sul nome esatto di un particolare metodo. Questa documentazione si può consultare nell'interprete Python in modalità interattiva.
 
-~~~~
+Puoi aprire un sistema di aiuto interattivo con `help()`.
+
+~~~~ {.python}
 >>> help()
 
 help> modules
 ~~~~
 
-Se sai già quale modulo vuoi utilizzare, puoi usare il comando `dir()` per ottenere un elenco dei metodi disponibili nel modulo come nell'esempio sottostante:
+Se sai quale modulo vuoi usare, puoi usare il comando `dir()` per trovare le funzioni del modulo, come segue:
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> import re
 >>> dir(re)
-[.. 'compile', 'copy_reg', 'error', 'escape', 'findall',
-'finditer', 'match', 'purge', 'search', 'split', 'sre_compile',
-'sre_parse', 'sub', 'subn', 'sys', 'template']
+[.. 'compile', 'copyreg', 'enum', 'error', 'escape', 'findall',
+'finditer', 'fullmatch', 'functools', 'match', 'prefixmatch',
+'purge', 'search', 'split', 'sub', 'subn']
 ~~~~
 
-Utilizzando il comando dir è inoltre possibile ottenere una documentazione ridotta su uno specifico metodo.
+Puoi anche ottenere un po' di documentazione su un particolare metodo usando il comando `help` insieme al metodo che ti interessa.
 
-~~~~ {.python .trinket}
+~~~~ {.python}
 >>> help (re.search)
 Help on function search in module re:
 
 search(pattern, string, flags=0)
     Scan through string looking for a match to the pattern, returning
-    a match object, or None if no match was found.
+    a Match object, or None if no match was found.
 >>>
 ~~~~
 
-
-La documentazione integrata non è molto ampia ma può essere comunque utile quando hai fretta o non hai accesso a un browser Web o ad un motore di ricerca.
+La documentazione built-in non è molto ampia, ma può essere utile quando hai fretta o non hai accesso a un browser web o a un motore di ricerca.
 
 Glossario
 --------
 
+**Carattere jolly**
+: Un carattere speciale che corrisponde a qualsiasi carattere. Nelle espressioni regolari il carattere jolly è il punto.
+\index{carattere jolly}
+
 **Codice fragile**
-: Codice che funziona quando i dati di input sono in un formato particolare ma è soggetto a malfunzionamenti se c'è qualche variazione rispetto al formato corretto. Lo chiamiamo "codice fragile" perché si "rompe" facilmente.
+: Un codice che funziona quando i dati di input sono in un formato particolare, ma che tende a rompersi se c'è qualche scostamento dal formato corretto. Lo chiamiamo "codice fragile" perché si rompe facilmente.
 
 **Corrispondenza avida**
-: La nozione per indicare che in un'espressione regolare i caratteri "+" e "\*" si espandono verso l'esterno per corrispondere alla stringa più grande possibile.
+: L'idea che i caratteri `+` e `*` di un'espressione regolare si espandano verso l'esterno per corrispondere alla stringa più lunga possibile.
 \index{avido}
-\index{abbinamento avido}
-
-**Grep**
-: Comando disponibile nella maggior parte dei sistemi Unix che permette la ricerca nei file di testo di righe che soddisfino le espressioni regolari impostate dall'utente. Il nome del comando è l'acronimo di "Generalized Regular Expression Parser".
-\index{grep}
+\index{corrispondenza avida}
 
 **Espressione regolare**
-: Linguaggio per impostare ricerche complesse di stringhe. Un'espressione regolare può contenere caratteri speciali che indicano parametri come il focalizzare una ricerca solo all'inizio o alla fine di una riga e/o molte altre funzionalità simili.
+: Un linguaggio per esprimere stringhe di ricerca più complesse. Un'espressione regolare può contenere caratteri speciali che indicano che una ricerca corrisponde solo all'inizio o alla fine di una riga, o che offrono molte altre funzionalità simili.
 
-**Wild-card**
-: Un carattere speciale che indica qualsiasi carattere. Nelle espressioni regolari il carattere wild-card è il punto (.).
-\index{carattere jolly}
+**`grep`**
+: Un comando disponibile nella maggior parte dei sistemi Unix, che cerca nei file di testo le righe che corrispondono a espressioni regolari. Il nome viene dal comando `g/re/p` dell'editor `ed`, che sta per "Global Regular Expression Print".
+\index{grep}
 
 Esercizi
 ---------
 
-**Esercizio 1:** Scrivi un semplice programma che simuli il comportamento del comando `grep` di Unix. Fai che richieda all'utente l'inserimento di un'espressione regolare e poi ritorni il numero di righe che corrispondono alle specifiche della ricerca.
+**Esercizio 1:** Scrivi un semplice programma per simulare il funzionamento del comando `grep` di Unix. Chiedi all'utente di inserire un'espressione regolare e conta il numero di righe che corrispondono all'espressione regolare:
 
 ~~~~
 $ python grep.py
-Enter a regular expression: ^Author
-mbox.txt had 1798 lines that matched ^Author
+Inserisci un'espressione regolare: ^Author
+mbox.txt ha 1798 righe che corrispondono a ^Author
 
 $ python grep.py
-Enter a regular expression: ^X-
-mbox.txt had 14368 lines that matched ^X-
+Inserisci un'espressione regolare: ^X-
+mbox.txt ha 14368 righe che corrispondono a ^X-
 
 $ python grep.py
-Enter a regular expression: java$
-mbox.txt had 4218 lines that matched java$
+Inserisci un'espressione regolare: java$
+mbox.txt ha 4218 righe che corrispondono a java$
 ~~~~
 
-**Esercizio 2:** Scrivi un programma per trovare le stringhe contenenti:
+**Esercizio 2:** Scrivi un programma che cerchi le righe della forma:
 
 ~~~~
-`New Revision: 39772`
+New Revision: 39772
 ~~~~
 
-provvedendo ad estrarre il numero da ciascuna tramite l'uso del metodo `findall()` e di una espressione regolare. Calcola e visualizza la media dei numeri.  
+**Estrai il numero da ciascuna riga usando un'espressione regolare e la funzione `findall()`. Calcola la media dei numeri e stampa la media come intero.**
 
 ~~~~
-Enter file:mbox.txt
-38444.0323119
+Inserisci il nome del file: mbox.txt
+1790
+38549
 
-Enter file:mbox-short.txt
-39756.9259259
+Inserisci il nome del file: mbox-short.txt
+27
+39756
 ~~~~
+
+Facciamolo assieme
+------------------
+
+**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che estrae con un'espressione regolare i CAP (i codici di avviamento postale, di 5 cifre) da un elenco di indirizzi. Il programma gestisce anche gli indirizzi senza CAP.
+
+**Passaggi:**
+
+1.  Crea un file chiamato `estrai_cap.py`.
+
+2.  Importa il modulo `re` e crea una lista `addresses` con quattro indirizzi come stringhe: tre con il CAP e uno senza.
+
+3.  Scrivi l'espressione regolare `\b[0-9][0-9][0-9][0-9][0-9]\b`. Ogni `[0-9]` corrisponde a una cifra, quindi cinque `[0-9]` di seguito corrispondono a cinque cifre. `\b` corrisponde all'inizio o alla fine di una parola: così l'espressione non prende cinque cifre in mezzo a un numero più lungo. Scrivi l'espressione come stringa raw, con la `r` davanti.
+
+4.  Scorri la lista con un ciclo `for`. Per ogni indirizzo chiama `re.findall()` con l'espressione regolare e memorizza la lista restituita in una variabile `zip_code`.
+
+5.  Se la lista `zip_code` contiene almeno un elemento (`len(zip_code) > 0`), stampa l'indirizzo e il CAP trovato, cioè `zip_code[0]`. Altrimenti stampa che non è stato trovato nessun CAP.
+
+6.  Esegui il programma con `python estrai_cap.py` (su Linux e macOS spesso `python3 estrai_cap.py`).
+
+**Il programma finito:**
+
+~~~~ {.python}
+import re
+
+addresses = [
+    "Via Roma 12, 20100 Milano",
+    "Piazza Garibaldi 3, 40121 Bologna",
+    "Corso Italia, Napoli (senza CAP)",
+    "Viale Europa 8, 00144 Roma",
+]
+
+for address in addresses:
+    zip_code = re.findall(r'\b[0-9][0-9][0-9][0-9][0-9]\b', address)
+    if len(zip_code) > 0:
+        print(address, '->', zip_code[0])
+    else:
+        print(address, '-> nessun CAP trovato')
+~~~~
+
+Quando lo esegui, stampa:
+
+~~~~
+$ python estrai_cap.py
+Via Roma 12, 20100 Milano -> 20100
+Piazza Garibaldi 3, 40121 Bologna -> 40121
+Corso Italia, Napoli (senza CAP) -> nessun CAP trovato
+Viale Europa 8, 00144 Roma -> 00144
+~~~~
+
+I numeri civici `12`, `3` e `8` non corrispondono, perché hanno meno di cinque cifre. Il CAP trovato è una stringa: per questo `00144` conserva gli zeri iniziali.
+
+Prova da solo
+-------------
+
+**Consegna:** Scrivi un programma che cerchi gli hashtag (le parole che iniziano con `#`) in una stringa di testo. Estrai tutti gli hashtag con un'espressione regolare e `findall()`, stampa quanti sono in totale e poi stampa la lista degli hashtag distinti, senza ripetizioni, in ordine alfabetico. Per la lista senza ripetizioni puoi partire da una lista vuota e usare l'operatore `not in` e il metodo `sort`.
+
+**Una possibile soluzione:**
+
+~~~~ {.python}
+import re
+
+text = 'Oggi #python è bellissimo. Sto imparando #regex '
+text = text + 'con #python4e. Qualche hashtag si ripete: '
+text = text + '#python è ovunque, anche #programmazione conta.'
+
+hashtags = re.findall(r'#[a-zA-Z0-9]+', text)
+unique = []
+for word in hashtags:
+    if word not in unique:
+        unique.append(word)
+unique.sort()
+print('Hashtag trovati:', len(hashtags))
+print('Hashtag distinti:', unique)
+~~~~
+
+Se salvi il programma in `hashtag.py` e lo esegui, stampa:
+
+~~~~
+$ python hashtag.py
+Hashtag trovati: 5
+Hashtag distinti: ['#programmazione', '#python', '#python4e', '#regex']
+~~~~
+
+`#python` compare due volte nel testo: per questo gli hashtag trovati sono 5 e quelli distinti 4. L'insieme `[a-zA-Z0-9]` contiene solo lettere e cifre, quindi la corrispondenza si ferma prima del punto che segue `#python4e`. Con `#\S+` il punto entrerebbe nell'hashtag.

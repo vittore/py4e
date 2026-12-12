@@ -21,7 +21,7 @@ mysock.close()
 
 # Look for the end of the header (2 CRLF)
 pos = picture.find(b"\r\n\r\n")
-print('Header length', pos)
+print('Lunghezza intestazione', pos)
 print(picture[:pos].decode())
 
 # Skip past the header and save the picture data

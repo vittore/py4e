@@ -1,7 +1,7 @@
 import os
 import urllib.request, urllib.parse, urllib.error
 
-print('Please enter a URL like http://data.pr4e.org/cover3.jpg')
+print('Inserisci un URL come http://data.pr4e.org/cover3.jpg')
 urlstr = input().strip()
 img = urllib.request.urlopen(urlstr)
 
@@ -11,10 +11,10 @@ fname = words[-1]
 
 # Don't overwrite the file
 if os.path.exists(fname):
-    if input('Replace ' + fname + ' (Y/n)?') != 'Y':
-        print('Data not copied')
+    if input('Sostituire ' + fname + ' (S/n)?') != 'S':
+        print('Dati non copiati')
         exit()
-    print('Replacing', fname)
+    print('Sostituzione di', fname)
 
 fhand = open(fname, 'wb')
 size = 0
@@ -24,5 +24,5 @@ while True:
     size = size + len(info)
     fhand.write(info)
 
-print(size, 'characters copied to', fname)
+print(size, 'caratteri copiati in', fname)
 fhand.close()
