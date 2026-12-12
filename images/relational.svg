@@ -23,13 +23,13 @@
       <title>Layer 1</title>
       <g id="Graphic_3">
         <rect x="54" y="36" width="180" height="126" fill="white"/>
-        <rect x="54" y="36" width="180" height="126" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+        <rect x="54" y="36" width="180" height="126" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
       </g>
       <g id="Graphic_15">
-        <rect x="54" y="99" width="180" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="54" y="99" width="180" height="27" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
       </g>
       <g id="Graphic_16">
-        <rect x="171" y="36" width="27" height="126" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="171" y="36" width="27" height="126" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
       </g>
       <g id="Graphic_17">
         <text transform="translate(175.5 103.304)" fill="black">
@@ -53,13 +53,13 @@
       </g>
       <g id="Graphic_21">
         <rect x="306.4375" y="36" width="180" height="126" fill="white"/>
-        <rect x="306.4375" y="36" width="180" height="126" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+        <rect x="306.4375" y="36" width="180" height="126" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
       </g>
       <g id="Graphic_22">
-        <rect x="306.4375" y="99" width="180" height="27" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="306.4375" y="99" width="180" height="27" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
       </g>
       <g id="Graphic_23">
-        <rect x="423.4375" y="36" width="27" height="126" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <rect x="423.4375" y="36" width="27" height="126" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
       </g>
       <g id="Graphic_24">
         <text transform="translate(427.9375 103.304)" fill="black">

@@ -1,87 +1,125 @@
-﻿
 
 Contributi
 =============
 
-Elenco dei collaboratori di Python for Everybody 
+Traduzioni
+------------
+
+Questo libro è stato tradotto in diverse lingue: puoi trovare le traduzioni all'indirizzo https://www.py4e.com/book.
+
+* Italiano - Python per tutti: Esplorare dati con Python3 - Collaboratori: Alessandro Rossetti e Vittore Zen
+
+* Arabo - Traduzione: Electronics Go
+
+* Greco - Libro tradotto, correttori automatici, risorse e sito web all'indirizzo https://gr.py4e.com - Traduzione: Konstantia Kiourtidou
+
+* Polacco - Python dla wszystkich: Odkrywanie danych z Python 3 - Libro tradotto, correttori automatici, risorse e sito web all'indirizzo https://py4e.pl - Traduzione: Andrzej Wójtowicz (Università Adam Mickiewicz di Poznań, Polonia)
+
+* Portoghese - Python Para Todos: Explorando Dados com Python 3 - Traduzione: Yuri Loia de Medeiros
+
+* Spagnolo - Python para todos: Explorando la información con Python 3 - Libro tradotto, correttori automatici, risorse e sito web all'indirizzo https://es.py4e.com - Collaboratori: Juan Carlos Perez Castellanos, Juan Dougnac, Daniel Merino Echeverría, Jaime Bermeo Ramírez e Fernando Tardío
+
+Chi riceve il permesso di tradurre il libro si impegna a renderne disponibile online una copia gratuita. Alcune traduzioni sono disponibili anche in versione stampata e si possono acquistare.
+
+Elenco dei collaboratori di Python for Everybody
 -------------------------------------------
 
-Elliott Hauser, Stephen Catto, Sue Blumenberg, Tamara Brunnock, Mihaela Mack, Chris Kolosiwsky, Dustin Farley, Jens Leerssen, Naveen KT, Mirza Ibrahimovic, Naveen (@togarnk), Zhou Fangyi, Alistair Walsh, Erica Brody, Jih-Sheng Huang, Louis Luangkesorn e Michael Fudge.
+Il sorgente del libro è mantenuto su `github`, dove puoi trovare numerosi collaboratori che individuano errori e propongono correzioni tramite pull request.
 
-Qui potete vedere i dettagli dei contributi:
+https://github.com/csev/py4e/
+
+Guarda nella sezione `Insights -> Contributors` per vedere tutte le persone che hanno contribuito tramite `github`.
+
+Juan Carlos Perez Castellanos, Juan Dougnac, Daniel Merino Echeverría, Jaime Bermeo Ramírez, Fernando Tardío, Alessandro Rossetti, Vittore Zen, Yuri Loia de Medeiros, Konstantia Kiourtidou, Andrzej Wójtowicz, Elliott Hauser, Stephen Catto, Sue Blumenberg, Tamara Brunnock, Mihaela Mack, Chris Kolosiwsky, Dustin Farley, Jens Leerssen, Naveen KT, Mirza Ibrahimovic, Naveen (@togarnk), Zhou Fangyi, Alistair Walsh, Erica Brody, Jih-Sheng Huang, Louis Luangkesorn e Michael Fudge
+
+Puoi vedere i dettagli dei contributi all'indirizzo:
 
 https://github.com/csev/py4e/graphs/contributors
 
-Elenco dei Traduttori di Python per tutti 
+Elenco dei traduttori di Python per tutti
 -------------------------------------------
 
-Traduzione a cura di Vittore Zen ed Alessandro Rossetti
+**Edizione 2027**
+
+Revisione e aggiornamento all'edizione inglese attuale: Alessandro Rossetti
+
+Controllo tecnico del codice: Vittore Zen
+
+Sezioni «Scrivere Python nel modo giusto»: Vittore Zen
+
+Nella revisione, nell'aggiornamento e nei controlli dell'edizione 2027 sono stati usati strumenti di intelligenza artificiale, sotto la guida delle persone indicate qui sopra, che hanno controllato e approvato ogni modifica.
+
+**Edizione 2018**
+
+Traduzione a cura di Vittore Zen e Alessandro Rossetti
 
 Traduttori: Umberto Buonora, Gianfranco Frisani, Alessandro Rella, Alessandro Rossetti
 
-Correzione Bozze: Silvia Baseggio, Alessandro Rella, Alessandro Rossetti
+Correzione bozze: Silvia Baseggio, Alessandro Rella, Alessandro Rossetti
 
-Elenco dei collaboratori per Python for Informatics 
+Elenco dei collaboratori di Python for Informatics
 -------------------------------------------
 
-Bruce Shields per la correzione delle bozze iniziali, Sarah Hegge, Steven Cherry, Sarah Kathleen Barbarow, Andrea Parker, Radaphat Chongthammakun, Megan Hixon, Kirby Urner, Sarah Kathleen Barbrow, Katie Kujala, Noah Botimer, Emily Alinder, Mark Thompson-Kular, James Perry , Eric Hofer, Eytan Adar, Peter Robinson, Deborah J. Nelson, Jonathan C. Anthony, Eden Rassette, Jeannette Schroeder, Justin Feezell, Chuanqi Li, Gerald Gordinier, Gavin Thomas Strassel, Ryan Clement, Alissa Talley, Caitlin Holman, Yong- Mi Kim, Karen Stover, Cherie Edmonds, Maria Seiferle, Romer Kristi D. Aranas (RK), Grant Boyer, Hedemarrie Dussan.
+Bruce Shields per la correzione delle prime bozze, Sarah Hegge, Steven Cherry, Sarah Kathleen Barbarow, Andrea Parker, Radaphat Chongthammakun, Megan Hixon, Kirby Urner, Sarah Kathleen Barbrow, Katie Kujala, Noah Botimer, Emily Alinder, Mark Thompson-Kular, James Perry, Eric Hofer, Eytan Adar, Peter Robinson, Deborah J. Nelson, Jonathan C. Anthony, Eden Rassette, Jeannette Schroeder, Justin Feezell, Chuanqi Li, Gerald Gordinier, Gavin Thomas Strassel, Ryan Clement, Alissa Talley, Caitlin Holman, Yong-Mi Kim, Karen Stover, Cherie Edmonds, Maria Seiferle, Romer Kristi D. Aranas (RK), Grant Boyer, Hedemarrie Dussan.
 
-Prefazione per "Think Python"
+Prefazione di "Think Python"
 --------------------------
 
 ### La strana storia di "Think Python"
 
 (Allen B. Downey)
 
-Nel Gennaio 1999 mi stavo preparando a tenere un corso introduttivo sulla programmazione in Java. Lo avevo già tenuto tre volte ed ero frustrato:
-la percentuale di fallimento del corso era molto alta ed anche gli studenti che lo superavano, raggiungevano un livello generale troppo basso.
+Nel gennaio 1999 mi stavo preparando a tenere un corso introduttivo di programmazione in Java. Lo avevo già tenuto tre volte e cominciavo a sentirmi frustrato. La percentuale di bocciati era troppo alta e, anche tra gli studenti che lo superavano, il livello complessivo di preparazione era troppo basso.
 
-Uno dei problemi che avevo notato erano i libri di testo. Troppo voluminosi, con troppi dettagli non necessari su Java e non abbastanza istruzioni di alto livello su come scrivere i programmi. E tutti risentivano dell'effetto botola: cominciavano tranquillamente, procedevano gradualmente ma, intorno al Capitolo 5, la botola si apriva e in molti vi cadevano. Gli studenti si ritrovavano con troppo materiale nuovo, tutto insieme e troppo in fretta e io dovevo spendere il resto del semestre a rimettere insieme i pezzi.
+Uno dei problemi che avevo notato erano i libri. Erano troppo voluminosi, con troppi dettagli inutili su Java e troppo poche indicazioni di alto livello su come programmare. E soffrivano tutti dell'effetto botola: all'inizio erano facili, procedevano gradualmente e poi, verso il Capitolo 5, si apriva la botola. Gli studenti ricevevano troppo materiale nuovo, troppo in fretta, e io passavo il resto del semestre a raccogliere i cocci.
 
-Due settimane prima dell’inizio del corso, decisi di scrivere il mio libro di testo. I miei obiettivi erano:
+Due settimane prima del primo giorno di lezione decisi di scrivere un libro mio. I miei obiettivi erano:
 
-- essere conciso. Per gli studenti è molto meglio leggere 10 pagine che non leggerne 50,
-- prestare attenzione al vocabolario. Ho cercato di minimizzare il gergo e definire ogni termine sin dal primo uso,
-- procedere gradualmente. Per evitare trappole ho preso gli argomenti più difficili e li ho suddivisi in piccoli passi,
-- focalizzarmi sulla programmazione, non sul linguaggio. Ho incluso la minima selezione utile di Java ed ho tralasciato il resto.
+-   Essere breve. È meglio che gli studenti leggano 10 pagine piuttosto che non ne leggano 50.
 
-Mi serviva un titolo e quasi per scherzo ho scelto *How to Think Like a Computer Scientist*.
+-   Prestare attenzione al vocabolario. Cercai di ridurre al minimo il gergo e di definire ogni termine al primo uso.
 
-La prima versione era grezza ma funzionava. Gli studenti leggevano e capivano abbastanza da permettermi di spendere il tempo in classe sugli argomenti più ostici, più interessanti e (cosa più importante) facendo far pratica agli studenti.
+-   Procedere per gradi. Per evitare le botole, presi gli argomenti più difficili e li divisi in una serie di piccoli passi.
 
-Pubblicai il libro sotto la GNU Free Documentation License, che permette agli utenti di copiare, modificare e ridistribuire il libro.
+-   Concentrarsi sulla programmazione, non sul linguaggio di programmazione. Inclusi il minimo sottoinsieme utile di Java e tralasciai il resto.
+
+Mi serviva un titolo, così d'impulso scelsi *How to Think Like a Computer Scientist*.
+
+La prima versione era grezza, ma funzionava. Gli studenti leggevano e capivano abbastanza da permettermi di dedicare le ore di lezione agli argomenti difficili, a quelli interessanti e (cosa più importante) a farli esercitare.
+
+Pubblicai il libro con la GNU Free Documentation License, che permette agli utenti di copiarlo, modificarlo e distribuirlo.
 
 \index{GNU Free Documentation License}
-\index{Free Documentation License, GNU}
+\index{Free Documentation License!GNU}
 
-Quello che successe dopo fu la parte migliore. Jeff Elkner, un insegnate di scuola superiore in Virginia, ha adottato il mio libro e lo ha "tradotto" per Python. Mi inviò una copia del suo riadattamento ed ebbi la strana esperienza di imparare Python leggendo il mio stesso libro.
+Quello che successe dopo è la parte più bella. Jeff Elkner, un insegnante di scuola superiore in Virginia, adottò il mio libro e lo tradusse in Python. Mi mandò una copia della sua traduzione ed ebbi l'insolita esperienza di imparare Python leggendo il mio stesso libro.
 
-Jeff ed io rivedemmo insieme il libro includendo anche uno caso di studio di Chris Meyers e, nel 2001, pubblicammo *How to Think Like a Computer Scientist: Learning with Python* anch’esso sotto GNU Free Documentation License. Come Green Tea Press, pubblicai il libro ed iniziai a venderne copie via Amazon.com e librerie dei college. Altri libri di Green Tea Press sono disponibili presso [greenteapress.com](greenteapress.com).
+Jeff e io rivedemmo il libro, vi includemmo un caso di studio di Chris Meyers e nel 2001 pubblicammo *How to Think Like a Computer Scientist: Learning with Python*, anch'esso con la GNU Free Documentation License. Con il marchio Green Tea Press pubblicai il libro e cominciai a venderne copie cartacee tramite Amazon.com e le librerie universitarie. Altri libri di Green Tea Press sono disponibili su [greenteapress.com](https://greenteapress.com).
 
-Nel 2003 insegnai all'Olin College ed ebbi modo di insegnare Python per la prima volta. Il contrasto con Java era impressionante: gli studenti avevano meno difficoltà, imparavano di più, lavoravano a progetti più interessanti e, in generale, si divertivano molto di più.
+Nel 2003 cominciai a insegnare all'Olin College e per la prima volta ebbi modo di insegnare Python. Il contrasto con Java era impressionante. Gli studenti avevano meno difficoltà, imparavano di più, lavoravano a progetti più interessanti e, in generale, si divertivano molto di più.
 
-Nei seguenti 5 anni ho continuato a sviluppare il libro, correggere gli errori, migliorare gli esempi e ad aggiungere materiale, specialmente gli esercizi. Nel 2008 ho iniziato a lavorare ad una importante revisione e allo stesso tempo sono stato contattato da un editore della Cambridge University Press che era intenzionato a pubblicare la nuova versione del libro. Tempismo eccellente!
+Negli ultimi cinque anni ho continuato a sviluppare il libro, correggendo errori, migliorando alcuni esempi e aggiungendo materiale, soprattutto esercizi. Nel 2008 ho cominciato a lavorare a un'importante revisione e, nello stesso periodo, mi ha contattato un editor della Cambridge University Press interessato a pubblicare l'edizione successiva. Tempismo perfetto!
 
-Spero che vi piaccia lavorare con questo libro, che vi aiuti ad imparare a programmare e a pensare, almeno un po', come un Computer Scientist.
+Spero che ti piaccia lavorare con questo libro e che ti aiuti a imparare a programmare e a pensare, almeno un po', come un informatico.
 
-### Ringraziamenti per "Think Python"
+### Ringraziamenti di "Think Python"
 
 (Allen B. Downey)
 
-Innanzitutto, e soprattutto, ringrazio Jeff Elkner, che ha "tradotto" il mio libro Java in Python, che ha avviato questo progetto e mi ha presentato quello che è diventato il mio linguaggio preferito.
+Prima di tutto, e soprattutto, ringrazio Jeff Elkner, che ha tradotto in Python il mio libro su Java: così è partito questo progetto e ho conosciuto quello che si è rivelato il mio linguaggio preferito.
 
-Ringrazio anche Chris Meyers, che ha contribuito a diverse sezioni di *How to Think Like a Computer Scientist*.
+Ringrazio anche Chris Meyers, che ha scritto diverse sezioni di *How to Think Like a Computer Scientist*.
 
 E ringrazio la Free Software Foundation per aver sviluppato la GNU Free Documentation License, che ha contribuito a rendere possibile la mia collaborazione con Jeff e Chris.
 
 \index{GNU Free Documentation License}
-\index{Free Documentation License, GNU}
+\index{Free Documentation License!GNU}
 
-Ringrazio anche gli editori di Lulu che hanno lavorato a *How to Think Like a Computer Scientist*.
+Ringrazio anche i redattori di Lulu che hanno lavorato a *How to Think Like a Computer Scientist*.
 
-Ringrazio tutti gli studenti che hanno lavorato con le versioni precedenti di questo libro e tutti coloro (elencati in un'appendice) che hanno inviato correzioni e suggerimenti.
+Ringrazio tutti gli studenti che hanno lavorato con le versioni precedenti di questo libro e tutti i collaboratori (elencati in un'appendice) che hanno inviato correzioni e suggerimenti.
 
-E ringrazio mia moglie Lisa per il suo lavoro su questo libro, la Green Tea Press e tutti gli altri.
+E ringrazio mia moglie, Lisa, per il lavoro che ha fatto su questo libro, su Green Tea Press e anche su tutto il resto.
 
 Allen B. Downey\
 Needham MA\
@@ -91,12 +129,12 @@ Allen Downey è professore associato di informatica presso il Franklin W. Olin C
 Elenco dei collaboratori di "Think Python"
 -----------------------------------
 
-\index{collaboratori}
+\index{collaboratore}
 
 (Allen B. Downey)
 
-Più di 100 acuti e riflessivi lettori hanno inviato suggerimenti e correzioni nel corso degli ultimi anni. Il loro contributo e l'entusiasmo per questo progetto sono stati di grande aiuto.
+Negli ultimi anni più di 100 lettori premurosi e dall'occhio acuto hanno inviato suggerimenti e correzioni. Il loro contributo e il loro entusiasmo per questo progetto sono stati di grande aiuto.
 
-Per i dettagli sulla natura di ciascuno dei contributi di queste persone, fate riferimento al testo "Think Python".
+Per i dettagli sul contributo di ciascuna di queste persone, consulta il testo di "Think Python".
 
-Lloyd Hugh Allen, Yvon Boulianne, Fred Bremmer, Jonah Cohen, Michael Conlon, Benoit Girard, Courtney Gleason e Katherine Smith, Lee Harr, James Kaylin, David Kershaw, Eddie Lam, Man-Yong Lee, David Mayo, Chris McAloon, Matthew J. Moelter, Simon Dicon Montford, John Ouzts, Kevin Parks, David Pool, Michael Schmitt, Robin Shaw, Paul Sleigh, Craig T. Snydal, Ian Thomas, Keith Verheyden, Peter Winstanley, Chris Wrobel, Moshe Zadka, Christoph Zwerschke, James Mayer, Hayden McAfee, Angel Arnal, Tauhidul Hoque e Lex Berezhny, Dr. Michele Alzetta, Andy Mitchell, Kalin Harvey, Christopher P. Smith, David Hutchins, Gregor Lingl, Julie Peters, Florin Oprina, D. J. Webre, Ken, Ivo Wever, Curtis Yanko, Ben Logan, Jason Armstrong, Louis Cordier, Brian Cain, Rob Black, Jean-Philippe Rey alla Ecole Centrale Paris, Jason Mader della George Washington University made a number Jan Gundtofte-Bruun, Abel David e Alexis Dinno, Charles Thayer, Roger Sperberg, Sam Bull, Andrew Cheung, C. Corey Capel, Alessandra, Wim Champagne, Douglas Wright, Jared Spindor, Lin Peiheng, Ray Hagtvedt, Torsten Hübsch, Inga Petuhhov, Arne Babenhauserheide, Mark E. Casida, Scott Tyler, Gordon Shephard, Andrew Turner, Adam Hobart, Daryl Hammond e Sarah Zimmerman, George Sass, Brian Bingham, Leah Engelbert-Fenton, Joe Funke, Chao-chao Chen, Jeff Paine, Lubos Pintes, Gregg Lind e Abigail Heithoff, Max Hailperin, Chotipat Pornavalai, Stanislaw Antol, Eric Pashman, Miguel Azevedo, Jianhua Liu, Nick King, Martin Zuther, Adam Zimmerman, Ratnakar Tiwari, Anurag Goel, Kelli Kratzer, Mark Griffiths, Roydan Ongie, Patryk Wolowiec, Mark Chonofsky, Russell Coleman, Wei Huang, Karen Barber, Nam Nguyen, Stéphane Morin, Fernando Tardio e Paul Stoop.
+Lloyd Hugh Allen, Yvon Boulianne, Fred Bremmer, Jonah Cohen, Michael Conlon, Benoit Girard, Courtney Gleason e Katherine Smith, Lee Harr, James Kaylin, David Kershaw, Eddie Lam, Man-Yong Lee, David Mayo, Chris McAloon, Matthew J. Moelter, Simon Dicon Montford, John Ouzts, Kevin Parks, David Pool, Michael Schmitt, Robin Shaw, Paul Sleigh, Craig T. Snydal, Ian Thomas, Keith Verheyden, Peter Winstanley, Chris Wrobel, Moshe Zadka, Christoph Zwerschke, James Mayer, Hayden McAfee, Angel Arnal, Tauhidul Hoque e Lex Berezhny, Dr. Michele Alzetta, Andy Mitchell, Kalin Harvey, Christopher P. Smith, David Hutchins, Gregor Lingl, Julie Peters, Florin Oprina, D. J. Webre, Ken, Ivo Wever, Curtis Yanko, Ben Logan, Jason Armstrong, Louis Cordier, Brian Cain, Rob Black, Jean-Philippe Rey dell'École Centrale Paris, Jason Mader della George Washington University, Jan Gundtofte-Bruun, Abel David e Alexis Dinno, Charles Thayer, Roger Sperberg, Sam Bull, Andrew Cheung, C. Corey Capel, Alessandra, Wim Champagne, Douglas Wright, Jared Spindor, Lin Peiheng, Ray Hagtvedt, Torsten Hübsch, Inga Petuhhov, Arne Babenhauserheide, Mark E. Casida, Scott Tyler, Gordon Shephard, Andrew Turner, Adam Hobart, Daryl Hammond e Sarah Zimmerman, George Sass, Brian Bingham, Leah Engelbert-Fenton, Joe Funke, Chao-chao Chen, Jeff Paine, Lubos Pintes, Gregg Lind e Abigail Heithoff, Max Hailperin, Chotipat Pornavalai, Stanislaw Antol, Eric Pashman, Miguel Azevedo, Jianhua Liu, Nick King, Martin Zuther, Adam Zimmerman, Ratnakar Tiwari, Anurag Goel, Kelli Kratzer, Mark Griffiths, Roydan Ongie, Patryk Wolowiec, Mark Chonofsky, Russell Coleman, Wei Huang, Karen Barber, Nam Nguyen, Stéphane Morin, Fernando Tardio e Paul Stoop.

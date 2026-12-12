@@ -1,316 +1,454 @@
 
+Visualizzare i dati
+================
 
+Finora abbiamo studiato il linguaggio Python e poi abbiamo imparato a usare Python, la rete e i database per manipolare i dati.
 
+In questo capitolo diamo un'occhiata a tre applicazioni complete che mettono insieme tutti questi elementi per gestire e visualizzare i dati. Potresti usarle come codice di esempio da cui partire per risolvere un problema reale.
 
-Come visualizzare dati
-==========================
+Ogni applicazione è un file ZIP che puoi scaricare, estrarre sul computer ed eseguire.
 
-Finora abbiamo studiato il linguaggio Python per capirne l'utilizzo in internet o con i database per manipolare dati.
+Costruire una mappa OpenStreetMap con dati geocodificati
+-------------------------------------------
 
-In questo capitolo, daremo un'occhiata a tre applicazioni che combinano tutti gli aspetti precedenti per gestire e visualizzare dati. Puoi considerare queste applicazioni come spunto per affrontare i problemi reali che potresti dover affrontare in futuro.  
+\index{mappa!OpenStreetMap}
+\index{OpenStreetMap}
+\index{visualizzazione!mappa}
 
-Ciascuna applicazione è contenuta in un file ZIP che potrai scaricare, estrarre nel tuo computer ed eseguire.
+In questo progetto usiamo l'API di *geocodifica* (geocoding) di OpenStreetMap per ripulire alcune località geografiche che gli utenti hanno inserito come nomi di università, e poi collochiamo i dati su una vera mappa OpenStreetMap.
 
-## Costruire una Google map partendo da dati geocodificati
+![Una mappa OpenStreetMap](../images/openstreet-map)
 
-\index{Google!mappa}
-\index{Visualizzazione!mappa}
+Per cominciare, scarica l'applicazione da:
 
-In questo progetto, utilizziamo l'API di geocodifica di Google per gestire la posizione geografica di alcune università visualizzandole su una Google Map.
+[www.py4e.com/code3/opengeo.zip](http://www.py4e.com/code3/opengeo.zip)
 
-![Una Google Map](../images/google-map)
-
-Per iniziare, scarica l'applicazione da:
-[www.py4e.com/code3/geodata.zip](http://www.py4e.com/code3/geodata.zip).
-
-Il primo problema da risolvere è dato dal fatto che le richieste gratuite di geocodifica all'API di Google sono limitate a un determinato numero. Se dovessi controllare la posizione di molte entità, potresti essere obbligato ad interrompere e riavviare il processo di ricerca diverse volte. É meglio quindi suddividere il problema in due fasi.
+Il primo problema da risolvere è che queste API di geocodifica hanno un *limite di frequenza delle richieste* (rate limit), fissato a un certo numero di richieste al giorno. Se hai molti dati, potresti dover fermare e riavviare più volte la ricerca. Per questo dividiamo il problema in due fasi.
 
 \index{cache}
 
-Nella prima fase prendiamo il nostro input "survey" nel file _where.data_, ne leggiamo una riga alla volta e, dopo aver recuperato le relative informazioni geocodificate da Google, le archiviamo nel database _geodata.sqlite_. Prima di utilizzare l'API di geocodifica per ogni entità inserita dall'utente, eseguiremo un semplice controllo per verificare se siamo già in possesso dei dati relativi a quella particolare riga di input. In altre parole il database si comporta come se fosse una "cache" locale dei dati di geocodifica che ci servono in modo da evitare di chiedere a Google due o piu volte la stessa cosa.
+Nella prima fase prendiamo i dati di input del "sondaggio", nel file `where.data`, li leggiamo una riga alla volta, recuperiamo da OpenStreetMap le informazioni geocodificate e le memorizziamo in un database, `opengeo.sqlite`. Per ogni località inserita da un utente, prima di usare l'API di geocodifica controlliamo semplicemente se abbiamo già i dati di quella riga di input. Il database funziona da "cache" locale dei dati di geocodifica, per essere sicuri di non chiedere mai a OpenStreetMap due volte gli stessi dati.
 
-Ti sarà possibile riavviare da zero il processo in qualsiasi momento eliminando il file _geodata.sqlite_.
+Puoi riavviare da zero il processo in qualsiasi momento eliminando il file `opengeo.sqlite`.
 
-Avvia ora il programma _geoload.py_. Questo script leggerà le righe di input in _where.data_ e verificherà se sono già presenti nel database. Se non disponiamo della posizione richiesta, il programma farà una chiamata all'API di Google per recuperare i dati e salvarli nel database.
+Esegui il programma `geoload.py`. Il programma leggerà le righe di input di `where.data` e per ognuna controllerà se è già nel database. Se non abbiamo i dati della località, chiamerà l'API di geocodifica per recuperarli e memorizzarli nel database.
 
-Ecco un esempio di come si comporti lo script nel caso il database già contenga quanto ci serve:
+Ecco un esempio di esecuzione quando nel database ci sono già alcuni dati:
 
-    Found in database  Northeastern University
-    Found in database  University of Hong Kong, ...
-    Found in database  Technion
-    Found in database  Viswakarma Institute, Pune, India
-    Found in database  UMD
-    Found in database  Tufts University
+~~~~
+Già nel database AGH University of Science and Technology
 
-    Resolving Monash University
-    Retrieving http://maps.googleapis.com/maps/api/
-        geocode/json?address=Monash+University
-    Retrieved 2063 characters {    "results" : [
-    {'status': 'OK', 'results': ... }
+Già nel database Academy of Fine Arts Warsaw Poland
 
-    Resolving Kokshetau Institute of Economics and Management
-    Retrieving http://maps.googleapis.com/maps/api/
-        geocode/json?address=Kokshetau+Inst ...
-    Retrieved 1749 characters {    "results" : [
-    {'status': 'OK', 'results': ... }
-    ...
+Già nel database American University in Cairo
 
-Le prime cinque entità sono state saltate poiché erano già presenti nel database. Il programma ha continuato la verifica fino a quando ha trovato una entità con la posizione mancante e ne ha iniziato il recupero.
+Già nel database Arizona State University
 
-Il programma _geoload.py_, che può essere interrotto in qualsiasi momento, é dotato di un contatore che permette di limitare il numero di chiamate all'API di Google in ciascuna esecuzione. Dato che _where.data_ contiene solo poche centinaia di elementi di dati non dovresti superare il limite giornaliero. Nel caso tu disponga di più entità da verificare potrebbe essere necessario eseguire più volte il programma in giorni diversi prima di ottenere tutti i dati che ti servono.
+Già nel database Athens Information Technology
 
-Tramite lo script _geodump.py_ ti é visualizzare  i dati già caricati nel database _geodata.sqlite_. Questo programma crea il file JavaScript eseguibile _where.js_ contenente l'indirizzo, la latitudine e la longitudine di ogni entità utilizzando i dati contenuti nel tuo database.
+Recupero di https://py4e-data.dr-chuck.net/
+   opengeo?q=BITS+Pilani
+Recuperati 794 caratteri {"type":"FeatureColl
 
-Questo é un esempio di output del programma _geodump.py_:
+Recupero di https://py4e-data.dr-chuck.net/
+   opengeo?q=Babcock+University
+Recuperati 760 caratteri {"type":"FeatureColl
 
-    Northeastern University, ... Boston, MA 02115, USA 42.3396998 -71.08975
-    Bradley University, 1501 ... Peoria, IL 61625, USA 40.6963857 -89.6160811
-    ...
-    Technion, Viazman 87, Kesalsaba, 32000, Israel 32.7775 35.0216667
-    Monash University Clayton ... VIC 3800, Australia -37.9152113 145.134682
-    Kokshetau, Kazakhstan 53.2833333 69.3833333
-    ...
-    12 records written to where.js
-    Open where.html to view the data in a browser
+Recupero di https://py4e-data.dr-chuck.net/
+   opengeo?q=Banaras+Hindu+University
+Recuperati 866 caratteri {"type":"FeatureColl
+...
+~~~~
 
-Il file _where.html_, costituito da codice HTML e JavaScript, permette di visualizzare in una Google Map i dati più recenti contenuti in _where.js_.
-Questo é un esempio della struttura del file _where.js_:
+Le prime cinque località sono già nel database, quindi vengono saltate. Il programma scorre i dati fino al punto in cui trova località nuove e comincia a recuperarle.
 
-```{.js}
+Il programma `geoload.py` si può fermare in qualsiasi momento, e c'è un contatore che puoi usare per limitare il numero di chiamate all'API di geocodifica a ogni esecuzione. Dato che `where.data` contiene solo qualche centinaio di elementi, non dovresti raggiungere il limite giornaliero delle richieste; ma se avessi più dati, potrebbero servire diverse esecuzioni in più giorni perché il database contenga tutti i dati geocodificati dell'input.
+
+Una volta caricati alcuni dati in `opengeo.sqlite`, puoi visualizzarli con il programma `geodump.py`. Il programma legge il database e scrive il file `where.js` con la località, la latitudine e la longitudine, in forma di codice JavaScript eseguibile.
+
+Ecco un'esecuzione del programma `geodump.py`:
+
+~~~~
+AGH University of Science and Technology 50.0657583 19.9192221
+Academy of Fine Arts in Warsaw 52.2394966 21.0156931
+Ahmet Yesevi 40.8682556 29.3083772
+3 righe scritte in where.js
+Apri where.html in un browser per vedere i dati
+~~~~
+
+Il file `where.html` contiene HTML e JavaScript per visualizzare una mappa OpenStreetMap. Per sapere cosa visualizzare, legge i dati più recenti in `where.js`. Ecco il formato del file `where.js`:
+
+~~~~ {.js}
 myData = [
-[42.3396998,-71.08975, 'Northeastern Uni ... Boston, MA 02115'],
-[40.6963857,-89.6160811, 'Bradley University, ... Peoria,
-IL 61625, USA'], [32.7775,35.0216667, 'Technion, Viazman 87,
-Kesalsaba, 32000, Israel'],
-   ...
+[50.0657583,19.9192221, 'AGH University of Science and Technology'],
+[52.2394966,21.0156931, 'Academy of Fine Arts in Warsaw'],
+[40.8682556,29.3083772, 'Ahmet Yesevi']
 ];
-```
+~~~~
+
+Si tratta di una variabile JavaScript che contiene una lista di liste. La sintassi delle costanti di tipo lista in JavaScript è molto simile a quella di Python, quindi dovrebbe esserti familiare.
+
+Per vedere le località ti basta aprire `where.html` in un browser. Puoi fare clic su ogni segnaposto della mappa per scoprire la località che l'API di geocodifica ha restituito per l'input inserito dall'utente. Se aprendo il file `where.html` non vedi nessun dato, ti conviene controllare la console JavaScript (o console per sviluppatori) del browser.
+
+Visualizzare reti e interconnessioni
+-----------------------------------------
+
+\index{Google!PageRank}
+\index{visualizzazione!rete}
+\index{visualizzazione!PageRank}
+
+In questa applicazione svolgeremo alcune delle funzioni di un motore di ricerca. Prima scansioneremo con uno spider una piccola parte del web ed eseguiremo una versione semplificata dell'algoritmo PageRank di Google per stabilire quali pagine sono più connesse; poi visualizzeremo il PageRank e la connettività del nostro piccolo angolo di web. Per produrre l'output visivo useremo la libreria JavaScript di visualizzazione D3 <http://d3js.org/>.
+
+Puoi scaricare ed estrarre questa applicazione da:
 
-Questa è una variabile JavaScript che contiene un elenco di elenchi. La sintassi per le costanti dell'elenco JavaScript dovrebbe esserti familiare in quanto molto simile a quella di Python.
+[www.py4e.com/code3/pagerank.zip](http://www.py4e.com/code3/pagerank.zip)
+
+![Una classificazione delle pagine](height=3.5in@../images/pagerank)
 
-Per poter vedere le posizioni geografiche delle entità devi aprire _where.html_ in un browser. Passando con il mouse su ciascun marker della mappa vedrai la posizione che restituita dall'API di geocodifica. Se aprendo il file _where.html_ non riesci a vedere alcun dato, prova a verificare le impostazioni della console JavaScript o sviluppatore del tuo browser.
+Il primo programma (`spider.py`) scansiona un sito web e copia una serie di pagine nel database (`spider.sqlite`), registrando i link tra le pagine. Puoi riavviare da zero il processo in qualsiasi momento eliminando il file `spider.sqlite` ed eseguendo di nuovo `spider.py`.
 
-## Visualizzare reti e interconnessioni
+~~~~
+Indirizzo web o Invio: http://www.dr-chuck.com/
+['http://www.dr-chuck.com']
+Quante pagine:2
+1 http://www.dr-chuck.com/ 12
+2 http://www.dr-chuck.com/csev-blog/ 57
+Quante pagine:
+~~~~
 
-\index{Google!page rank}
-\index{Visualizzazione!reti}
-\index{Visualizzazione!rank della pagina}
+In questa esecuzione di esempio gli abbiamo detto di scansionare un sito web e di recuperare due pagine. Se riavvii il programma e gli fai scansionare altre pagine, non ripasserà sulle pagine già presenti nel database. Quando riparte, va su una pagina a caso non ancora scansionata e comincia da lì. Così ogni nuova esecuzione di `spider.py` si somma alle precedenti.
 
-Tramite questa applicazione sperimenteremo alcune funzioni tipiche di un motore di ricerca. Per prima cosa analizzeremo una piccola porzione del web e, tramite una versione semplificata dell'algoritmo di ranking delle pagine di Google, determineremo quali pagine siano maggiormente connesse. Infine visualizzeremo il rank delle singole pagine e la connessioni del nostro piccolo angolo di Rete. Utilizzeremo la libreria JavaScript D3 <http://d3js.org/> per rappresentare visivamente l'output.
+~~~~
+Indirizzo web o Invio: http://www.dr-chuck.com/
+['http://www.dr-chuck.com']
+Quante pagine:3
+3 http://www.dr-chuck.com/csev-blog 57
+4 http://www.dr-chuck.com/dr-chuck/resume/speaking.htm 1
+5 http://www.dr-chuck.com/dr-chuck/resume/index.htm 13
+Quante pagine:
+~~~~
 
-Puoi scaricare ed estrarre questa applicazione da: [www.py4e.com/code3/pagerank.zip](http://www.py4e.com/code3/pagerank.zip)
+Nello stesso database puoi avere più punti di partenza: nel programma si chiamano `webs`. Lo spider sceglie a caso la prossima pagina da scansionare tra tutti i link non ancora visitati di tutti i `webs`.
 
-![A Page Ranking](height=3.5in@../images/pagerank)
+Se vuoi fare il dump del contenuto del file `spider.sqlite`, puoi eseguire `spdump.py` in questo modo:
 
-Il primo script (_spider.py_) esegue la scansione di un sito Web e inserisce la serie di pagine nel database (_spider.sqlite_), registrando anche i collegamenti tra le singole pagine. È possibile riavviare da zero il processo in qualsiasi momento eliminando il file _spider.sqlite_ ed eseguendo nuovamente _spider.py_.
+~~~~
+(5, None, 1.0, 3, 'http://www.dr-chuck.com/csev-blog')
+(3, None, 1.0, 4, 'http://www.dr-chuck.com/dr-chuck/resume/speaking.htm')
+(1, None, 1.0, 2, 'http://www.dr-chuck.com/csev-blog/')
+(1, None, 1.0, 5, 'http://www.dr-chuck.com/dr-chuck/resume/index.htm')
+4 righe.
+~~~~
 
-    Enter web url or enter: http://www.dr-chuck.com/
-    ['http://www.dr-chuck.com']
-    How many pages:2
-    1 http://www.dr-chuck.com/ 12
-    2 http://www.dr-chuck.com/csev-blog/ 57
-    How many pages:
+Qui vedi il numero di link in entrata, il vecchio PageRank, il nuovo PageRank, l'`id` della pagina e il suo URL. Il programma `spdump.py` mostra solo le pagine che hanno almeno un link in entrata.
 
-In questo esempio, abbiamo indicato al programma di eseguire la scansione di un sito Web specifico (<http://www.dr-chuck.com/>) e di recuperarne due pagine. Se dovessi riavviare lo script per controllare altre pagine, ricorda che quelle già presenti nel database non verranno prese in considerazione; lo spider invece avvierà il processo di acquisizione partendo da una pagina scelta in modo casuale tra quelle non ancora acquisite. Ogni successiva esecuzione di _spider.py_ è quindi da considerare incrementale rispetto alle precedenti.
+Quando nel database ci sono alcune pagine, puoi calcolarne il PageRank con il programma `sprank.py`. Ti basta dirgli quante iterazioni di PageRank eseguire.
 
-    Enter web url or enter: http://www.dr-chuck.com/
-    ['http://www.dr-chuck.com']
-    How many pages:3
-    3 http://www.dr-chuck.com/csev-blog 57
-    4 http://www.dr-chuck.com/dr-chuck/resume/speaking.htm 1
-    5 http://www.dr-chuck.com/dr-chuck/resume/index.htm 13
-    How many pages:
+~~~~
+Quante iterazioni:2
+1 0.546848992536
+2 0.226714939664
+[(1, 0.559), (2, 0.659), (3, 0.985), (4, 2.135), (5, 0.659)]
+~~~~
 
-in altre parole nello stesso database/programma possono essere presenti più punti di partenza potenziali, chiamati "web". Lo spider sceglie casualmente la successiva pagina da elaborare tra tutti i link non ancora visitati.
+Puoi fare di nuovo il dump del database per vedere che il PageRank è stato aggiornato:
 
-Tramite _spdump.py_ puoi scaricare il contenuto del file _spider.sqlite_:
+~~~~
+(5, 1.0, 0.985, 3, 'http://www.dr-chuck.com/csev-blog')
+(3, 1.0, 2.135, 4, 'http://www.dr-chuck.com/dr-chuck/resume/speaking.htm')
+(1, 1.0, 0.659, 2, 'http://www.dr-chuck.com/csev-blog/')
+(1, 1.0, 0.659, 5, 'http://www.dr-chuck.com/dr-chuck/resume/index.htm')
+4 righe.
+~~~~
 
-    (5, None, 1.0, 3, 'http://www.dr-chuck.com/csev-blog')
-    (3, None, 1.0, 4, 'http://www.dr-chuck.com/dr-chuck/resume/speaking.htm')
-    (1, None, 1.0, 2, 'http://www.dr-chuck.com/csev-blog/')
-    (1, None, 1.0, 5, 'http://www.dr-chuck.com/dr-chuck/resume/index.htm')
-    4 rows.
+Puoi eseguire `sprank.py` tutte le volte che vuoi: a ogni esecuzione si limiterà ad affinare il PageRank. Puoi anche eseguire `sprank.py` qualche volta, poi scansionare qualche altra pagina con `spider.py` e infine eseguire `sprank.py` per far convergere di nuovo i valori del PageRank. Di solito un motore di ricerca esegue di continuo entrambi i programmi, quello di scansione e quello di classificazione.
 
-Questo comando ti permette di visualizzare il numero di collegamenti in entrata, la precedente e la nuova classificazione della pagina, il suo identificativo ed il  suo indirizzo. Nota che _spdump.py_ mostra solo le pagine che contengono almeno un collegamento in entrata.
+Se vuoi ricominciare da capo il calcolo del PageRank senza scansionare di nuovo le pagine web, puoi usare `spreset.py` e poi riavviare `sprank.py`.
 
-Una volta che avrai popolato il database con un numero sufficiente di pagine, puoi calcolare il rank delle pagine tramite _sprank.py_. Devi semplicemente indicargli quante iterazioni di classificazione delle pagine eseguire.
+~~~~
+Quante iterazioni:50
+1 0.546848992536
+2 0.226714939664
+3 0.0659516187242
+4 0.0244199333
+5 0.0102096489546
+6 0.00610244329379
+...
+42 0.000109076928206
+43 9.91987599002e-05
+44 9.02151706798e-05
+45 8.20451504471e-05
+46 7.46150183837e-05
+47 6.7857770908e-05
+48 6.17124694224e-05
+49 5.61236959327e-05
+50 5.10410499467e-05
+[(512, 0.0296), (1, 12.79), (2, 28.93), (3, 6.808), (4, 13.46)]
+~~~~
 
-    How many iterations:2
-    1 0.546848992536
-    2 0.226714939664
-    [(1, 0.559), (2, 0.659), (3, 0.985), (4, 2.135), (5, 0.659)]
+A ogni iterazione dell'algoritmo PageRank il programma stampa la variazione media del PageRank per pagina. All'inizio la rete è piuttosto sbilanciata, quindi i singoli valori del PageRank cambiano moltissimo da un'iterazione all'altra. Ma in poche iterazioni il PageRank converge. Dovresti eseguire `sprank.py` abbastanza a lungo da far convergere i valori del PageRank.
 
-Puoi scaricare nuovamente il contenuto del database per vedere se la classificazione delle pagine è stata modificata:
+Se vuoi visualizzare le pagine che al momento hanno il PageRank più alto, esegui `spjson.py`: il programma legge il database e scrive in formato JSON i dati delle pagine con più link, da vedere in un browser web.
 
-    (5, 1.0, 0.985, 3, 'http://www.dr-chuck.com/csev-blog')
-    (3, 1.0, 2.135, 4, 'http://www.dr-chuck.com/dr-chuck/resume/speaking.htm')
-    (1, 1.0, 0.659, 2, 'http://www.dr-chuck.com/csev-blog/')
-    (1, 1.0, 0.659, 5, 'http://www.dr-chuck.com/dr-chuck/resume/index.htm')
-    4 rows.
+~~~~
+Creazione dell'output JSON in spider.js...
+Quanti nodi? 30
+Apri force.html in un browser per vedere la visualizzazione
+~~~~
 
-Puoi eseguire _sprank.py_ a volontà: ad ogni esecuzione verrà raffinata la classificazione delle pagine. Puoi anche eseguire _sprank.py_ un paio di volte, acquisire altre pagine con _spider.py_ e quindi eseguire nuovamente _sprank.py_ per ricontrollare il rank delle pagine. Generalmente un motore di ricerca esegue  contemporaneamente la scansione ed il rank delle pagine.
+Puoi vedere questi dati aprendo il file `force.html` nel browser web. La pagina mostra i nodi e i link disposti automaticamente. Puoi fare clic su qualsiasi nodo e trascinarlo, e puoi anche fare doppio clic su un nodo per sapere quale URL rappresenta.
 
-Se desideri, avviando prima _spreset.py_ e successivamente _sprank.py_, puoi resettare il rank delle pagine senza effettuare nuovamente lo "spidering" delle pagine Web.
+Se riesegui gli altri programmi, riesegui anche `spjson.py` e aggiorna la pagina nel browser per caricare i nuovi dati da `spider.js`.
 
-    How many iterations:50
-    1 0.546848992536
-    2 0.226714939664
-    3 0.0659516187242
-    4 0.0244199333
-    5 0.0102096489546
-    6 0.00610244329379
-    ...
-    42 0.000109076928206
-    43 9.91987599002e-05
-    44 9.02151706798e-05
-    45 8.20451504471e-05
-    46 7.46150183837e-05
-    47 6.7857770908e-05
-    48 6.17124694224e-05
-    49 5.61236959327e-05
-    50 5.10410499467e-05
-    [(512, 0.0296), (1, 12.79), (2, 28.93), (3, 6.808), (4, 13.46)]
+Visualizzare i dati della posta
+---------------------
 
-Ad ogni iterazione di questo algoritmo viene visualizzata la variazione media del rank della pagina. Dato che all'inizio la rete è piuttosto sbilanciata, potrai notare una notevole variazione iniziale del rank delle pagine che, nel corso delle varie iterazioni tenderà successivamente a stabilizzarsi. È il caso che tu esegua _sprank.py_ fino a quando noti che questo valore non subisce variazioni significative.
+A questo punto del libro hai acquisito una discreta familiarità con i file di dati `mbox-short.txt` e `mbox.txt`. Ora è il momento di portare a un livello superiore l'analisi dei dati delle email.
 
-Grazie a _spjson.py_ potrai visualizzare le pagine attualmente con rank maggiore: i loro valori verranno estratti dal database e salvati in un formato JSON.
+Nel mondo reale a volte devi scaricare i dati della posta dai server. Potrebbe volerci parecchio tempo, e i dati potrebbero essere incoerenti e pieni di errori, e richiedere molto lavoro di pulizia o di correzione. In questa sezione lavoriamo con l'applicazione più complessa vista finora: scarichiamo quasi un gigabyte di dati e li visualizziamo.
 
-    Creating JSON output on spider.json...
-    How many nodes? 30
-    Open force.html in a browser to view the visualization
+![Una nuvola di parole della mailing list degli sviluppatori di Sakai](height=3.5in@../images/wordcloud)
 
-Potrai visualizzare la struttura dei nodi e dei collegamenti relativi a questi dati aprendo il file _force.html_ in un browser. una volta aperto il file ti sarà possibile, tramite un clic, trascinare qualsiasi nodo e, tramite il doppio clic, visualizzare l'URL di un nodo specifico.
+Puoi scaricare questa applicazione da:
 
-Se nel frattempo utilizzi una delle funzioni precedenti, potrai consultare i dati aggiornati contenuti in _spider.json_ rieseguendo nuovamente _spjson.py_ e premendo F5 una volta ritornato sul browser.
+[https://www.py4e.com/code3/gmane.zip](https://www.py4e.com/code3/gmane.zip)
 
-## Visualizzazione dei dati della posta elettronica
+Useremo i dati di un servizio gratuito di archiviazione di mailing list che si chiamava *gmane*. Il servizio è stato poi chiuso, ma per questo corso ne è stato conservato un archivio parziale su [http://mbox.dr-chuck.net](http://mbox.dr-chuck.net). Il servizio gmane era molto popolare tra i progetti open source perché offriva un comodo archivio della loro attività di posta, con la possibilità di fare ricerche.
 
-Arrivato a questo punto del libro, dovresti aver acquisito una discreta familiarità con i file _mbox-short.txt_ e _mbox.txt_. Ora è il momento di portare ad un livello superiore la tua capacità di analisi dei dati di posta elettronica.
+[http://mbox.dr-chuck.net/export.php](http://mbox.dr-chuck.net/export.php)
 
-Nel mondo reale potrebbe capitarti di dover estrarre i dati di email dai server di posta elettronica. Questa operazione può richiedere tempo e i dati ottenuti potrebbero essere incoerenti, pieni di errori al punto da richiedere attività di normalizzazione o rettifica.
-In questa sezione, lavoreremo con l'applicazione più complessa tra quelle finora esaminate che ti permetterà di acquisire e visualizzare quasi un gigabyte di dati.
+La scansione dei dati della posta di Sakai con questo software ha prodotto quasi un gigabyte di dati e ha richiesto diverse esecuzioni in più giorni. Nello ZIP indicato sopra, il file `README.txt` potrebbe spiegarti come scaricare una copia del file `content.sqlite` che contiene già la scansione della maggior parte dei messaggi di Sakai, così eviti di passare cinque giorni a scansionare solo per eseguire i programmi. Se scarichi il contenuto già scansionato, dovresti comunque eseguire la scansione per metterti in pari con i messaggi più recenti.
 
-![A Word Cloud from the Sakai Developer List](height=3.5in@../images/wordcloud)
+Il primo passo è scansionare il repository. L'URL di base è scritto direttamente nel codice di `gmane.py` e punta alla mailing list degli sviluppatori di Sakai. Puoi scansionare un altro repository cambiando quell'URL di base. Se cambi l'URL di base, assicurati di eliminare il file `content.sqlite`.
 
-È possibile scaricare questa applicazione da:
+Il file `gmane.py` funziona come uno spider responsabile dotato di cache: procede lentamente e fa una pausa di un secondo ogni 100 messaggi, per non subire limitazioni. Memorizza tutti i dati in un database e si può interrompere e riavviare tutte le volte che serve. Per scaricare tutti i dati possono volerci molte ore, quindi potresti doverlo riavviare più volte.
 
-[www.py4e.com/code3/gmane.zip](http://www.py4e.com/code3/gmane.zip).
+Ecco un'esecuzione di `gmane.py` che recupera gli ultimi cinque messaggi della mailing list degli sviluppatori di Sakai:
 
-Utilizzeremo i dati di un servizio gratuito di archiviazione di elenchi di posta elettronica chiamato [www.gmane.org](http://www.gmane.org). Questo servizio è molto popolare fra i progetti open source sia perché fornisce un archivio consultabile della loro attività di posta elettronica sia perché ha anche una politica molto liberale sull'accesso ai dati attraverso la loro API. Non hanno limiti di velocità nella consultazione, ma richiedono di non sovraccaricare il loro servizio e di prelevare solo i dati necessari. Potrai leggere i termini e le condizioni di gmane in questa pagina:
+~~~~
+Quanti messaggi:10
+http://mbox.dr-chuck.net/sakai.devel/51410/51411 9460
+    nealcaidin@sakaifoundation.org 2013-04-05 re: [building ...
+http://mbox.dr-chuck.net/sakai.devel/51411/51412 3379
+    samuelgutierrezjimenez@gmail.com 2013-04-06 re: [building ...
+http://mbox.dr-chuck.net/sakai.devel/51412/51413 9903
+    da1@vt.edu 2013-04-05 [building sakai] melete 2.9 oracle ...
+http://mbox.dr-chuck.net/sakai.devel/51413/51414 349265
+    m.shedid@elraed-it.com 2013-04-07 [building sakai] ...
+http://mbox.dr-chuck.net/sakai.devel/51414/51415 3481
+    samuelgutierrezjimenez@gmail.com 2013-04-07 re: ...
+http://mbox.dr-chuck.net/sakai.devel/51415/51416 0
 
-<http://gmane.org/export.php>.
+Does not start with From
+~~~~
 
-_È molto importante usare responsabilmente i dati di gmane.org inserendo delle pause durante l'accesso ai loro servizi e distribuendo i compiti più prolungati in un arco di tempo più lungo. Non abusare di questo servizio gratuito e non rovinarlo a discapito di tutti noi._
+Il programma scorre `content.sqlite` dal messaggio numero uno fino al primo numero di messaggio non ancora scansionato e comincia la scansione da quel messaggio. Continua finché non ha scansionato il numero di messaggi richiesto o finché non arriva a una pagina che non sembra un messaggio formattato correttamente.
 
-L'estrazione dei dati delle e-mail di Sakai tramite il nostro spider richiederà diversi giorni ed alla fine essi occuperanno quasi un gigabyte di spazio. Il file _README.txt_ contenuto nello ZIP sopra riportato dovrebbe contenere istruzioni su come scaricare una copia parziale del file _content.sqlite_ contenente la maggior parte dell'insieme delle e-mail di Sakai che ti eviterà di dover passare quasi una settimana a scaricare dati. anche se scarichi questo file, dovrai comunque far girare lo spider per recuperare i messaggi più recenti.  
+A volte nel repository manca un messaggio. Forse gli amministratori possono cancellare i messaggi, o forse alcuni vanno persi. Se lo spider si ferma e sembra che abbia incontrato un messaggio mancante, apri il DB Browser for SQLite, aggiungi una riga con l'`id` mancante lasciando vuoti tutti gli altri campi e riavvia `gmane.py`. La riga aggiunta sbloccherà la scansione e le permetterà di continuare. Questi messaggi vuoti verranno ignorati nella fase successiva del processo.
 
-Il primo passo è quello di lanciare lo spider sul repository gmane. L'URL di base è inserito direttamente in _gmane.py_ ed è presente nell'elenco degli sviluppatori di Sakai. Puoi esaminare in qualunque momento un altro repository cambiando l'url di base ed assicurandoti di eliminare il file _content.sqlite_.  
+Il bello è che, una volta scansionati tutti i messaggi e messi in `content.sqlite`, puoi eseguire di nuovo `gmane.py` per ottenere i nuovi messaggi man mano che vengono inviati alla mailing list.
 
-Il file _gmane.py_ opera come uno spider responsabile dato che la sua velocità di esecuzione é lenta: recupera un messaggio di posta elettronica al secondo in modo da evitare di essere limitato da gmane. Memorizza tutti i  dati in un database e può essere interrotto e riavviato tutte le volte che sia necessario. Dato che probabilmente saranno necessarie molte ore per scaricare tutti i dati, potrebbe  essere necessario riavviare più volte questo script più volte.
+I dati di `content.sqlite` sono piuttosto grezzi, hanno un modello dei dati inefficiente e non sono compressi. La scelta è voluta: così puoi esaminare `content.sqlite` con il DB Browser for SQLite per fare il debug dei problemi della scansione. Eseguire query su questo database sarebbe una cattiva idea, perché sarebbero piuttosto lente.
 
-Ecco un esempio dell'esecuzione di _gmane.py_ durante il recupero degli ultimi cinque messaggi dalla lista degli sviluppatori di Sakai:
+Il secondo processo consiste nell'eseguire il programma `gmodel.py`. Il programma legge i dati grezzi da `content.sqlite` e produce nel file `index.sqlite` una versione dei dati ripulita e ben modellata. Il file `index.sqlite` sarà molto più piccolo di `content.sqlite` (spesso 10 volte più piccolo), perché il programma comprime anche il testo delle intestazioni e del corpo.
 
-    How many messages:10
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51410/51411 9460
-        nealcaidin@sakaifoundation.org 2013-04-05 re: [building ...
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51411/51412 3379
-        samuelgutierrezjimenez@gmail.com 2013-04-06 re: [building ...
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51412/51413 9903
-        da1@vt.edu 2013-04-05 [building sakai] melete 2.9 oracle ...
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51413/51414 349265
-        m.shedid@elraed-it.com 2013-04-07 [building sakai] ...
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51414/51415 3481
-        samuelgutierrezjimenez@gmail.com 2013-04-07 re: ...
-    http://download.gmane.org/gmane.comp.cms.sakai.devel/51415/51416 0
+Ogni volta che viene eseguito, `gmodel.py` cancella e ricostruisce `index.sqlite`; così puoi regolare i parametri del programma e modificare le tabelle di mappatura in `mapping.sqlite` per mettere a punto la pulizia dei dati. Ecco un esempio di esecuzione di `gmodel.py`. Il programma stampa una riga ogni 250 messaggi di posta elaborati, così puoi vedere che il lavoro va avanti: l'esecuzione può durare un bel po', perché c'è quasi un gigabyte di dati di posta da elaborare.
 
-    Does not start with From
+~~~~
+Mittenti caricati 1588 e mapping 28 mapping dns 1
+1 2005-12-08T23:34:30-06:00 ggolden22@mac.com
+251 2005-12-22T10:03:20-08:00 tpamsler@ucdavis.edu
+501 2006-01-12T11:17:34-05:00 lance@indiana.edu
+751 2006-01-24T11:13:28-08:00 vrajgopalan@ucmerced.edu
+...
+~~~~
 
-Il programma esegue un controllo di _content.sqlite_ partendo dal primo messaggio fino a quello non ancora esaminato ed avvia la ricerca automatica partendo da quello poi continua a lavorare fino a quando non ha esaminato il numero desiderato di messaggi o raggiunge una pagina che non somiglia a un messaggio formattato correttamente.  
+Il programma `gmodel.py` svolge diversi compiti di pulizia dei dati.
 
-A volte capita che in [gmane.org](gmane.org) manchi un messaggio. Forse gli amministratori possono eliminare messaggi o forse si perdono. Se lo spider si ferma e sembra che abbia raggiunto una posizione con un messaggio mancante, tramite l'SQLite Manager aggiungi una riga con l'id mancante lasciando vuoti tutti gli altri campi e riavvia _gmane.py_. In questo modo potrai sbloccare il processo di spidering e permetterà al sistema di continuare. Questi messaggi vuoti verranno ignorati nella fase successiva dell'analisi.  
+I nomi di dominio vengono troncati a due livelli per `.com`, `.org`, `.edu` e `.net`. Gli altri nomi di dominio vengono troncati a tre livelli. Così `si.umich.edu` diventa `umich.edu` e `caret.cam.ac.uk` diventa `cam.ac.uk`. Inoltre gli indirizzi email vengono convertiti tutti in minuscolo, e alcuni indirizzi `@gmane.org` come il seguente
 
-Il bello è che una volta che hai esaminato automaticamente tutti i messaggi e li hai inseriti in _content.sqlite_, puoi eseguire nuovamente _gmane.py_ per ottenere i messaggi che man mano vengono inviati alla lista.
+~~~~
+arwhyte-63aXycvo3TyHXe+LvDLADg@public.gmane.org
+~~~~
+vengono sostituiti con l'indirizzo reale ogni volta che nel resto dei messaggi c'è un indirizzo email reale corrispondente.
 
-I dati contenuti in _content.sqlite_ sono piuttosto grezzi, non compressi e con una struttura inefficiente. Questo è intenzionale in quanto ti consente di esaminare _content.sqlite_ tramite SQLite Manager per eseguire il debug dei problemi derivanti dal processo di spidering.  Eseguire delle query su questo database è probabilmente una cattiva idea poiché queste sarebbero piuttosto lente.  
+Nel database `mapping.sqlite` ci sono due tabelle che ti permettono di creare mappature sia per i nomi di dominio sia per i singoli indirizzi email che cambiano nel corso della vita della mailing list. Ad esempio, Steve Githens ha usato questi indirizzi email man mano che cambiava lavoro, negli anni di vita della mailing list degli sviluppatori di Sakai:
 
-La seconda parte del processo di analisi viene eseguita dallo script _gmodel.py_: i dati grezzi contenuti in  _content.sqlite_ vengono letti ed analizzati e viene ne prodotto una versione pulita e ben modellata nel file _index.sqlite_. Questo database é normalmente molto più piccolo rispetto a _content.sqlite_ (spesso fino a 10 volte minore rispetto all'originario) perché viene compresso il testo dell'intestazione del corpo.  
+~~~~
+s-githens@northwestern.edu
+sgithens@cam.ac.uk
+swgithen@mtu.edu
+~~~~
 
-Ogni volta che esegui _gmodel.py_, lo script elimina e ricostruisce _index.sqlite_, permettendoti di regolare i suoi parametri e modificare le tabelle di mappatura in _content.sqlite_ per ottimizzare il processo di pulizia dei dati. Qui sotto è presente un esempio della esecuzione di _gmodel.py_: viene Visualizzata una riga ogni volta che vengono elaborati 250 messaggi di posta elettronica in modo da avvisarti dei progressi dell'analisi dato che questa potrebbe protrarsi per un bel po' prima di terminare l'elaborazione di quasi un gigabyte di dati di posta.
+Possiamo aggiungere due voci alla tabella `Mapping` di `mapping.sqlite`, così `gmodel.py` farà corrispondere tutti e tre gli indirizzi a uno solo:
 
-    Loaded allsenders 1588 and mapping 28 dns mapping 1
-    1 2005-12-08T23:34:30-06:00 ggolden22@mac.com
-    251 2005-12-22T10:03:20-08:00 tpamsler@ucdavis.edu
-    501 2006-01-12T11:17:34-05:00 lance@indiana.edu
-    751 2006-01-24T11:13:28-08:00 vrajgopalan@ucmerced.edu
-    ...
+~~~~
+s-githens@northwestern.edu ->  swgithen@mtu.edu
+sgithens@cam.ac.uk -> swgithen@mtu.edu
+~~~~
 
-Il programma _gmodel.py_ gestisce una serie di attività di pulizia dei dati.
+Puoi anche inserire voci simili nella tabella `DNSMapping`, se ci sono più nomi DNS che vuoi far corrispondere a un solo DNS. Ai dati di Sakai è stata aggiunta questa mappatura:
 
-I nomi di dominio sono troncati a due livelli per i .com, .org, .edu e .net. Altri nomi di dominio sono troncati a tre livelli. Quindi si.umich.edu diventa umich.edu e caret.cam.ac.uk diventa cam.ac.uk. Gli indirizzi di posta elettronica sono anche riscritti in lettere minuscole ed alcuni degli indirizzi di @gmane.org simili a:
+~~~~
+iupui.edu -> indiana.edu
+~~~~
 
-    arwhyte-63aXycvo3TyHXe+LvDLADg@public.gmane.org
+così tutti gli account dei vari campus dell'Indiana University vengono conteggiati insieme.
 
-vengono convertiti nell'indirizzo reale ogni volta che c'è una corrispondenza con un indirizzo e-mail reale corrispondente in un punto qualsiasi del corpo del messaggio.
+Mentre esamini i dati, puoi eseguire `gmodel.py` più e più volte e aggiungere mappature per rendere i dati sempre più puliti. Alla fine avrai in `index.sqlite` una versione ben indicizzata delle email. È questo il file da usare per l'analisi dei dati: con questo file l'analisi sarà davvero rapida.
 
-Nel database _mapping.sqlite_ sono presenti due tabelle che ti consentono di mappare sia i nomi di dominio sia i singoli indirizzi e-mail che cambiano nel corso della vita della mailing list. Ad esempio, Steve Githens ha utilizzato i seguenti indirizzi email quando ha cambiato lavoro durante la vita della lista degli sviluppatori di Sakai:
+La prima analisi dei dati, la più semplice, consiste nello stabilire "chi ha inviato più messaggi?" e "quale organizzazione ha inviato più messaggi?". Per farla si usa `gbasic.py`:
 
-    s-githens@northwestern.edu
-    sgithens@cam.ac.uk
-    swgithen@mtu.edu
+~~~~
+Quanti ne vuoi? 5
+Messaggi caricati= 51330 oggetti= 25033 mittenti= 1584
 
-Possiamo aggiungere due voci alla tabella Mapping in _content.sqlite_ per fare sì che _gmodel.py_ mappi correttamente tutti e tre gli indirizzi:
+I primi 5 partecipanti alla lista email
+steve.swinsburg@gmail.com 2657
+azeckoski@unicon.net 1742
+ieb@tfd.co.uk 1591
+csev@umich.edu 1304
+david.horwitz@uct.ac.za 1184
 
-    s-githens@northwestern.edu ->  swgithen@mtu.edu
-    sgithens@cam.ac.uk -> swgithen@mtu.edu
+Le prime 5 organizzazioni della lista email
+gmail.com 7339
+umich.edu 6243
+uct.ac.za 2451
+indiana.edu 2258
+unicon.net 2055
+~~~~
 
-ti è inoltre possibile creare voci simili nella tabella DNSMapping se ci sono più nomi DNS che desideri associare a un singolo DNS. La seguente mappatura è stata aggiunta ai dati di Sakai:
+Nota quanto è più veloce `gbasic.py` rispetto a `gmane.py` o anche a `gmodel.py`. Lavorano tutti sugli stessi dati, ma `gbasic.py` usa i dati compressi e normalizzati di `index.sqlite`. Se hai molti dati da gestire, un processo in più passi come quello di questa applicazione può richiedere un po' più di tempo di sviluppo, ma ti farà risparmiare molto tempo quando comincerai davvero a esplorare e visualizzare i dati.
 
-    iupui.edu -> indiana.edu
+Con il file `gword.py` puoi produrre una semplice visualizzazione della frequenza delle parole nell'oggetto dei messaggi:
 
-in modo che tutti gli account dei vari campus della Indiana University siano tracciati insieme.
+~~~~
+Intervallo dei conteggi: 33229 129
+Output scritto in gword.js
+~~~~
 
-ti è possibile eseguire _gmodel.py_ ripetutamente mentre esamini i dati ed aggiungere tutte le mappature che ritieni necessarie per avere i dati sempre ordinati. Al termine d di questa fase, avrai ottenuto una versione ben indicizzata delle email in _index.sqlite_. Questo è il file che verrà  utilizzato per eseguire l'analisi vera e propria dei dati che sarà molto rapida.
+Il programma produce il file `gword.js`, che puoi visualizzare con `gword.htm` per ottenere una *nuvola di parole* (word cloud) simile a quella all'inizio di questa sezione.
 
-La prima semplice analisi dei dati è determinare "chi ha inviato la maggior parte dei messaggi" e "quale organizzazione ha inviato la maggior parte della email".
-Ciò é possibile tramite lo script _gbasic.py_:
+Una seconda visualizzazione è prodotta da `gline.py`. Il programma calcola la partecipazione via email delle organizzazioni nel corso del tempo.
 
-    How many to dump? 5
-    Loaded messages= 51330 subjects= 25033 senders= 1584
+~~~~
+Messaggi caricati= 51330 mittenti= 1584
+Le 10 organizzazioni principali
+['gmail.com', 'umich.edu', 'uct.ac.za', 'indiana.edu',
+'unicon.net', 'tfd.co.uk', 'berkeley.edu', 'longsight.com',
+'stanford.edu', 'ox.ac.uk']
+Output scritto in gline.js
+~~~~
 
-    Top 5 Email list participants
-    steve.swinsburg@gmail.com 2657
-    azeckoski@unicon.net 1742
-    ieb@tfd.co.uk 1591
-    csev@umich.edu 1304
-    david.horwitz@uct.ac.za 1184
+L'output viene scritto in `gline.js`, che si visualizza con `gline.htm`.
 
-    Top 5 Email list organizations
-    gmail.com 7339
-    umich.edu 6243
-    uct.ac.za 2451
-    indiana.edu 2258
-    unicon.net 2055
+![Attività di posta di Sakai per organizzazione](../images/mailorg)
 
-Nota che quanto rapidamente viene eseguito _gbasic.py_  rispetto a _gmane.py_ o anche _gmodel.py_. tutti gli script lavorando sugli stessi dati, ma _gbasic.py_ sta usando i dati compressi e normalizzati in _index.sqlite_. Se devi gestire molti dati, un processo a più fasi come quello di questa applicazione potrebbe richiedere un po' più di tempo per essere sviluppato ma ti farà risparmiare un sacco di tempo quando inizierai veramente a esplorare e visualizzare i tuoi dati.
+Si tratta di un'applicazione relativamente complessa e sofisticata, con funzionalità per un vero lavoro di recupero, pulizia e visualizzazione dei dati.
 
-Puoi ottenere una prima visualizzazione della frequenza delle parole dell'oggetto delle email tramite _gword.py_:
+Facciamolo assieme
+------------------
 
-    Range of counts: 33229 129
-    Output written to gword.js
+**Obiettivo:** Alla fine di questo esercizio avrai scritto una versione in miniatura dell'idea alla base di `gword.py`: conterai quante volte compare ogni parola in un testo e troverai le parole più frequenti. È il primo passo verso una nuvola di parole.
 
-Il risultato viene salvato nel file _gword.js_ che puoi visualizzare tramite _gword.htm_ per produrre una nuvola di parole simile a quella mostrata all'inizio di questa sezione.
+**Passaggi:**
 
-Una seconda visualizzazione è prodotta da _gline.py_ in cui viene calcolata la partecipazione via e-mail da parte delle organizzazioni nel corso del tempo.
+1.  Crea un file chiamato `parole.py`.
 
-    Loaded messages= 51330 subjects= 25033 senders= 1584
-    Top 10 Oranizations
-    ['gmail.com', 'umich.edu', 'uct.ac.za', 'indiana.edu',
-    'unicon.net', 'tfd.co.uk', 'berkeley.edu', 'longsight.com',
-    'stanford.edu', 'ox.ac.uk']
-    Output written to gline.js
+2.  Memorizza alcune frasi in una variabile `text`. Per scrivere una stringa su più righe usa le virgolette triple, come hai visto nel Capitolo 13 (e nei comandi SQL su più righe del Capitolo 15).
 
-L'output viene salvato in _gline.js_ che può essere visualizzato tramite _gline.htm_.
+3.  Trasforma il testo in minuscolo con `lower()`. Togli la punteggiatura con il metodo `replace`: ad esempio `words.replace('.', '')` restituisce una copia della stringa senza i punti. Poi dividi il testo in parole con `split()`.
 
-![Sakai Mail Activity by Organization](../images/mailorg)
+4.  Costruisci un dizionario `counts` che conta quante volte compare ogni parola, con `counts.get(word, 0) + 1`.
 
-Questa applicazione, relativamente complessa e sofisticata,  ti ha permesso di esplorare le funzionalità di recupero, normalizzati e visualizzazione di dati reali.
+5.  Ordina le parole per frequenza, come nella sezione "Le parole più comuni" del Capitolo 10: costruisci una lista di tuple `(count, word)`, con il conteggio come primo elemento, e ordinala con `sort(reverse=True)`.
+
+6.  Stampa il numero totale di parole, il numero di parole distinte e le tre parole più frequenti.
+
+7.  Esegui il programma con `python parole.py` (su Linux e macOS spesso `python3 parole.py`).
+
+**Il programma finito:**
+
+~~~~ {.python}
+text = """Python è un linguaggio semplice. Python è anche potente.
+Imparare Python apre molte porte: con Python puoi fare automazione,
+analisi dei dati e molto altro."""
+
+words = text.lower()
+for mark in [',', '.', ':']:
+    words = words.replace(mark, '')
+words = words.split()
+
+counts = dict()
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+ranking = list()
+for word, count in list(counts.items()):
+    ranking.append((count, word))
+ranking.sort(reverse=True)
+
+print('Parole totali:', len(words))
+print('Parole distinte:', len(counts))
+print('Le 3 parole più frequenti:')
+for count, word in ranking[:3]:
+    print(' ', word, '->', count)
+~~~~
+
+Quando lo esegui, stampa:
+
+~~~~
+$ python parole.py
+Parole totali: 25
+Parole distinte: 21
+Le 3 parole più frequenti:
+  python -> 4
+  è -> 2
+  un -> 1
+~~~~
+
+Le parole sono 25, ma quelle distinte sono 21, perché `python` compare quattro volte ed `è` due volte. Le altre parole compaiono una volta sola: a parità di conteggio, `sort` confronta il secondo elemento delle tuple e, con `reverse=True`, mette le parole in ordine alfabetico inverso. Per questo al terzo posto c'è `un`.
+
+Prova da solo
+-------------
+
+**Consegna:** Il programma `geoload.py` di questo capitolo usa il database come cache: prima di chiamare l'API di geocodifica controlla se ha già i dati di una località. Prova la stessa idea con un dizionario usato come cache. Scrivi una funzione `calculate_square(number)` che prima controlla se il numero è già nella cache: se c'è, restituisce subito il suo quadrato senza ricalcolarlo; altrimenti lo calcola, lo memorizza nella cache e lo restituisce. Chiama la funzione su una lista di numeri con qualche ripetizione e stampa, per ogni numero, se il risultato era già nella cache o è stato calcolato. Alla fine stampa quanti valori distinti sono stati calcolati davvero.
+
+**Una possibile soluzione:**
+
+~~~~ {.python}
+import time
+
+cache = dict()
+
+def calculate_square(number):
+    if number in cache:
+        print(number, '-> trovato in cache:', cache[number])
+        return cache[number]
+    time.sleep(0.2)
+    result = number ** 2
+    cache[number] = result
+    print(number, '-> calcolato ora:', result)
+    return result
+
+numbers = [3, 5, 3, 8, 5, 3]
+for n in numbers:
+    calculate_square(n)
+
+print('Valori distinti calcolati:', len(cache))
+~~~~
+
+Se salvi il programma in `quadrati.py` e lo esegui, stampa:
+
+~~~~
+$ python quadrati.py
+3 -> calcolato ora: 9
+5 -> calcolato ora: 25
+3 -> trovato in cache: 9
+8 -> calcolato ora: 64
+5 -> trovato in cache: 25
+3 -> trovato in cache: 9
+Valori distinti calcolati: 3
+~~~~
+
+La chiamata `time.sleep(0.2)` ferma il programma per due decimi di secondo e simula un calcolo lento, come una richiesta a un'API. Quando esegui il programma, le righe con "calcolato ora" compaiono con un piccolo ritardo, quelle con "trovato in cache" subito: la cache fa risparmiare tempo quando lo stesso valore serve più volte.

@@ -1,1 +1,1 @@
-Enter the US Floor Number: Non-US Floor Number is 0
+Inserisci il piano USA: Il piano non USA è 0

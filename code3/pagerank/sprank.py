@@ -30,13 +30,13 @@ for node in from_ids:
     row = cur.fetchone()
     prev_ranks[node] = row[0]
 
-sval = input('How many iterations:')
+sval = input('Quante iterazioni:')
 many = 1
 if ( len(sval) > 0 ) : many = int(sval)
 
 # Sanity check
 if len(prev_ranks) < 1 : 
-    print("Nothing to page rank.  Check data.")
+    print("Niente da classificare. Controlla i dati.")
     quit()
 
 # Lets do Page Rank in memory so it is really fast

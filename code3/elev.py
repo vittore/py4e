@@ -1,3 +1,3 @@
-usf = input('Enter the US Floor Number: ')
+usf = input('Inserisci il piano USA: ')
 wf = int(usf) - 1
-print('Non-US Floor Number is',wf)
+print('Il piano non USA è',wf)

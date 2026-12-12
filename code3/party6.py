@@ -1,15 +1,19 @@
 from party import PartyAnimal
 
 class CricketFan(PartyAnimal):
-   points = 0
+
+   def __init__(self, nam) :
+       super().__init__(nam)
+       self.points = 0
+
    def six(self):
       self.points = self.points + 6
       self.party()
-      print(self.name,"points",self.points)
+      print(self.name,"punti",self.points)
 
-s = PartyAnimal("Sally")
+s = PartyAnimal("Marta")
 s.party()
-j = CricketFan("Jim")
+j = CricketFan("Marco")
 j.party()
 j.six()
 print(dir(j))

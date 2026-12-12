@@ -91,7 +91,7 @@ fail = 0
 while True:
     if ( many < 1 ) :
         conn.commit()
-        sval = input('How many messages:')
+        sval = input('Quanti messaggi:')
         if ( len(sval) < 1 ) : break
         many = int(sval)
 
@@ -112,15 +112,15 @@ while True:
         document = urllib.request.urlopen(url, None, 30, context=ctx)
         text = document.read().decode()
         if document.getcode() != 200 :
-            print("Error code=",document.getcode(), url)
+            print("Codice di errore=",document.getcode(), url)
             break
     except KeyboardInterrupt:
         print('')
-        print('Program interrupted by user...')
+        print('Programma interrotto dall\'utente...')
         break
     except Exception as e:
-        print("Unable to retrieve or parse page",url)
-        print("Error",e)
+        print("Impossibile recuperare o analizzare la pagina",url)
+        print("Errore",e)
         fail = fail + 1
         if fail > 5 : break
         continue
@@ -141,26 +141,26 @@ while True:
         body = text[pos+2:]
     else:
         print(text)
-        print("Could not find break between headers and body")
+        print("Non ho trovato la riga vuota tra intestazioni e corpo")
         fail = fail + 1
         if fail > 5 : break
         continue
 
     email = None
-    x = re.findall('\nFrom: .* <(\S+@\S+)>\n', hdr)
+    x = re.findall(r'\nFrom: .* <(\S+@\S+)>\n', hdr)
     if len(x) == 1 :
         email = x[0];
         email = email.strip().lower()
         email = email.replace("<","")
     else:
-        x = re.findall('\nFrom: (\S+@\S+)\n', hdr)
+        x = re.findall(r'\nFrom: (\S+@\S+)\n', hdr)
         if len(x) == 1 :
             email = x[0];
             email = email.strip().lower()
             email = email.replace("<","")
 
     date = None
-    y = re.findall('\Date: .*, (.*)\n', hdr)
+    y = re.findall(r'\Date: .*, (.*)\n', hdr)
     if len(y) == 1 :
         tdate = y[0]
         tdate = tdate[:26]
@@ -168,13 +168,13 @@ while True:
             sent_at = parsemaildate(tdate)
         except:
             print(text)
-            print("Parse fail",tdate)
+            print("Analisi non riuscita",tdate)
             fail = fail + 1
             if fail > 5 : break
             continue
 
     subject = None
-    z = re.findall('\Subject: (.*)\n', hdr)
+    z = re.findall(r'\Subject: (.*)\n', hdr)
     if len(z) == 1 : subject = z[0].strip().lower();
 
     # Reset the fail counter

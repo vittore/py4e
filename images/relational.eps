@@ -1,1068 +1,338 @@
 %!PS-Adobe-3.0 EPSF-3.0
-%%HiResBoundingBox: 0.000000 0.000000 560.000000 236.000000
-%APL_DSC_Encoding: UTF8
-%APLProducer: (Version 10.14 (Build 18A391) Quartz PS Context)
-%%Title: (Unknown)
-%%Creator: (Unknown)
-%%CreationDate: (Unknown)
-%%For: (Unknown)
+%%Creator: cairo 1.18.2 (https://cairographics.org)
+%%CreationDate: Wed Nov 25 18:09:04 2026
+%%Pages: 1
 %%DocumentData: Clean7Bit
 %%LanguageLevel: 2
-%%Pages: 1
-%%BoundingBox: 0 0 560 236
+%%BoundingBox: 0 1 420 178
 %%EndComments
 %%BeginProlog
-%%BeginFile: cg-pdf.ps
-%%Copyright: Copyright 2000-2004 Apple Computer Incorporated.
-%%Copyright: All Rights Reserved.
-currentpacking true setpacking
-/cg_md 141 dict def
-cg_md begin
-/L3? languagelevel 3 ge def
-/bd{bind def}bind def
-/ld{load def}bd
-/xs{exch store}bd
-/xd{exch def}bd
-/cmmtx matrix def
-mark
-/sc/setcolor
-/scs/setcolorspace
-/dr/defineresource
-/fr/findresource
-/T/true
-/F/false
-/d/setdash
-/w/setlinewidth
-/J/setlinecap
-/j/setlinejoin
-/M/setmiterlimit
-/i/setflat
-/rc/rectclip
-/rf/rectfill
-/rs/rectstroke
-/f/fill
-/f*/eofill
-/sf/selectfont
-/s/show
-%/as/ashow
-/xS/xshow
-/yS/yshow
-/xyS/xyshow
-/S/stroke
-/m/moveto
-/l/lineto
-/c/curveto
-/h/closepath
-/n/newpath
-/q/gsave
-/Q/grestore
-counttomark 2 idiv
-%dup (number of ld's = )print == flush	% *** how many 
-{ld}repeat pop
-/SC{	% CSname
-    /ColorSpace fr scs
-}bd
-/sopr /setoverprint where{pop/setoverprint}{/pop}ifelse ld
-/soprm /setoverprintmode where{pop/setoverprintmode}{/pop}ifelse ld
-/cgmtx matrix def
-/sdmtx{cgmtx currentmatrix pop}bd
-/CM {cgmtx setmatrix}bd		% pop the ctm: our gstate ctm on host is now identity
-/cm {cmmtx astore CM concat}bd	% reset the matrix and then concat
-/W{clip newpath}bd
-/W*{eoclip newpath}bd
-
-statusdict begin product end dup (HP) anchorsearch{
-    pop pop pop	% pop off the search results
-    true
-}{
-    pop	% previous search result
-   (hp) anchorsearch{
-	pop pop true
-    }{
-	pop false
-    }ifelse
-}ifelse
-
-{	% HP is the product: we use this method of stroking because of a bug in their clone printers with certain T3 fonts
-    { 
-	{ % charCode Wx Wy
-	    pop pop % charCode
-	    (0)dup 0 4 -1 roll put
-	    F charpath
-	}cshow
-    }
-}{
-    {F charpath}
-}ifelse
-/cply exch bd
-/cps {cply stroke}bd
-/pgsave 0 def
-/bp{/pgsave save store}bd
-/ep{pgsave restore showpage}def		% dont' bind
-/re{4 2 roll m 1 index 0 rlineto 0 exch rlineto neg 0 rlineto h}bd
-
-/scrdict 10 dict def
-/scrmtx matrix def
-/patarray 0 def
-/createpat{patarray 3 1 roll put}bd
-/makepat{
-scrmtx astore pop
-gsave
-initgraphics
-CM 
-patarray exch get
-scrmtx
-makepattern
-grestore
-setpattern
-}bd
-
-/cg_BeginEPSF{
-    userdict save/cg_b4_Inc_state exch put
-    userdict/cg_endepsf/cg_EndEPSF load put
-    count userdict/cg_op_count 3 -1 roll put 
-    countdictstack dup array dictstack userdict/cg_dict_array 3 -1 roll put
-    3 sub{end}repeat
-    /showpage {} def
-    0 setgray 0 setlinecap 1 setlinewidth 0 setlinejoin
-    10 setmiterlimit [] 0 setdash newpath
-    false setstrokeadjust false setoverprint	% don't use F
-}bd
-/cg_EndEPSF{
-  countdictstack 3 sub { end } repeat
-  cg_dict_array 3 1 index length 3 sub getinterval
-  {begin}forall
-  count userdict/cg_op_count get sub{pop}repeat
-  userdict/cg_b4_Inc_state get restore
-  F setpacking
-}bd
-
-/cg_biproc{currentfile/RunLengthDecode filter}bd
-/cg_aiproc{currentfile/ASCII85Decode filter/RunLengthDecode filter}bd
-/ImageDataSource 0 def
-L3?{
-    /cg_mibiproc{pop pop/ImageDataSource{cg_biproc}def}bd
-    /cg_miaiproc{pop pop/ImageDataSource{cg_aiproc}def}bd
-}{
-    /ImageBandMask 0 def
-    /ImageBandData 0 def
-    /cg_mibiproc{
-	string/ImageBandMask xs
-	string/ImageBandData xs
-	/ImageDataSource{[currentfile/RunLengthDecode filter dup ImageBandMask/readstring cvx
-	    /pop cvx dup ImageBandData/readstring cvx/pop cvx]cvx bind}bd
-    }bd
-    /cg_miaiproc{	
-	string/ImageBandMask xs
-	string/ImageBandData xs
-	/ImageDataSource{[currentfile/ASCII85Decode filter/RunLengthDecode filter
-	    dup ImageBandMask/readstring cvx
-	    /pop cvx dup ImageBandData/readstring cvx/pop cvx]cvx bind}bd
-    }bd
-}ifelse
-/imsave 0 def
-/BI{save/imsave xd mark}bd
-/EI{imsave restore}bd
-/ID{
-counttomark 2 idiv
-dup 2 add	% leave room for imagetype and imagematrix
-dict begin
-{def} repeat
-pop		% remove mark
-/ImageType 1 def
-/ImageMatrix[Width 0 0 Height neg 0 Height]def
-currentdict dup/ImageMask known{ImageMask}{F}ifelse exch
-% currentdict on stack
-L3?{
-    dup/MaskedImage known
-    { 
-	pop
-	<<
-	    /ImageType 3
-	    /InterleaveType 2
-	    /DataDict currentdict
-	    /MaskDict
-	    <<  /ImageType 1
-		/Width Width
-		/Height Height
-		/ImageMatrix ImageMatrix
-		/BitsPerComponent 1
-		/Decode [0 1]
-		currentdict/Interpolate known
-		{/Interpolate Interpolate}if
-	    >>
-	>>
-    }if
-}if
-exch
-{imagemask}{image}ifelse	
-end	% pop imagedict from dict stack
-}bd
-
-/cguidfix{statusdict begin mark version end
-{cvr}stopped{cleartomark 0}{exch pop}ifelse
-2012 lt{dup findfont dup length dict begin
-{1 index/FID ne 2 index/UniqueID ne and
-{def} {pop pop} ifelse}forall
-currentdict end definefont pop
-}{pop}ifelse
-}bd
-/t_array 0 def
-/t_i 0 def
-/t_c 1 string def
-/x_proc{ % x y
-    exch t_array t_i get add exch moveto
-    /t_i t_i 1 add store
-}bd
-/y_proc{ % x y
-    t_array t_i get add moveto
-    /t_i t_i 1 add store
-}bd
-/xy_proc{
-        % x y
-	t_array t_i 2 copy 1 add get 3 1 roll get 
-	4 -1 roll add 3 1 roll add moveto
-	/t_i t_i 2 add store
-}bd
-/sop 0 def		% don't bind sop
-/cp_proc/x_proc ld 	% default moveto proc is for xwidths only
-/base_charpath		% string array
-{
-    /t_array xs
-    /t_i 0 def
-    { % char
-	t_c 0 3 -1 roll put
-        currentpoint
-	t_c cply sop
-        cp_proc
-    }forall
-    /t_array 0 def
-}bd
-/sop/stroke ld		% default sop is stroke. Done here so we don't bind in /base_charpath 
-
-% default sop is stroke
-/nop{}def
-/xsp/base_charpath ld
-/ysp{/cp_proc/y_proc ld base_charpath/cp_proc/x_proc ld}bd
-/xysp{/cp_proc/xy_proc ld base_charpath/cp_proc/x_proc ld}bd
-/xmp{/sop/nop ld /cp_proc/x_proc ld base_charpath/sop/stroke ld}bd
-/ymp{/sop/nop ld /cp_proc/y_proc ld base_charpath/sop/stroke ld}bd
-/xymp{/sop/nop ld /cp_proc/xy_proc ld base_charpath/sop/stroke ld}bd
-/refnt{ % newname encoding fontname
-findfont dup length dict copy dup
-/Encoding 4 -1 roll put 
-definefont pop
-}bd
-/renmfont{ % newname fontname
-findfont dup length dict copy definefont pop
-}bd
-
-L3? dup dup{save exch}if
-
-% languagelevel2 ONLY code goes here
-
-/Range 0 def
-/DataSource 0 def
-/val 0 def
-/nRange 0 def
-/mulRange 0 def
-/d0 0 def
-/r0 0 def
-/di 0 def
-/ri 0 def
-/a0 0 def
-/a1 0 def
-/r1 0 def
-/r2 0 def
-/dx 0 def
-/Nsteps 0 def
-/sh3tp 0 def
-/ymax 0 def
-/ymin 0 def
-/xmax 0 def
-/xmin 0 def
-
-/setupFunEval % funDict -- 	% this calculates and sets up a function dict for evaulation.
-{
-    begin
-	/nRange Range length 2 idiv store
-	/mulRange   % precompute the range data needed to map a sample value from the table to a range value
-		    % this data looks like [ range0mul range0min range1mul range1min ... rangeN-1mul rangeN-1min ]
-	[ 
-	    0 1 nRange 1 sub
-	    { % index
-		    2 mul/nDim2 xd		% 2*dimension# we are dealing with
-		    Range nDim2 get		% ymin
-		    Range nDim2 1 add get	% ymin ymax 
-		    1 index sub			% ymin (ymax-ymin)
-						% xmin = 0, xmax = 255 (2^bitspersample - 1)
-		    255 div			% ymin (ymax-ymin)/(xmax - xmin)
-		    exch			% (ymax-ymin)/(xmax - xmin) ymin
-	    }for
-	]store
-    end
-}bd
-
-/FunEval % val1 fundict -> comp1 comp2 ... compN
-{
-    begin
-	% the value passed in is the base index into the table
-	nRange mul /val xd	% compute the actual index to the table
-				% since there are nRange entries per base index
-	0 1 nRange 1 sub
-	{
-	    dup 2 mul/nDim2 xd % dim
-	    val	% base value to use to do our lookup
-	    add DataSource exch get %  lookedupval
-	    mulRange nDim2 get mul 	% lookedupval*(ymax-ymin)/(xmax-xmin)
-	    mulRange nDim2 1 add get % lookedupval*(ymax-ymin)/(xmax-xmin) ymin
-	    add % interpolated result
-	}for	% comp1 comp2 ... compN
-    end
-}bd
-
-/max % a b -> max(a, b)
-{
-	2 copy lt
-	{exch pop}{pop}ifelse
-}bd
-
-/sh2
-{	% emulation of shading type 2. Assumes shading dictionary is top dictionary on the dict stack
-	/Coords load aload pop 	% x0 y0 x1 y1
-	3 index 3 index translate	% origin is now at beginning point of shading
-					% x0 y0 x1 y1
-	3 -1 roll sub	% x0 x1 y1-y0
-	3 1 roll exch 	% y1-y0 x1 x0
-	sub				% y1-y0 x1-x0
-	2 copy
-	dup mul exch dup mul add sqrt	% length of segment between two points
-	dup
-	scale  
-	atan	% atan (dy/dx)
-	%dup (rotation angle = )print ==
-	rotate		% now line between 0,0 and 1,0 is the line perpendicular to which the axial lines are drawn					
-	
-	/Function load setupFunEval	% may need to setup function dictionary by calling setupFunEval
-	
-	% this is now specific to axial shadings. Compute the maximum bounds to fill
-	clippath {pathbbox}stopped {0 0 0 0}if newpath 	% x0 y0 x1 y1
-	/ymax xs
-	/xmax xs
-	/ymin xs
-	/xmin xs
-	currentdict/Extend known
-	{
-		/Extend load 0 get
-		{	
-			0/Function load FunEval sc	% evaluate the function to get a color and set it
-			xmin ymin xmin abs ymax ymin sub rectfill
-		}if
-	}if
-	% paint the rects. The sampling frequency is that of our table
-	/Nsteps/Function load/Size get 0 get 1 sub store
-	/dx 1 Nsteps div store
-	gsave
-		/di ymax ymin sub store
-		/Function load
-		% loop Nsteps + 1 times, incrementing the index by 1 each time
-		0 1 Nsteps
-		{
-			1 index FunEval sc
-			0 ymin dx di rectfill
-			dx 0 translate
-		}for
-		pop	% pop our function
-	grestore	% origin is back to start point
-	currentdict/Extend known
-	{
-		/Extend load 1 get
-		{	
-			Nsteps/Function load FunEval sc	% last element
-			1 ymin xmax 1 sub abs ymax ymin sub rectfill
-		}if
-	}if
-}bd
-
-/shp	% this paints our shape for shading type 3
-{	% x1 r1 x0 r0 -
-	4 copy
-
-	% fill interior arc
-	dup 0 gt{
-		0 exch a1 a0 arc
-	}{
-		pop 0 moveto
-	}ifelse
-
-	dup 0 gt{
-		0 exch a0 a1 arcn
-	}{
-		pop 0 lineto
-	}ifelse
-	
-	fill
-
-	% fill exterior arc
-	dup 0 gt{
-		0 exch a0 a1 arc
-	}{
-		pop 0 moveto
-	}ifelse
-
-	dup 0 gt{
-		0 exch a1 a0 arcn
-	}{
-		pop 0 lineto
-	}ifelse
-	
-	fill
-}bd
-
-/calcmaxs
-{	% calculate maximum distance vector from origin to corner points
-	% of bbox
-	xmin dup mul ymin dup mul add sqrt		% (xmin2 + ymin2)
-	xmax dup mul ymin dup mul add sqrt		% (xmax2 + ymin2)
-	xmin dup mul ymax dup mul add sqrt		% (xmin2 + ymax2)
-	xmax dup mul ymax dup mul add sqrt		% (xmax2 + ymax2)
-	max max max								% maximum value
-}bd
-
-/sh3
-{	% emulation of shading type 3. Assumes shading dictionary is top dictionary on the dict stack
-	/Coords load aload pop 	% x0 y0 r1 x1 y1 r2
-	5 index 5 index translate	% origin is now at first circle origin
-	3 -1 roll 6 -1 roll sub		% y0 r1 y1 r2 dx
-	3 -1 roll 5 -1 roll sub		% r1 r2 dx dy
-	2 copy dup mul exch dup mul add sqrt
-	/dx xs						% r1 r2 dx dy
-	2 copy 0 ne exch 0 ne or
-	{
-		% r1 r2 dx dy
-		exch atan rotate	% we are now rotated so dy is zero and positive values of dx move us as expected
-	}{
-		pop pop
-	}ifelse
-	% r1 r2		
-	/r2 xs
-	/r1 xs
-	/Function load 
-	dup/Size get 0 get 1 sub	% this is the size of our table minus 1
-	/Nsteps xs		% at some point we should optimize this better so NSteps is based on needed steps for the device
-	setupFunEval		% may need to setup function dictionary by calling setupFunEval
-	% determine the case:
-	% case 0: circle1 inside circle2
-	% case 1: circle 2 inside circle 1
-	% case 2: r1 = r2 
-	% case 3: r1 != r2
-	dx r2 add r1 lt{
-		% circle 2 inside of circle 1
-		0 
-	}{
-		dx r1 add r2 le
-		{ % circle 1 inside of circle 2
-			1
-		}{ % circles don't contain each other
-			r1 r2 eq
-			{	% equal
-				2
-			}{ % r1 != r2
-				3
-			}ifelse		
-		}ifelse
-	}ifelse
-	/sh3tp xs		% sh3tp has the number of our different cases
-	clippath {pathbbox}stopped {0 0 0 0}if 
-	newpath 	% x0 y0 x1 y1
-	/ymax xs
-	/xmax xs
-	/ymin xs
-	/xmin xs
-
-	% Arc angle atan( sqrt((dx*dx + dy*dy) - dr*dr), dr)
-	dx dup mul r2 r1 sub dup mul sub dup 0 gt
-	{
-		sqrt r2 r1 sub atan
-		/a0 exch 180 exch sub store 
-		/a1 a0 neg store 
-	}{
-		pop
-		/a0 0 store
-		/a1 360 store		
-	}ifelse		
-
-	currentdict/Extend known
-	{
-		/Extend load 0 get r1 0 gt and	% no need to extend if the radius of the first end is 0
-		{	
-			0/Function load FunEval sc	% evaluate the function to get a color and set it
-			% case 0: circle1 inside circle2
-			% case 1: circle 2 inside circle 1
-			% case 2: circles don't contain each other and r1 == r2
-			% case 3: circles don't contain each other and r1 != r2
-			{ 
-				{	% case 0
-					dx 0 r1 360 0 arcn
-					xmin ymin moveto
-					xmax ymin lineto
-					xmax ymax lineto
-					xmin ymax lineto
-					xmin ymin lineto
-					eofill		% for the bigger radius we fill everything except our circle
-				}
-				{	% case 1
-					r1 0 gt{0 0 r1 0 360 arc fill}if
-				}
-				{	% case 2
-					% r1 == r2, extend 0
-					% r3 = r, x3 = -(abs(minx) + r), x1 = 0
-				
-					% x(i+1) r(i+1) x(i) r(i) shp
-					0 r1 xmin abs r1 add neg r1 shp
-				}
-				{	% case 3
-					% no containment, r1 != r2
-				
-					r2 r1 gt{	% the endpoint we are drawing is that with a circle of zero radius
-						% x(i+1) r(i+1) x(i) r(i) shp
-						0 r1
-						r1 neg r2 r1 sub div dx mul	% this is point of beginning circle
-						0	% point of ending circle
-						shp	% takes x(i+1) r(i+1) x(i) r(i)
-					}{	% the first circle is the bigger of the two
-						% we find a circle on our line which is outside the bbox in the
-						% negative direction
-						% x(i+1) r(i+1) x(i) r(i) shp
-						0 r1 calcmaxs	% 0 r1 maxs
-						dup
-						% calculating xs: (-(maxs+r2)*x2)/(x2-(r1-r2))
-						r2 add dx mul dx r1 r2 sub sub div
-						neg				% maxs xs'
-						exch 1 index	% xs' maxs xs'
-						abs exch sub
-						shp
-					}ifelse
-				} 
-			}sh3tp get exec	% execute the extend at beginning proc for our shading type
-		}if
-	}if
-
-	% now do the shading
-	/d0 0 store
-	/r0 r1 store
-	/di dx Nsteps div store
-	/ri r2 r1 sub Nsteps div store 
-	/Function load 
-	0 1 Nsteps
-	{	% function t(i)
-		1 index FunEval sc
-		d0 di add r0 ri add d0 r0 shp
-		{
-		% fill interior arc
-		d0 0 r0 a1 a0 arc
-		d0 di add 0 r0 ri add a0 a1 arcn
-		fill
-		
-		% fill exterior arc
-		d0 0 r0 a0 a1 arc
-		d0 di add 0 r0 ri add a1 a0 arcn
-		fill
-		}pop
-		
-		% advance to next
-		/d0 d0 di add store
-		/r0 r0 ri add store
-	}for
-	pop	% pop our function dict
-
-	% handle Extend
-	currentdict/Extend known
-	{
-		/Extend load 1 get r2 0 gt and	% no need to extend if the radius of the last end is 0
-		{	
-			Nsteps/Function load FunEval sc	% last element
-			% case 0: circle1 inside circle2
-			% case 1: circle 2 inside circle 1
-			% case 2: circles don't contain each other and r1 == r2
-			% case 3: circles don't contain each other and r1 != r2
-			{ 
-				{
-					dx 0 r2 0 360 arc fill
-				} 
-				{
-					dx 0 r2 360 0 arcn
-					xmin ymin moveto
-					xmax ymin lineto
-					xmax ymax lineto
-					xmin ymax lineto
-					xmin ymin lineto
-					eofill		% for the bigger radius we fill everything except our circle
-				} 
-				{	% r1 == r2, extend 1
-					% r3 = r, x3 = (abs(xmax) + r), x1 = dx
-					% x(i+1) r(i+1) x(i) r(i) shp
-					xmax abs r1 add r1 dx r1 shp
-				}	
-				{	% no containment, r1 != r2
-			
-					r2 r1 gt{
-						% we find a circle on our line which is outside the bbox in the
-						% positive direction
-						% x(i+1) r(i+1) x(i) r(i) shp
-						calcmaxs dup	% maxs maxs
-						% calculating xs: ((maxs+r1)*x2)/(x2-(r2-r1))
-						r1 add dx mul dx r2 r1 sub sub div	% maxs xs
-						exch 1 index	% xs maxs xs
-						exch sub
-						dx r2
-						shp
-					}{	% the endpoint we are drawing is that with a circle of zero radius
-						% x(i+1) r(i+1) x(i) r(i) shp
-						r1 neg r2 r1 sub div dx mul	% this is point of ending circle
-						0		% radius of ending circle
-						dx 		% point of starting circle
-						r2		% radius of starting circle
-						shp
-					}ifelse
-				}
-			}			
-			sh3tp get exec	% execute the extend at end proc for our shading type
-		}if
-	}if
-}bd
-/sh		% emulation of shfill operator for type 2 and type 3 shadings based on type 0 functions
-{	% shadingDict --
-	begin
-		/ShadingType load dup dup 2 eq exch 3 eq or
-		{	% shadingtype
-			gsave
-				newpath
-				/ColorSpace load scs
-				currentdict/BBox known
-				{
-					/BBox load aload pop	% llx lly urx ury
-					2 index sub				% llx lly urx ury-lly
-					3 index					% llx lly urx ury-lly llx
-					3 -1 roll exch sub 
-					exch rectclip
-				}if
-				2 eq
-				{sh2}{sh3}ifelse
-			grestore
-		}{
-			% shadingtype
-			pop 
-			(DEBUG: shading type unimplemented\n)print flush
-		}ifelse
-	end
-}bd
-
-% end of language level 2 ONLY code
-
-{restore}if not dup{save exch}if
-% languagelevel3 ONLY code goes here
-	L3?{	% we do these loads conditionally or else they will fail on a level 2 printer
-		/sh/shfill ld
-		/csq/clipsave ld
-		/csQ/cliprestore ld
-	}if
-{restore}if
-
-%currentdict dup maxlength exch length sub (number of extra slots in md = )print == flush	% *** how many entries are free
-end
-setpacking
-% count 0 ne { pstack(***extras on stack during prolog execution***\n)print flush}if	% *** BARK if anything is left on stack
-%%EndFile
+50 dict begin
+/q { gsave } bind def
+/Q { grestore } bind def
+/cm { 6 array astore concat } bind def
+/w { setlinewidth } bind def
+/J { setlinecap } bind def
+/j { setlinejoin } bind def
+/M { setmiterlimit } bind def
+/d { setdash } bind def
+/m { moveto } bind def
+/l { lineto } bind def
+/c { curveto } bind def
+/h { closepath } bind def
+/re { exch dup neg 3 1 roll 5 3 roll moveto 0 rlineto
+      0 exch rlineto 0 rlineto closepath } bind def
+/S { stroke } bind def
+/f { fill } bind def
+/f* { eofill } bind def
+/n { newpath } bind def
+/W { clip } bind def
+/W* { eoclip } bind def
+/BT { } bind def
+/ET { } bind def
+/BDC { mark 3 1 roll /BDC pdfmark } bind def
+/EMC { mark /EMC pdfmark } bind def
+/cairo_store_point { /cairo_point_y exch def /cairo_point_x exch def } def
+/Tj { show currentpoint cairo_store_point } bind def
+/TJ {
+  {
+    dup
+    type /stringtype eq
+    { show } { -0.001 mul 0 cairo_font_matrix dtransform rmoveto } ifelse
+  } forall
+  currentpoint cairo_store_point
+} bind def
+/cairo_selectfont { cairo_font_matrix aload pop pop pop 0 0 6 array astore
+    cairo_font exch selectfont cairo_point_x cairo_point_y moveto } bind def
+/Tf { pop /cairo_font exch def /cairo_font_matrix where
+      { pop cairo_selectfont } if } bind def
+/Td { matrix translate cairo_font_matrix matrix concatmatrix dup
+      /cairo_font_matrix exch def dup 4 get exch 5 get cairo_store_point
+      /cairo_font where { pop cairo_selectfont } if } bind def
+/Tm { 2 copy 8 2 roll 6 array astore /cairo_font_matrix exch def
+      cairo_store_point /cairo_font where { pop cairo_selectfont } if } bind def
+/g { setgray } bind def
+/rg { setrgbcolor } bind def
+/d1 { setcachedevice } bind def
+/cairo_data_source {
+  CairoDataIndex CairoData length lt
+    { CairoData CairoDataIndex get /CairoDataIndex CairoDataIndex 1 add def }
+    { () } ifelse
+} def
+/cairo_flush_ascii85_file { cairo_ascii85_file status { cairo_ascii85_file flushfile } if } def
+/cairo_image { image cairo_flush_ascii85_file } def
+/cairo_imagemask { imagemask cairo_flush_ascii85_file } def
 %%EndProlog
 %%BeginSetup
-%%EndSetup
-%%Page: 1 1
-%%PageBoundingBox: 0 0 560 236
-%%BeginPageSetup
-cg_md begin
-bp
-sdmtx
-%RBIBeginFontSubset: HelveticaNeue
-%!FontType1-1.0: HelveticaNeue 1.0000.1.0000
-14 dict begin/FontName /HelveticaNeue def
-/PaintType 0 def
-/Encoding 256 array 0 1 255{1 index exch/.notdef put}for
-dup 33 /two put
-dup 34 /period put
-dup 35 /three put
-dup 36 /T put
-dup 37 /a put
-dup 38 /b put
-dup 39 /e put
-dup 40 /l put
-dup 41 /r put
-dup 42 /i put
-dup 43 /g put
-dup 44 /c put
-dup 45 /o put
-dup 46 /n put
-dup 47 /R put
-dup 48 /z put
-dup 49 /t put
-dup 50 /u put
-dup 51 /p put
-readonly def
-42/FontType resourcestatus{pop pop false}{true}ifelse
-%APLsfntBegin
-{currentfile 0(%APLsfntEnd\n)/SubFileDecode filter flushfile}if
-/FontType 42 def
-/FontMatrix matrix def
-/FontBBox[1000 -951 1 index div -481 2 index div 1987 3 index div 1077 5 -1 roll div]cvx def
-/sfnts [<
-74727565000900000000000063767420000000000000009C000000186670676D00000000000000B400000428676C796600000000000004DC000011446865616400000000000016200000003668686561000000000000165800000024686D7478000000000000167C000000546C6F636100000000000016D00000002C6D61787000000000000016FC0000002070726570000000000000171C0000004D14000014004B005A00000011FF3A000B0205000C02CA0011B800002C4BB800095058B101018E59B801FF85B844001DB9000900035F5E2DB800012C2020456944B001602DB800022CB800012A212DB800032C2046B003254652582359208A208A49648A204620686164B004254620686164525823658A592F20B00053586920B000545821B040591B6920B000545821B0406559593A2DB800042C2046B00425465258238A592046206A6164B0042546206A61645258238A592FFD2DB800052C4B20B0032650585158B080441BB04044591B21212045B0C05058B0C0441B2159592DB800062C2020456944B001602020457D691844B001602DB800072CB800062A2DB800082C4B20B003265358B0801BB040598A8A20B003265358B0022621B0C08A8A1B8A235920B0032653582321B801008A8A1B8A235920B80003265358B0032545B8014050582321B8014023211BB003254523212321591B2159442DB800092C4B535845441B2121592DB8000A2C4BB800095058B101018E59B801FF85B800441DB9000900035F5E2DB8000B2C2020456944B001602DB8000C2CB8000B2A212DB8000D2C2046B003254652582359208A208A49648A204620686164B004254620686164525823658A592F20B00053586920B000545821B040591B6920B000545821B0406559593A2DB8000E2C2046B00425465258238A592046206A6164B0042546206A61645258238A592FFD2DB8000F2C4B20B0032650585158B080441BB04044591B21212045B0C05058B0C0441B2159592DB800102C2020456944B001602020457D691844B001602DB800112CB800102A2DB800122C4B20B003265358B0801BB040598A8A20B0032653582321B0C08A8A1B8A235920B0032653582321B801008A8A1B8A235920B0032653582321B801408A8A1B8A235920B80003265358B0032545B8018050582321B8018023211BB003254523212321591B2159442DB800132C4B535845441B2121592DB800142C4BB800095058B101018E59B801FF85B800441DB9000900035F5E2DB800152C2020456944B001602DB800162CB800152A212DB800172C2046B003254652582359208A208A49648A204620686164B004254620686164525823658A592F20B00053586920B000545821B040591B6920B000545821B0406559593A2DB800182C2046B00425465258238A592046206A6164B0042546
-206A61645258238A592FFD2DB800192C4B20B0032650585158B080441BB04044591B21212045B0C05058B0C0441B2159592DB8001A2C2020456944B001602020457D691844B001602DB8001B2CB8001A2A2DB8001C2C4B20B003265358B0401BB000598A8A20B0032653582321B0808A8A1B8A235920B0032653582321B800C08A8A1B8A235920B0032653582321B801008A8A1B8A235920B0032653582321B801408A8A1B8A235920B80003265358B0032545B8018050582321B8018023211BB003254523212321591B2159442DB8001D2C4B535845441B2121592D00020033000101CC02C8000300070065B800142BB800082FB800002FB8000810B80006D0B800062FB900020003F4B8000010B900040003F4B80009DC00B800014558B800042F1BB90004000A3E59B800014558B800052F1BB9000500043E59B8000410B900000002F4B8000510B900020002F4303101211121131121110199FECD013333FE67029AFD950299FD3902C700010053000000C2006F0003001BBA0003000000032BB800031000BA0000000100032BB8000010303137153335536F6F6F6F000000010018000001EE02C5002B0091B8002D2FBA0001000000032BB8000110B8002D10B80022DCB8000BDC410500DA000B00EA000B00025D411B0009000B0019000B0029000B0039000B0049000B0059000B0069000B0079000B0089000B0099000B00A9000B00B9000B00C9000B000D5DB8002210B80016D0B800162FB8000110B80018D0B800182F00BA0018001500032BBA0027000600032BB800271030311333263E0233321E0215140E02070E03072135213E03373E0335342E0223220E022C55010F2235251C322516172D442D254436230501CFFE940627374221213E301D233C512E38583B1C01CA203F321F12222F1D2538302F1C163242593F4B21332C2714152E39482F324C331B26435C000001001DFFF501FE02C5003E0123BA0010001100032BB8001010BA001B000800032BB8001B10410500DA000800EA000800025D411B0009000800190008002900080039000800490008005900080069000800790008008900080099000800A9000800B9000800C90008000D5DBA001F0011001B111239BA00220008001B111239B800222FBA002C00110010111239B8002C2FB8002DDCB8002210B80035DC410500DA003500EA003500025D411B0009003500190035002900350039003500490035005900350069003500790035008900350099003500A9003500B9003500C90035000D5DB8001B10B80040DC00BA000D001600032BB8000D10BA0027003200032BB8002710BA003A000300032BB8003A10B8000310B80001D0B800012FBA001F0003003A111239B8003A10B8003DD0303113153633321E0215140E022322262723061E0233323E0235342627353E0135
-342E0223220E020733343E0233321615140E022B01222322DA181B20372818192A381F494C025501213E5836325942273F412A38213A4F2E3551361D02551021332236481625311B12050504019548031123332120332313574537563B1E1B365135405E0E02134A3031482E17223C54331F382A1939391C2C1D0F000002004E0000029002CA0020002B009DB8002D2FBA0023000000032BB8002310B80002D0B8002D10B8001DDCBA001A0000001D111239B80027DC410500DA002700EA002700025D411B0009002700190027002900270039002700490027005900270069002700790027008900270099002700A9002700B9002700C90027000D5D00B800012FB8000E2FBA0000002300032BB8000010BA0022000300032BB8002210BA001A0003002211123930311311331133321E02171E0317332E03272E0327353E013534262303233533321615140E024E5FE8232A1A0C04050202070A6A0F0F080202030B17271F413B73662BC6EC433C1B2D3C02CAFD36013115232F1A1A362F260B122F34361A1A30271C06021262415764FEB7F9443627311D0A000000000100020000023D02CA00070027BA0003000000032BB800031000B800012FBA0006000700032BB8000610B8000710B80003D030311311331133352115F05FEEFDC5027AFD86027A5050000000020024FFF5020A021100300042015CB800142BBB00380003000D00182BBB002A0003001700182BB8001710B80005D0B800052F4111000600380016003800260038003600380046003800560038006600380076003800085D4105008500380095003800025DB8003810B900200003F4B9001F0003F4B8001710B900300003F4B8001710B80031D0B800312FB8002A10B80044DC00B800014558B800252F1BB9002500083E59B800014558B800022F1BB9000200043E59B800014558B800082F1BB9000800043E59BA000500020025111239B8002510B9001C0002F441050089001C0099001C00025D41110008001C0018001C0028001C0038001C0048001C0058001C0068001C0078001C00085DB8002510B8001FDCB8000210B9002E0002F441110007002E0017002E0027002E0037002E0047002E0057002E0067002E0077002E00085D41050086002E0096002E00025DBA003000020025111239BA003100020025111239B8003DD030312506232226350E0123222E0235343E02373E0335342E0223220607233E0333321E0215111416333237270E0515141E0233323E0235020A16272127235D36233F2E1B1E313F21233F301C152129143648035502243C4D2C2345382207140B0F8A1034393A2E1D111B24142A3C2612020D252A2A25102237272C3823120607070D19181C2212062939304229120A1F382DFEF61E1C05C70C0B0709142520151D12081723291200000000020043
-FFF5022D02CA0018002C00ADB8002E2FBA0018000000032BB8001810B80002D0B8001810B80004D0B800042FB8002E10B8000EDCB8001810B80016D0B800162FB8000E10B80019DC410500DA001900EA001900025D411B0009001900190019002900190039001900490019005900190069001900790019008900190099001900A9001900B9001900C90019000D5DB8001810B80023D0B800232F00B800002FBA001E000900032BB8001E10BA0013002800032BB8001310303113113335331E0333323E0235342E0223220607231101140E0223222E0235343E0233321E024355020E292E2F133B593B1D1E3B593C365A1502013B10243B2C2C3E271211263C2B293D271302CAFD3645171F12082A49623737624B2C272B010BFE3D264838222136472624463722203645000000010024FFF501FA021100230079BA001C000B00032BB8001C10411B0006001C0016001C0026001C0036001C0046001C0056001C0066001C0076001C0086001C0096001C00A6001C00B6001C00C6001C000D5D410500D5001C00E5001C00025D00BA0017001000032BB8001710BA0006002100032BB8000610B80000DCB8001010B80014DC303101332E0323220E0215141E0233323637230E0123222E0235343E02333216019F5805263B4D2C3D5C3D1E1F3D5B3B63730E5708473F283A241110253E2E3640015F2E432C152B4B653A3A61462668603C4220354424274938223600000000020024FFF502030211000A0026005BBA0014001F00032BB8001410BA0015000000032BB8001510B8001410B80001D0B8000010B8000CD0B8000C2F00BA000F002400032BB8000F10BA001A000600032BB8001A10BA0001001400032BB8000110B8002410B8000CDC303101213E0333321E0217230E0123222E023721362E0223220E02151E0333323601A7FED702162635212035271754540B45362A3E28120101830215375B4535594124021F3E5B3E587401341E352817172736AE33321C2F3D222F6858392848623B3B6448285800020024FF2F01FE02110028003C00BDBA002E000C00032BB8002E10BA0001000200032BB8000110B8000210B80038D0B800382FBA000400020038111239B8000210B80015D0411B0006002E0016002E0026002E0036002E0046002E0056002E0066002E0076002E0086002E0096002E00A6002E00B6002E00C6002E000D5D410500D5002E00E5002E00025DBA0021000C002E111239B800212FB80020DCB8000110B8003EDC00BA001B002600032BB8001B10BA0007003300032BB8000710BA0029001100032BB8002910303125112315232E0123220E0215141E02333236373315140E0223222E0227231E0333323627222E0235343E0233321E0215140E0201FE5001175231435C38181D3A563A3259160211263A2A152E271B015502283D
-4B247C74EE2A38220E11253A292838231011243B2C01D94A2B2B334F612E355F472A2D30222B48331D091420172A3A24107E98233946232544341F203542222448392300000200450000009A02CA00030007002FBA0001000200032BB8000110B8000210B80004D0B8000110B80006D000B800052FBA0001000000032BB800011030311335231D011133119A5555026268685DFDFB020500000100450000009A02CA00030017BA0003000000032BB800031000B800012FB800002F303113113311455502CAFD3602CA00000000010040000001EC021100170045BA0003000000032BB8000310BA000E000B00032BB8000E10B8000310B80015D0B800152FBA00160000000311123900B800012FB8000C2FBA0013000800032BB8001310303113113311343E0233321615113311342E022322072335405513263927313855112A44337335020205FDFB0124233B2C183830FEA201542A45321C5E520000020024FFF5021A02110013002700CBB800282FB800292FB8002810B80014D0B800142FB80000DC411B0006000000160000002600000036000000460000005600000066000000760000008600000096000000A6000000B6000000C60000000D5D410500D5000000E5000000025DB8002910B8001EDCB8000ADC410500DA000A00EA000A00025D411B0009000A0019000A0029000A0039000A0049000A0059000A0069000A0079000A0089000A0099000A00A9000A00B9000A00C9000A000D5D00BA000F001900032BB8000F10BA0023000500032BB8002310303113343E0233321E0215140E0223222E0227141E0233323E0235342E0223220E027E192C3B21213B2C19192C3B21213B2C195A20405E3D3E5D402020405D3E3D5E402001022F49321A1A32492F2F49311A1A31492F39624929294962393963492A2A4963000000020043FF3B022D02110018002C00ADB8002E2FBA0018000000032BB8001810B80002D0B8001810B80004D0B800042FB8002E10B8000EDCB8001810B80016D0B800162FB8000E10B80019DC410500DA001900EA001900025D411B0009001900190019002900190039001900490019005900190069001900790019008900190099001900A9001900B9001900C90019000D5DB8001810B80023D0B800232F00B800012FBA0013002800032BB8001310BA001E000900032BB8001E10303113113311331E0333323E0235342E0223220607233505140E0223222E0235343E0233321E024355020E292E2F133B593B1D1E3B593C365A1502013B10243B2C2C3E271211263C2B293D27130205FD36010A171F12082A49623737624B2C272B46FE2648382221364726244637222036450000000001003D0000014D0213000E0027BA0003000100032BB8000310B8000DD0B8000D2F00B800012FBA0009000800032BB800091030
-3113113335343E02333526060723353D55142C4833455A1F020205FDFBE6324D361C5A023C3F6D00000100090000011D02A00017005BBA0001000200032BB8000110B8000210B80006D0B8000310B80007D0B8000210B80017DCB8000DD0B8000110B80014D000B800012FBA000F000C00032BB8000F10BA0004000500032BB8000410B80000D0B8000510B80015D030311335231523153311141E023B013523222E0235113335B65558580E1D2F21412714190E056702059B9B4BFEB7242C18094B030A120F01414B00000000010040FFF501EC020500180051BA000C000D00032BB8000C10BA0001000200032BB8000110B8000210B80016D0B800162FBA001700020001111239B8000210B80018D0B800182F00B800012FB8000C2FBA0008001300032BB8000810303121112311140E0223222635112311141E0233323637331501EC5513263927313855112A443339541B020205FEDC233B2C183830015EFEAC2A45321B2D305200000000010016000001CA02050009001B00BA0004000100032BB8000410BA0007000800032BB80007103031371521352101352115211601B4FEB6013CFE6E012441414B01803A4B00000000020037FF5B04A802FA000B00110023B800142BBB00060003000300182B00B800042FB800112FBB00090002000000182B3031372226351133111416332115050901370901F75E62622E30034EFEA20136FECA42017FFE8276606101C3FE3D30345DD7010401004BFEB5FEB80001000000010000C349F3935F0F3CF5011103E800000000B643600000000000D59BEF28FC49FE1F07C304350000000900020000000000000001000003B8FF2B001C08B1FC49FE8007C300010000000000000000000000000000001501F4003301160053022C0018022C001D02AD004E023E000202190024025100430219002402190024023E002400DE004500DE0045022C0040023E002402510043014D003D013B0009022C004001E0001604BE003700000048006200EA01D00260028603900428049A050205B405DE05F8064006E0077807A607F80848086C08A20001000000150096000900680004000200000000001E00000200042800030001B800142B01BA0002000200162B01BF0003003E0037002B001F00130000001C2B00BF0002004A0037002B001F00130000001C2B00BA00040004001B2BB8000120457D691844B8000A2BB800002B000000
-00>] def
-/CharStrings 21 dict dup begin
-/.notdef 0 def
-/period 1 def
-/two 2 def
+%%BeginResource: font HelveticaNeue
+11 dict begin
+/FontType 42 def
+/FontName /HelveticaNeue def
+/PaintType 0 def
+/FontMatrix [ 1 0 0 1 0 0 ] def
+/FontBBox [ 0 0 0 0 ] def
+/Encoding 256 array def
+0 1 255 { Encoding exch /.notdef put } for
+Encoding 46 /period put
+Encoding 50 /two put
+Encoding 51 /three put
+Encoding 82 /R put
+Encoding 84 /T put
+Encoding 97 /a put
+Encoding 98 /b put
+Encoding 99 /c put
+Encoding 101 /e put
+Encoding 103 /g put
+Encoding 105 /i put
+Encoding 108 /l put
+Encoding 110 /n put
+Encoding 111 /o put
+Encoding 112 /p put
+Encoding 114 /r put
+Encoding 116 /t put
+Encoding 117 /u put
+Encoding 122 /z put
+/CharStrings 20 dict dup begin
+/.notdef 0 def
+/two 1 def
+/period 2 def
 /three 3 def
-/R 4 def
-/T 5 def
-/a 6 def
-/b 7 def
-/c 8 def
-/e 9 def
-/g 10 def
-/i 11 def
-/l 12 def
-/n 13 def
-/o 14 def
-/p 15 def
-/r 16 def
+/T 4 def
+/a 5 def
+/b 6 def
+/e 7 def
+/l 8 def
+/r 9 def
+/i 10 def
+/g 11 def
+/c 12 def
+/o 13 def
+/n 14 def
+/R 15 def
+/z 16 def
 /t 17 def
 /u 18 def
-/z 19 def
-/uni2B91 20 def
- end readonly def
-currentdict dup/FontName get exch definefont pop end
-%APLsfntEnd
-42/FontType resourcestatus{pop pop true}{false}ifelse
-{currentfile 0(%APLT1End\n)/SubFileDecode filter flushfile}if
-/FontType 1 def
-/FontMatrix [ 0.001 0 0 0.001 0 0 ] def
-/FontBBox{-951 -481 1987 1077}def
-/UniqueID 4127891 def
-currentdict currentfile eexec
-54544758EC884CF30C3CD503CEDBFF3839C47C3C3333173232E3FDBFF439491DB843E1924E63AA7726BBB0485AB56D93D8C0906F647A47162891E73FFC2A9873C4B1EAC5EEBDFFC4D06084FBD84139DF4583C6E259D10699944D1068C9C45667DCCCFB9B7EA01B606435EDCBD273ABAC093D14085CCBAC149BD7382E842CFE0D7FE4FD2EF589A2471F6074A80A8B675C2F7A50D63AC1EF90D787BADD11633CB01CF6EE3B37AAF9078A69AC4740E9B6525D78BBD839551A1CB80DB8682FA5E87591BBD6EE8B946063A2A58D9CA3685AB305495DC5FB5747EB8A9A059C4976C0FE4EEAB1D56FF47F1E9664ED9F4A7DAB763AF92B2F6CF2FA7DEC24710E0B9096E30F772BA7FEA9BDBE496C42ED2CEB58F54E80BDF57CE7B4DB6CCFE7182F43BF93CCA0767AF95D62C5D2C3DC6AE1E6D139F51A2C63432117F1714C5566572EE9967A715420ABDCD1D7BD74F8450B89965FCC81C6ACA565C5F3CCF91D430D1F953E4F1A645300A98DD8C47CD64555F08F422340A85404EAE0D3229C4F9336B9470CACBD6BBF3395104750A915CC6EAAC197668267B8C62D2764C8CD69FD937CA3C924D997A0EDE7964BEB9EA2F92EF70C5E5DA0AA5567765E71F2B911B3C5586B741EEB93F3C73016EC16BFF283758900903D203992EFC8BAFAF13579C602F38C92633B2598E0B1EDFA3C2732C9D3498122A5E23C1999619F9F2A05B051C0B681D7A669278A382A773898B9BA5E74E76D79507B26C6A220110B20D37F5163FA090532B073A3E57F242B478333FC8FF108BC67C796628F95A285BE45FA36E968192E96328098E76337222C3921C27C9964785AFFB72021A137E0089DB3B18F405B0A4947A6AC1F3FE98C6CF1CEE7283836B2FE5E7E98A52E194531ED27937B8388514F546A1579A8BE734CCE481D745DB3FEC27397E9708C62279AA260D32AF9A6E3E7BA33E8F9B2DEBF738135186147971C7B20876C567F53558638B01E32E57440C91169045AE4089BDFA98E0691C82E5F2995BEFBDA6BC0D5C1F583828445AC0CF7CD79EDED9AA4361B2C75625D266C1A9F32D534F4DF2ECA4838A64EBC9F2E793EE6FA540F09F07A7E150CE46FBCD1E2E1AEB1F266E5D7A10468AA9F323F255EC5850D93428AB320A737F00B5EE17F18501F839BC3447F2699C48A43B5BB8A4FC263C7864188D0A8CD8A25A48A2491629E1190C10B3C9DD1CD70015CF2166BE3E8AE4712A1078C49757395707508DE32E74DEC7364729F81117BF02EADAB1062FC050575D0227CB113EC9CD2FD0EA5839E87576F1394CA4D4F171D08D7ED1CC984166092890F0AF5D39621496DAB9BDDD9BC818CEE87EEEB711088F13EE1DB05010A40E083506EC825E88C41A74503D7A3EECB955BFBD6755C6C81FB9FF27C4BCF543050C7768500D7A09A97F9780B2ED4DE4204D4019A3F012FA41021D332CF
-DA233501EC6CC6D97C0A687DCC2507AB57D818437999431C7AF6F9C400A718596E92DB2D6BF30CF5FF91D09A67203B5B000456788084B007B06A3CD7D4EC04040AF8156DAB145B848C441042B3F2B3E69E457DDF32340CAF179F7C9D402EF94B4DCF91226F396204D0B83F2614072C8B132F4682412FDA018BF8E31AF0A5CA8C69769E94B262EF8A8C7021DBD9AD7C57845CE28C32C237AA45A93DA7681C740940C3AF80F96062980B6C5F0128D3BEE1D6B7D118C61011F8D958DCA5B94BC5C30CFB6F91D88B5100ADD183F69E437E1E40B5D156406E7DD14CEAC0D4C0F16201F62767A07A5B5E353CACA32532A284291434442AE7CE068DC4A706FA69BEAD302576D983EE8BD95423F4A8945F9F6BE4EE9516B470B998FFD4B4C2C20FC20DD2D6517EC4F904F2BB0399A5C5B521AA23D9CF63A2B5B17756E82B870188658F3E4B928B6EBF1FDD09E222F2B25F743DBB07AE3F226D499AFFFA7F9225D01326A6204B1D3E50DDDD7B9D4C1445916704C8420B7409DF8ACF14C84AD54BC5A46BA0EBF7E7E3780EB4AC7FF09B49AF786619D508F04AC0AAF47629DCDD5F87700E9CBB15F68BB4755CD5C45AFF42319130621E1D08BC3ED465951E96FE4F01A2F13FADB5483562507A53CA6E3B31CD6ADB63DF4E42D2B76057E00E83C803DE15AF312D78A0BDA364AAB6E613717D02095DCF676649CDC00F389C61905422597969D3F53AB838F2AA5B918CB065EFEAC562A92B792FD9A43FB2FD9C399E29C07BAE06F25714907F9A06B41A6EDA1261D0CA81B903FB89D5DA163D3A2C167BF004C0E6A7240FBA342837BCDFA1B8CB8FA87770E01E4397E244BBE8635BE8026F462F2854073075239C04DE2AD74DDE902C333A1B3F59A0DD4991E01ACC6E5BB082A21453AB577D61173386780CCC85143C809428E9C2577BEAC0BDD12E58D0CAB4D7E13629D665BE363E93B5067327BCF8B8DA30ED524E92FFA1091E62AF3C356125CC5912145FFB3AFE5B4E205F91197B45959641B190335B52A5019434A34199967D78849034C504F13C5C67BCCF094CE40981C7D22C8DA7C0CACAA4F64DA94A8A600CADD873FD55482F42BA44C015A47F1EA695F2BEB85048AAB88CCDAA878DD13152E14FEAAEA73178FBFCD9F8EFA095B91B073091CA7D9F96C844E090AB5CB459D45A4425FD8D97F75AD1FE2EC310185BC3223C53ABB1CB4B14C30E15B50AAB42A97B61723E03B11FC1A87C03461C7CF66C91B2D9E7EA07F984680D74C5C70F8A576047C050771BD1981EE90202D96DFD307657C70A4E46EDF91347B946C1F228C6B4A08E5B175C5147529FD01EDD47A2DEED7F4549D0555560F34A5C299327FDC56A38DBB889D8019767734D63F7C4330B13BF37F0D20F16A0BA6539A66AFF67E07D648EDCD05671A3374C35FE3D5CAA3D9563FA59188F7928EC9E0AB6F14DE8
-4E9242F7EB767E0887C5F703027FDC5B1A8C15360A5B9DB274817D7EF20806AD8BEFEA1AE1F0055918138C7F439A90B35410FF074F475F2D8CCCCE32BEA9EFD9FC52F9F2738724DB708D7C617D89C7DEFCBB895F7C2B2E7D47B2CA9F7AF8117E192BDFFBEED2F8AF8230C6B55270AD08E8F336B8986D8A1A09F61D4C9D53B37ACFB162F7AEA481F51A36D469169467C259FB88AF6BDC2AF69AD910D40D97E66B96919CEB291A77E8C1C1C281C56AD0FC1C7BD1BCBB57D8DF4779D4F431403CC1CA11539FC2555CEE7C922137E47BF49F227A7F484F4634DBD16B741642A5B8629221ADE8602DF4A207D78F6E02D8FAEABCAEA6471A12DF132E18BFE57FCA4B9F925040E16B813E302972130FEEEAE83F748AF8FD678D220F6FAB6FA2A30FB5D2507C510A638220AB299EC3CCB496CB33DE47327175FA38B53BF2239C6BB5642D5570C8072F4B939DF3D625327A917E0AB30B884CBB56440A470F3E534056EBCE7F0030723366AAC61DD92144BB6F9F9EDD356777191336FD159AE3E5FF20A5186A9C6F6ECE29345C7332AB0791E0A8BABD9ECFAE98D4BD2BC36CAB0049329353F772CCC562593AE56DA349A7B6F127892C3A0869B9C928B3CE7CA5F92C1396213EB9D44BD46C0FE4AC2BA596B0E09F8747C97B0D4A7CFA7082B4D6D4BBB3929B730F73FEB373C65E8119DCEDC7E01851808BE8E5B1FCD05FBC608B38FCAA2EE83CC52624F347E3A52758F8E525AD023BA9BC055FF859EF33E0ACD6432BEC19741AE47492D75992EF8B96CD0806E7D8BB016E8C6CD4B7156B5BC97542DC8EF5D99DDF7BDF1E724F8AC1689AEC886FEC0FC1546BF5EA48EA9821BA2D2AAC9AF05666458F6167B23040C6BD944E38D440B019B67E4FF2A5FDFF0504D23B19F45B9D406B6E3FF03233509305F58F66AE23CA9B9F6E2356E9D49C375A4040C7F42BC97D7755FB8CCDE81A7FF22C308F2282894C8D4FEC39B5B248AEC56833923A3111C204BE5B38DE2E72FACC48BCC6DA8896928D5200DEC8D712E831F950A45D6AA9024819594DB6B3EAD239CD280A3D81963F2394461F42E92F694061579351093B235F6403ED8D7AB1DF89E58D772508660A9F456BABD9153B1BE18538B5A40DF4F3EA74CB3C936C287DD83F4C4AA7DAEE7DA911841CCF395C7A05CB8972398EC0AA1DE8238B7A605687782F0FE34DECAF79936E650736168029B5160BEAB3B90B6CDE1DC13241C0A83FBA02442181B9F33B85620F78BD731098EB5C448B7F5DD2AA925CD6B1CBD0B8D0FA248E56AD7FABA22552DFB59E537972722F83B64787EDE95F9328FC1B631748002D7DE0FE1292CA9272023F3506CDEC10C2B14984422507AB2EA2F802CDF91B69CB308282F07BBA15D79E01D146F96911C6E59171FD07673767D591BDB00465C39229EBAACAF5EFF77E5734B8B06663621B0715404BC1
-662396CC730B3229DD79F2CE18CC2658603DB4B0EA4CEBCDA8F50AE6214F9D4DBFB5D6EE092723E8AA6B979512379EB66AC9D7B9609D1EB8AD8A41EDB790177736323A4A53B459076B24E7B1570B4FDC4FE39F4A5EE7254554A65433FF4A0412C7751885E569F84295DC8BCEC60ABF1038216747B4A47A032CAC26ABA348D5187E498CFACDF3EF74FE61C6C702AE50C70C48378CF882240F1ABE72BF43AE1E8D3F02E795A79A963E41E704A86F2C96DA8EB0FC9D738AAD6677CD8B760DBB76B4278DF56476B40ED6C0FB505BC9699AC5B48031F5FAAFF06CFE57F726EB3C9048A405968A7860B2DA79ED511E6BE94BA4C772546A2407D3937377A3E14DA96FD331C3427256714AF0074CCBA6760C9D8C0483FA2D9CEA06C3E13B26B208E7FFF1D920DB097E1BCF306E1402BDB151137A8FF4B76064E3635974C014A67E0B11BC99CF276CA7D249872F313D116FD209FA09FE96A2B7EB96FB8603F179396606D64D8ABD202060D751EFB7A8AF2DC7320A9AAF7C5D4D87A8933BF4F514DF70B71A0E01C9C42B9CE0F42BF612D16344B8CEB5EF395165DFB6A251A95369ADF3522787B895EE1D1F05F65394AC093A82CA8C5CC208E7F27FE90F4B25E27DB2CFE54E1C593C98CBF2ED916E816DB29AEFBE556F34D564D88680081F7DEE18899680E68CDFEE32A6AAF9FADEA9DEE792BB4717DB1324A2E9BDDAF86A55572D0AD3617E384A3F7225BE1BE3CEE54932E787AB556CC9D855523D58744EA1B0CB45A0B0960115F86D628E9534D7AC2CFCD8724F5A1BB80C1ED6FA07D508D734581804D0D7FB2C79D41C001E5B9654CFBF2BAF1C86B2899099EDBE6B8A3D6A22B8440F4CEBDD785842B0C572A1024D440F24C8B8888056F48E5433DE59B7759C2DB7F350AC158CBE5ABF3736622E09679823BAF24C98FB4A367D47DF8BA9C56488373E58C70BF82409DA8FE09B5361D0EC8FD95DC39340527F075440ECA10369DDE2212691F0EAD26CD5348E05822E6B62E887E51A9927E0384F32FAB05E57E6E5FF598E587D19B4FB87A2D45C1460DD4235AC5A6BF1265B45CE388EB340E2329F403F9B1C4113C44C3E83E737ED16543D59C9CE5E333E569CD001BFB18AB37A5ACA92366D314169A56A2F6E63BC37A314D3C159F51AEB63F2C22FAE155CF1B0E63B3017DF6261CE7554E49CF26B2D299C225B069D94D9C2D4227931E322608E5E68DA3B1D276A5D760CD89B501AAA62F39648408EDCA01092716A4C908A5E4066402CC0F435D95CA2472D760B8EFEF2D79855975CF7FED103E5A71AA590991F083AF7D614C9CC58AFA9C4C1889551C831A9329C975B6FD2240B53CEDEB4574320063B57737DB11F2FC7BA8B570D993A079D7E288726F3708D79713AF8389EE0C0BB97027AB8C24438A9918983ED1AD9FEFCB44A59436CD9AE05B99A65EA6D55474FB24E1C
-E15644CA41A661CD4CF54F2C01A488BD10F550FAA804F24B65EF91BE1CB46376B97CB94C102E85F663DBF38E434A55597846670B74024A2C188C9C8A516095E70EF1AE54200D895D1E79B69D5A44823E75961A64DD7F9BF1BB5C7AB33BF4A2C0E3D939574AECFC2102C376B7BD1B3954F3FD8747E4B92DB061D95654E21A33BDE578A046
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000000000000000000000000000000
-cleartomark end
-%APLT1End
-%RBIEndFontSubset
-/HelveticaNeue cguidfix
-/F1.1/HelveticaNeue renmfont
-[ /CIEBasedA 5 dict dup begin /WhitePoint [ 0.9505 1.0000 1.0891 ] def 
-/DecodeA { 
-{ 1.0 0.0 3 -1 roll 1 index 1 index le { exch pop} { pop } ifelse 
- 1 index 1 index ge { exch pop } { pop } ifelse < 
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000001010101010101010101010101
-0101010101010101010101010101010101010101010101020202020202020202
-0202020202020202020202020202020202030303030303030303030303030303
-0303030303030304040404040404040404040404040404040404050505050505
-0505050505050505050506060606060606060606060606060607070707070707
-0707070707070708080808080808080808080808090909090909090909090909
-0a0a0a0a0a0a0a0a0a0a0a0b0b0b0b0b0b0b0b0b0b0b0c0c0c0c0c0c0c0c0c0c
-0d0d0d0d0d0d0d0d0d0d0e0e0e0e0e0e0e0e0e0f0f0f0f0f0f0f0f0f10101010
-1010101010111111111111111112121212121212121313131313131313141414
-1414141414151515151515151616161616161616171717171717171818181818
-18181919191919191a1a1a1a1a1a1a1b1b1b1b1b1b1c1c1c1c1c1c1c1d1d1d1d
-1d1d1e1e1e1e1e1e1f1f1f1f1f1f202020202020212121212121222222222223
-2323232323242424242425252525252526262626262727272727282828282829
-292929292a2a2a2a2a2b2b2b2b2b2c2c2c2c2c2d2d2d2d2d2e2e2e2e2e2f2f2f
-2f2f303030303131313131323232323333333333343434343535353535363636
-36373737373838383839393939393a3a3a3a3b3b3b3b3c3c3c3c3d3d3d3d3e3e
-3e3e3f3f3f3f4040404041414141424242424343434444444445454545464646
-4647474748484848494949494a4a4a4b4b4b4b4c4c4c4d4d4d4d4e4e4e4f4f4f
-4f50505051515151525252535353535454545555555656565657575758585859
-59595a5a5a5a5b5b5b5c5c5c5d5d5d5e5e5e5f5f5f6060606061616162626263
-63636464646565656666666767676868686969696a6a6a6b6b6b6c6c6d6d6d6e
-6e6e6f6f6f707070717171727273737374747475757576767677777878787979
-797a7a7b7b7b7c7c7c7d7d7e7e7e7f7f7f808081818182828283838484848585
-86868687878888888989898a8a8b8b8b8c8c8d8d8d8e8e8f8f90909091919292
-9293939494949595969697979798989999999a9a9b9b9c9c9c9d9d9e9e9f9f9f
-a0a0a1a1a2a2a3a3a3a4a4a5a5a6a6a6a7a7a8a8a9a9aaaaabababacacadadae
-aeafafb0b0b0b1b1b2b2b3b3b4b4b5b5b6b6b6b7b7b8b8b9b9bababbbbbcbcbd
-bdbebebebfbfc0c0c1c1c2c2c3c3c4c4c5c5c6c6c7c7c8c8c9c9cacacbcbcccc
-cdcdcececfcfd0d0d1d1d2d2d3d3d4d4d5d5d6d6d7d7d8d8d9d9dadadbdcdcdd
-dddededfdfe0e0e1e1e2e2e3e3e4e4e5e6e6e7e7e8e8e9e9eaeaebebecededee
-eeefeff0f0f1f1f2f3f3f4f4f5f5f6f6f7f8f8f9f9fafafbfcfcfdfdfefeffff
->  dup length 1 sub 3 -1 roll mul dup dup floor cvi exch ceiling 
- cvi 3 index exch get 4 -1 roll 3 -1 roll get
- dup 3 1 roll sub 3 -1 roll dup floor cvi sub mul add 255 div } bind 
- exec} bind 
-def 
-/MatrixA [ 0.9642 1.0000 0.8249 ] def 
-/RangeLMN [ 0.0 2.0000 0.0 2.0000 0.0 2.0000 ] def 
-/DecodeLMN [ { 0.9857  mul} bind { 1.0000  mul} bind { 1.3202  mul} bind ] def 
-end ] /Cs1 exch/ColorSpace dr pop
-[ /CIEBasedABC 4 dict dup begin 
-/WhitePoint [ 0.9505 1.0000 1.0891 ] def 
-/DecodeABC [ 
-{ 1.0 0.0 3 -1 roll 1 index 1 index le { exch pop} { pop } ifelse 
- 1 index 1 index ge { exch pop } { pop } ifelse < 
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000001010101010101010101010101
-0101010101010101010101010101010101010101010101020202020202020202
-0202020202020202020202020202020202030303030303030303030303030303
-0303030303030304040404040404040404040404040404040404050505050505
-0505050505050505050506060606060606060606060606060607070707070707
-0707070707070708080808080808080808080808090909090909090909090909
-0a0a0a0a0a0a0a0a0a0a0a0b0b0b0b0b0b0b0b0b0b0b0c0c0c0c0c0c0c0c0c0c
-0d0d0d0d0d0d0d0d0d0d0e0e0e0e0e0e0e0e0e0f0f0f0f0f0f0f0f0f10101010
-1010101010111111111111111112121212121212121313131313131313141414
-1414141414151515151515151616161616161616171717171717171818181818
-18181919191919191a1a1a1a1a1a1a1b1b1b1b1b1b1c1c1c1c1c1c1c1d1d1d1d
-1d1d1e1e1e1e1e1e1f1f1f1f1f1f202020202020212121212121222222222223
-2323232323242424242425252525252526262626262727272727282828282829
-292929292a2a2a2a2a2b2b2b2b2b2c2c2c2c2c2d2d2d2d2d2e2e2e2e2e2f2f2f
-2f2f303030303131313131323232323333333333343434343535353535363636
-36373737373838383839393939393a3a3a3a3b3b3b3b3c3c3c3c3d3d3d3d3e3e
-3e3e3f3f3f3f4040404041414141424242424343434444444445454545464646
-4647474748484848494949494a4a4a4b4b4b4b4c4c4c4d4d4d4d4e4e4e4f4f4f
-4f50505051515151525252535353535454545555555656565657575758585859
-59595a5a5a5a5b5b5b5c5c5c5d5d5d5e5e5e5f5f5f6060606061616162626263
-63636464646565656666666767676868686969696a6a6a6b6b6b6c6c6d6d6d6e
-6e6e6f6f6f707070717171727273737374747475757576767677777878787979
-797a7a7b7b7b7c7c7c7d7d7e7e7e7f7f7f808081818182828283838484848585
-86868687878888888989898a8a8b8b8b8c8c8d8d8d8e8e8f8f90909091919292
-9293939494949595969697979798989999999a9a9b9b9c9c9c9d9d9e9e9f9f9f
-a0a0a1a1a2a2a3a3a3a4a4a5a5a6a6a6a7a7a8a8a9a9aaaaabababacacadadae
-aeafafb0b0b0b1b1b2b2b3b3b4b4b5b5b6b6b6b7b7b8b8b9b9bababbbbbcbcbd
-bdbebebebfbfc0c0c1c1c2c2c3c3c4c4c5c5c6c6c7c7c8c8c9c9cacacbcbcccc
-cdcdcececfcfd0d0d1d1d2d2d3d3d4d4d5d5d6d6d7d7d8d8d9d9dadadbdcdcdd
-dddededfdfe0e0e1e1e2e2e3e3e4e4e5e6e6e7e7e8e8e9e9eaeaebebecededee
-eeefeff0f0f1f1f2f3f3f4f4f5f5f6f6f7f8f8f9f9fafafbfcfcfdfdfefeffff
->  dup length 1 sub 3 -1 roll mul dup dup floor cvi exch ceiling 
- cvi 3 index exch get 4 -1 roll 3 -1 roll get
- dup 3 1 roll sub 3 -1 roll dup floor cvi sub mul add 255 div } bind 
-
-{ 1.0 0.0 3 -1 roll 1 index 1 index le { exch pop} { pop } ifelse 
- 1 index 1 index ge { exch pop } { pop } ifelse < 
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000001010101010101010101010101
-0101010101010101010101010101010101010101010101020202020202020202
-0202020202020202020202020202020202030303030303030303030303030303
-0303030303030304040404040404040404040404040404040404050505050505
-0505050505050505050506060606060606060606060606060607070707070707
-0707070707070708080808080808080808080808090909090909090909090909
-0a0a0a0a0a0a0a0a0a0a0a0b0b0b0b0b0b0b0b0b0b0b0c0c0c0c0c0c0c0c0c0c
-0d0d0d0d0d0d0d0d0d0d0e0e0e0e0e0e0e0e0e0f0f0f0f0f0f0f0f0f10101010
-1010101010111111111111111112121212121212121313131313131313141414
-1414141414151515151515151616161616161616171717171717171818181818
-18181919191919191a1a1a1a1a1a1a1b1b1b1b1b1b1c1c1c1c1c1c1c1d1d1d1d
-1d1d1e1e1e1e1e1e1f1f1f1f1f1f202020202020212121212121222222222223
-2323232323242424242425252525252526262626262727272727282828282829
-292929292a2a2a2a2a2b2b2b2b2b2c2c2c2c2c2d2d2d2d2d2e2e2e2e2e2f2f2f
-2f2f303030303131313131323232323333333333343434343535353535363636
-36373737373838383839393939393a3a3a3a3b3b3b3b3c3c3c3c3d3d3d3d3e3e
-3e3e3f3f3f3f4040404041414141424242424343434444444445454545464646
-4647474748484848494949494a4a4a4b4b4b4b4c4c4c4d4d4d4d4e4e4e4f4f4f
-4f50505051515151525252535353535454545555555656565657575758585859
-59595a5a5a5a5b5b5b5c5c5c5d5d5d5e5e5e5f5f5f6060606061616162626263
-63636464646565656666666767676868686969696a6a6a6b6b6b6c6c6d6d6d6e
-6e6e6f6f6f707070717171727273737374747475757576767677777878787979
-797a7a7b7b7b7c7c7c7d7d7e7e7e7f7f7f808081818182828283838484848585
-86868687878888888989898a8a8b8b8b8c8c8d8d8d8e8e8f8f90909091919292
-9293939494949595969697979798989999999a9a9b9b9c9c9c9d9d9e9e9f9f9f
-a0a0a1a1a2a2a3a3a3a4a4a5a5a6a6a6a7a7a8a8a9a9aaaaabababacacadadae
-aeafafb0b0b0b1b1b2b2b3b3b4b4b5b5b6b6b6b7b7b8b8b9b9bababbbbbcbcbd
-bdbebebebfbfc0c0c1c1c2c2c3c3c4c4c5c5c6c6c7c7c8c8c9c9cacacbcbcccc
-cdcdcececfcfd0d0d1d1d2d2d3d3d4d4d5d5d6d6d7d7d8d8d9d9dadadbdcdcdd
-dddededfdfe0e0e1e1e2e2e3e3e4e4e5e6e6e7e7e8e8e9e9eaeaebebecededee
-eeefeff0f0f1f1f2f3f3f4f4f5f5f6f6f7f8f8f9f9fafafbfcfcfdfdfefeffff
->  dup length 1 sub 3 -1 roll mul dup dup floor cvi exch ceiling 
- cvi 3 index exch get 4 -1 roll 3 -1 roll get
- dup 3 1 roll sub 3 -1 roll dup floor cvi sub mul add 255 div } bind 
-
-{ 1.0 0.0 3 -1 roll 1 index 1 index le { exch pop} { pop } ifelse 
- 1 index 1 index ge { exch pop } { pop } ifelse < 
-0000000000000000000000000000000000000000000000000000000000000000
-0000000000000000000000000000000000000001010101010101010101010101
-0101010101010101010101010101010101010101010101020202020202020202
-0202020202020202020202020202020202030303030303030303030303030303
-0303030303030304040404040404040404040404040404040404050505050505
-0505050505050505050506060606060606060606060606060607070707070707
-0707070707070708080808080808080808080808090909090909090909090909
-0a0a0a0a0a0a0a0a0a0a0a0b0b0b0b0b0b0b0b0b0b0b0c0c0c0c0c0c0c0c0c0c
-0d0d0d0d0d0d0d0d0d0d0e0e0e0e0e0e0e0e0e0f0f0f0f0f0f0f0f0f10101010
-1010101010111111111111111112121212121212121313131313131313141414
-1414141414151515151515151616161616161616171717171717171818181818
-18181919191919191a1a1a1a1a1a1a1b1b1b1b1b1b1c1c1c1c1c1c1c1d1d1d1d
-1d1d1e1e1e1e1e1e1f1f1f1f1f1f202020202020212121212121222222222223
-2323232323242424242425252525252526262626262727272727282828282829
-292929292a2a2a2a2a2b2b2b2b2b2c2c2c2c2c2d2d2d2d2d2e2e2e2e2e2f2f2f
-2f2f303030303131313131323232323333333333343434343535353535363636
-36373737373838383839393939393a3a3a3a3b3b3b3b3c3c3c3c3d3d3d3d3e3e
-3e3e3f3f3f3f4040404041414141424242424343434444444445454545464646
-4647474748484848494949494a4a4a4b4b4b4b4c4c4c4d4d4d4d4e4e4e4f4f4f
-4f50505051515151525252535353535454545555555656565657575758585859
-59595a5a5a5a5b5b5b5c5c5c5d5d5d5e5e5e5f5f5f6060606061616162626263
-63636464646565656666666767676868686969696a6a6a6b6b6b6c6c6d6d6d6e
-6e6e6f6f6f707070717171727273737374747475757576767677777878787979
-797a7a7b7b7b7c7c7c7d7d7e7e7e7f7f7f808081818182828283838484848585
-86868687878888888989898a8a8b8b8b8c8c8d8d8d8e8e8f8f90909091919292
-9293939494949595969697979798989999999a9a9b9b9c9c9c9d9d9e9e9f9f9f
-a0a0a1a1a2a2a3a3a3a4a4a5a5a6a6a6a7a7a8a8a9a9aaaaabababacacadadae
-aeafafb0b0b0b1b1b2b2b3b3b4b4b5b5b6b6b6b7b7b8b8b9b9bababbbbbcbcbd
-bdbebebebfbfc0c0c1c1c2c2c3c3c4c4c5c5c6c6c7c7c8c8c9c9cacacbcbcccc
-cdcdcececfcfd0d0d1d1d2d2d3d3d4d4d5d5d6d6d7d7d8d8d9d9dadadbdcdcdd
-dddededfdfe0e0e1e1e2e2e3e3e4e4e5e6e6e7e7e8e8e9e9eaeaebebecededee
-eeefeff0f0f1f1f2f3f3f4f4f5f5f6f6f7f8f8f9f9fafafbfcfcfdfdfefeffff
->  dup length 1 sub 3 -1 roll mul dup dup floor cvi exch ceiling 
- cvi 3 index exch get 4 -1 roll 3 -1 roll get
- dup 3 1 roll sub 3 -1 roll dup floor cvi sub mul add 255 div } bind 
-] def 
-/MatrixABC [ 0.4124 0.2126 0.0193 0.3576 0.7151 0.1192 0.1805 0.0722 0.9508 ] def 
-/RangeLMN [ 0.0 0.9505 0.0 1.0000 0.0 1.0891 ] def 
-end ] /Cs2 exch/ColorSpace dr pop
+/p 19 def
+end readonly def
+/sfnts [
+<00010000000900800003001063767420185400a700001174000000186670676dfdfac9ac0000
+118c00000428676c79669eec09780000009c000010d868656164fe3b50ce000015b400000036
+6868656107e30671000015ec00000024686d7478263203ab00001610000000506c6f63610000
+b54c00001660000000546d61787002430529000016b40000002070726570960f2033000016d4
+0000004d00020033000101cc02c8000300070065b800142bb800082fb800002fb8000810b800
+06d0b800062fb900020003f4b8000010b900040003f4b80009dc00b800014558b800042f1bb9
+0004000a3e59b800014558b800052f1bb9000500043e59b8000410b900000002f4b8000510b9
+00020002f4303101211121131121110199fecd013333fe67029afd950299fd3902c700010018
+000001ee02c5002b0091b8002d2fba0001000000032bb8000110b8002d10b80022dcb8000bdc
+410500da000b00ea000b00025d411b0009000b0019000b0029000b0039000b0049000b005900
+0b0069000b0079000b0089000b0099000b00a9000b00b9000b00c9000b000d5db8002210b800
+16d0b800162fb8000110b80018d0b800182f00ba0018001500032bba0027000600032bb80027
+1030311333263e0233321e0215140e02070e03072135213e03373e0335342e0223220e022c55
+010f2235251c322516172d442d254436230501cffe940627374221213e301d233c512e38583b
+1c01ca203f321f12222f1d2538302f1c163242593f4b21332c2714152e39482f324c331b2643
+5c0000010053000000c2006f0003001bba0003000000032bb800031000ba0000000100032bb8
+000010303137153335536f6f6f6f00000001001dfff501fe02c5003e0123ba0010001100032b
+b8001010ba001b000800032bb8001b10410500da000800ea000800025d411b00090008001900
+08002900080039000800490008005900080069000800790008008900080099000800a9000800
+b9000800c90008000d5dba001f0011001b111239ba00220008001b111239b800222fba002c00
+110010111239b8002c2fb8002ddcb8002210b80035dc410500da003500ea003500025d411b00
+0900350019003500290035003900350049003500590035006900350079003500890035009900
+3500a9003500b9003500c90035000d5db8001b10b80040dc00ba000d001600032bb8000d10ba
+0027003200032bb8002710ba003a000300032bb8003a10b8000310b80001d0b800012fba001f
+0003003a111239b8003a10b8003dd0303113153633321e0215140e022322262723061e023332
+3e0235342627353e0135342e0223220e020733343e0233321615140e022b01222322da181b20
+372818192a381f494c025501213e5836325942273f412a38213a4f2e3551361d025510213322
+36481625311b12050504019548031123332120332313574537563b1e1b365135405e0e02134a
+3031482e17223c54331f382a1939391c2c1d0f00000100020000023d02ca00070027ba000300
+0000032bb800031000b800012fba0006000700032bb8000610b8000710b80003d03031131133
+1133352115f05feefdc5027afd86027a5050000000020024fff5020a021100300042015cb800
+142bbb00380003000d00182bbb002a0003001700182bb8001710b80005d0b800052f41110006
+00380016003800260038003600380046003800560038006600380076003800085d4105008500
+380095003800025db8003810b900200003f4b9001f0003f4b8001710b900300003f4b8001710
+b80031d0b800312fb8002a10b80044dc00b800014558b800252f1bb9002500083e59b8000145
+58b800022f1bb9000200043e59b800014558b800082f1bb9000800043e59ba00050002002511
+1239b8002510b9001c0002f441050089001c0099001c00025d41110008001c0018001c002800
+1c0038001c0048001c0058001c0068001c0078001c00085db8002510b8001fdcb8000210b900
+2e0002f441110007002e0017002e0027002e0037002e0047002e0057002e0067002e0077002e
+00085d41050086002e0096002e00025dba003000020025111239ba003100020025111239b800
+3dd030312506232226350e0123222e0235343e02373e0335342e0223220607233e0333321e02
+15111416333237270e0515141e0233323e0235020a16272127235d36233f2e1b1e313f21233f
+301c152129143648035502243c4d2c2345382207140b0f8a1034393a2e1d111b24142a3c2612
+020d252a2a25102237272c3823120607070d19181c2212062939304229120a1f382dfef61e1c
+05c70c0b0709142520151d12081723291200000000020043fff5022d02ca0018002c00adb800
+2e2fba0018000000032bb8001810b80002d0b8001810b80004d0b800042fb8002e10b8000edc
+b8001810b80016d0b800162fb8000e10b80019dc410500da001900ea001900025d411b000900
+1900190019002900190039001900490019005900190069001900790019008900190099001900
+a9001900b9001900c90019000d5db8001810b80023d0b800232f00b800002fba001e00090003
+2bb8001e10ba0013002800032bb8001310303113113335331e0333323e0235342e0223220607
+231101140e0223222e0235343e0233321e024355020e292e2f133b593b1d1e3b593c365a1502
+013b10243b2c2c3e271211263c2b293d271302cafd3645171f12082a49623737624b2c272b01
+0bfe3d264838222136472624463722203645000000020024fff502030211000a0026005bba00
+14001f00032bb8001410ba0015000000032bb8001510b8001410b80001d0b8000010b8000cd0
+b8000c2f00ba000f002400032bb8000f10ba001a000600032bb8001a10ba0001001400032bb8
+000110b8002410b8000cdc303101213e0333321e0217230e0123222e023721362e0223220e02
+151e0333323601a7fed702162635212035271754540b45362a3e28120101830215375b453559
+4124021f3e5b3e587401341e352817172736ae33321c2f3d222f6858392848623b3b64482858
+000100450000009a02ca00030017ba0003000000032bb800031000b800012fb800002f303113
+113311455502cafd3602ca0000000001003d0000014d0213000e0027ba0003000100032bb800
+0310b8000dd0b8000d2f00b800012fba0009000800032bb8000910303113113335343e023335
+26060723353d55142c4833455a1f020205fdfbe6324d361c5a023c3f6d00000200450000009a
+02ca00030007002fba0001000200032bb8000110b8000210b80004d0b8000110b80006d000b8
+00052fba0001000000032bb800011030311335231d011133119a5555026268685dfdfb020500
+00020024ff2f01fe02110028003c00bdba002e000c00032bb8002e10ba0001000200032bb800
+0110b8000210b80038d0b800382fba000400020038111239b8000210b80015d0411b0006002e
+0016002e0026002e0036002e0046002e0056002e0066002e0076002e0086002e0096002e00a6
+002e00b6002e00c6002e000d5d410500d5002e00e5002e00025dba0021000c002e111239b800
+212fb80020dcb8000110b8003edc00ba001b002600032bb8001b10ba0007003300032bb80007
+10ba0029001100032bb8002910303125112315232e0123220e0215141e02333236373315140e
+0223222e0227231e0333323627222e0235343e0233321e0215140e0201fe5001175231435c38
+181d3a563a3259160211263a2a152e271b015502283d4b247c74ee2a38220e11253a29283823
+1011243b2c01d94a2b2b334f612e355f472a2d30222b48331d091420172a3a24107e98233946
+232544341f20354222244839230000010024fff501fa021100230079ba001c000b00032bb800
+1c10411b0006001c0016001c0026001c0036001c0046001c0056001c0066001c0076001c0086
+001c0096001c00a6001c00b6001c00c6001c000d5d410500d5001c00e5001c00025d00ba0017
+001000032bb8001710ba0006002100032bb8000610b80000dcb8001010b80014dc303101332e
+0323220e0215141e0233323637230e0123222e0235343e02333216019f5805263b4d2c3d5c3d
+1e1f3d5b3b63730e5708473f283a241110253e2e3640015f2e432c152b4b653a3a6146266860
+3c4220354424274938223600000000020024fff5021a02110013002700cbb800282fb800292f
+b8002810b80014d0b800142fb80000dc411b0006000000160000002600000036000000460000
+005600000066000000760000008600000096000000a6000000b6000000c60000000d5d410500
+d5000000e5000000025db8002910b8001edcb8000adc410500da000a00ea000a00025d411b00
+09000a0019000a0029000a0039000a0049000a0059000a0069000a0079000a0089000a009900
+0a00a9000a00b9000a00c9000a000d5d00ba000f001900032bb8000f10ba0023000500032bb8
+002310303113343e0233321e0215140e0223222e0227141e0233323e0235342e0223220e027e
+192c3b21213b2c19192c3b21213b2c195a20405e3d3e5d402020405d3e3d5e402001022f4932
+1a1a32492f2f49311a1a31492f39624929294962393963492a2a4963000000010040000001ec
+021100170045ba0003000000032bb8000310ba000e000b00032bb8000e10b8000310b80015d0
+b800152fba00160000000311123900b800012fb8000c2fba0013000800032bb8001310303113
+113311343e0233321615113311342e022322072335405513263927313855112a443373350202
+05fdfb0124233b2c183830fea201542a45321c5e52000002004e0000029002ca0020002b009d
+b8002d2fba0023000000032bb8002310b80002d0b8002d10b8001ddcba001a0000001d111239
+b80027dc410500da002700ea002700025d411b00090027001900270029002700390027004900
+27005900270069002700790027008900270099002700a9002700b9002700c90027000d5d00b8
+00012fb8000e2fba0000002300032bb8000010ba0022000300032bb8002210ba001a00030022
+11123930311311331133321e02171e0317332e03272e0327353e013534262303233533321615
+140e024e5fe8232a1a0c04050202070a6a0f0f080202030b17271f413b73662bc6ec433c1b2d
+3c02cafd36013115232f1a1a362f260b122f34361a1a30271c06021262415764feb7f9443627
+311d0a00000000010016000001ca02050009001b00ba0004000100032bb8000410ba00070008
+00032bb80007103031371521352101352115211601b4feb6013cfe6e012441414b01803a4b00
+0000000100090000011d02a00017005bba0001000200032bb8000110b8000210b80006d0b800
+0310b80007d0b8000210b80017dcb8000dd0b8000110b80014d000b800012fba000f000c0003
+2bb8000f10ba0004000500032bb8000410b80000d0b8000510b80015d0303113352315231533
+11141e023b013523222e0235113335b65558580e1d2f21412714190e056702059b9b4bfeb724
+2c18094b030a120f01414b00000000010040fff501ec020500180051ba000c000d00032bb800
+0c10ba0001000200032bb8000110b8000210b80016d0b800162fba001700020001111239b800
+0210b80018d0b800182f00b800012fb8000c2fba0008001300032bb800081030312111231114
+0e0223222635112311141e0233323637331501ec5513263927313855112a443339541b020205
+fedc233b2c183830015efeac2a45321b2d305200000000020043ff3b022d02110018002c00ad
+b8002e2fba0018000000032bb8001810b80002d0b8001810b80004d0b800042fb8002e10b800
+0edcb8001810b80016d0b800162fb8000e10b80019dc410500da001900ea001900025d411b00
+0900190019001900290019003900190049001900590019006900190079001900890019009900
+1900a9001900b9001900c90019000d5db8001810b80023d0b800232f00b800012fba00130028
+00032bb8001310ba001e000900032bb8001e10303113113311331e0333323e0235342e022322
+0607233505140e0223222e0235343e0233321e024355020e292e2f133b593b1d1e3b593c365a
+1502013b10243b2c2c3e271211263c2b293d27130205fd36010a171f12082a49623737624b2c
+272b46fe26483822213647262446372220364500000014000014004b005a00000011ff3a000b
+0205000c02ca0011b800002c4bb800095058b101018e59b801ff85b844001db9000900035f5e
+2db800012c2020456944b001602db800022cb800012a212db800032c2046b003254652582359
+208a208a49648a204620686164b004254620686164525823658a592f20b00053586920b00054
+5821b040591b6920b000545821b0406559593a2db800042c2046b00425465258238a59204620
+6a6164b0042546206a61645258238a592ffd2db800052c4b20b0032650585158b080441bb040
+44591b21212045b0c05058b0c0441b2159592db800062c2020456944b001602020457d691844
+b001602db800072cb800062a2db800082c4b20b003265358b0801bb040598a8a20b003265358
+b0022621b0c08a8a1b8a235920b0032653582321b801008a8a1b8a235920b80003265358b003
+2545b8014050582321b8014023211bb003254523212321591b2159442db800092c4b53584544
+1b2121592db8000a2c4bb800095058b101018e59b801ff85b800441db9000900035f5e2db800
+0b2c2020456944b001602db8000c2cb8000b2a212db8000d2c2046b003254652582359208a20
+8a49648a204620686164b004254620686164525823658a592f20b00053586920b000545821b0
+40591b6920b000545821b0406559593a2db8000e2c2046b00425465258238a592046206a6164
+b0042546206a61645258238a592ffd2db8000f2c4b20b0032650585158b080441bb04044591b
+21212045b0c05058b0c0441b2159592db800102c2020456944b001602020457d691844b00160
+2db800112cb800102a2db800122c4b20b003265358b0801bb040598a8a20b0032653582321b0
+c08a8a1b8a235920b0032653582321b801008a8a1b8a235920b0032653582321b801408a8a1b
+8a235920b80003265358b0032545b8018050582321b8018023211bb003254523212321591b21
+59442db800132c4b535845441b2121592db800142c4bb800095058b101018e59b801ff85b800
+441db9000900035f5e2db800152c2020456944b001602db800162cb800152a212db800172c20
+46b003254652582359208a208a49648a204620686164b004254620686164525823658a592f20
+b00053586920b000545821b040591b6920b000545821b0406559593a2db800182c2046b00425
+465258238a592046206a6164b0042546206a61645258238a592ffd2db800192c4b20b0032650
+585158b080441bb04044591b21212045b0c05058b0c0441b2159592db8001a2c2020456944b0
+01602020457d691844b001602db8001b2cb8001a2a2db8001c2c4b20b003265358b0401bb000
+598a8a20b0032653582321b0808a8a1b8a235920b0032653582321b800c08a8a1b8a235920b0
+032653582321b801008a8a1b8a235920b0032653582321b801408a8a1b8a235920b800032653
+58b0032545b8018050582321b8018023211bb003254523212321591b2159442db8001d2c4b53
+5845441b2121592d000100000001000009150b485f0f3cf5011103e800000000b64360000000
+0000e3c6ad93fc49fe1f07c304350000000900020001000000000001000003b8ff2b001c08b1
+fc49fe8007c300010000000000000000000000000000001401f40033022c001801160053022c
+001d023e000202190024025100430219002400de0045014d003d00de0045023e002402190024
+023e0024022c004002ad004e01e00016013b0009022c00400251004300000000000000900000
+01a0000001d4000003a0000003ec0000060000000730000008000000083400000890000008e4
+00000a4800000b2c00000c6c00000cfc00000e1c00000e6400000f0800000fa8000010d80001
+000000140096000900680004000200000000001e00000200042800030001b800142b01ba0002
+000200162b01bf0003003e0037002b001f00130000001c2b00bf0002004a0037002b001f0013
+0000001c2b00ba00040004001b2bb8000120457d691844b8000a2bb800002b00000000>
+] def
+/f-0-0 currentdict end definefont pop
+%%EndResource
+%%EndSetup
+%%Page: 1 1
+%%BeginPageSetup
+%%PageBoundingBox: 0 1 420 178
 %%EndPageSetup
-/Cs1 SC
-1 sc
-q
-0 0 560 236 rc
-0 236 m
-560 236 l
-560 0 l
-0 0 l
-h
-f
-/Cs2 SC
-1 1 1 sc
-0 236 m
-560 236 l
-560 0 l
-0 0 l
-h
-0 236 m
-f
-54 200 m
-234 200 l
-234 74 l
-54 74 l
-h
-54 200 m
-f
-3 w
+q 0 1 420 177 rectclip
+1 0 0 -1 0 178 cm q
+1 g
+0 0 420 177 re f
+40.5 27 135 94.5 re f
+0.101961 g
+2.4 w
 1 J
 1 j
-0.60000002 i
-0 0 0 sc
-1 0 0 -1 0 236 cm
-54 36 m
-234 36 l
-234 162 l
-54 162 l
-h
-54 36 m
-S
-1 w
-54 99 m
-234 99 l
-234 126 l
-54 126 l
-h
-54 99 m
-S
-171 36 m
-198 36 l
-198 162 l
-171 162 l
-h
-171 36 m
-S
-/Cs1 SC
-0 sc
-0 i
-1 0 0 -1 185.5 124.5 cm
-/F1.1[ 14 0 0 -14 0 0]sf
--9.7299995 4.8040009 m
-(!"#)[ 7.784000 3.892000 0.000000 ] xS
-1 0 0 -1 87 185 cm
-/F1.1[ 16 0 0 -16 0 0]sf
--24.888 5.776001 m
-($%&'\(\(%)[ 7.408000 8.592000 9.488000 8.592000 3.552000 3.552000 0.000000 ] xS
-1 0 0 -1 27.0625 125 cm
--13.328 5.776001 m
-(\)*+%)[ 5.328000 3.552000 9.184000 0.000000 ] xS
-1 0 0 -1 189.5 215 cm
--28.448 5.776001 m
-(,-\(-..%)[ 8.592000 9.184000 3.552000 9.184000 8.896000 8.896000 0.000000 ] xS
-/Cs2 SC
-1 1 1 sc
-CM
-306.4375 200 m
-486.4375 200 l
-486.4375 74 l
-306.4375 74 l
-h
-306.4375 200 m
-f
-3 w
-0.60000002 i
-0 0 0 sc
-1 0 0 -1 0 236 cm
-306.4375 36 m
-486.4375 36 l
-486.4375 162 l
-306.4375 162 l
-h
-306.4375 36 m
-S
-1 w
-306.4375 99 m
-486.4375 99 l
-486.4375 126 l
-306.4375 126 l
-h
-306.4375 99 m
-S
-423.4375 36 m
-450.4375 36 l
-450.4375 162 l
-423.4375 162 l
-h
-423.4375 36 m
-S
-/Cs1 SC
-0 sc
-0 i
-1 0 0 -1 437.9375 124.5 cm
-/F1.1[ 14 0 0 -14 0 0]sf
--9.7299995 4.8040009 m
-(!"#)[ 7.784000 3.892000 0.000000 ] xS
-1 0 0 -1 345.96875 185 cm
-/F1.1[ 16 0 0 -16 0 0]sf
--34.799999 5.776001 m
-(/'\(%0*-.')[ 10.960000 8.592000 3.552000 8.592000 7.680000 3.552000 9.184000 8.896000 0.000000 ] xS
-1 0 0 -1 279.5 125 cm
--17.784 5.776001 m
-(123\(%)[ 5.040000 8.896000 9.488000 3.552000 0.000000 ] xS
-1 0 0 -1 441.9375 215 cm
--30.08 5.776001 m
-(%11\)*&21-)[ 8.592000 5.040000 5.040000 5.328000 3.552000 9.488000 8.896000 5.040000 0.000000 ] xS
-ep
-end
+[] 0.0 d
+4 M q 1 0 0 1 0 0 cm
+40.5 27 135 94.5 re S Q
+1.125 w
+q 1 0 0 1 0 0 cm
+40.5 74.25 135 20.25 re S Q
+q 1 0 0 1 0 0 cm
+128.25 27 20.25 94.5 re S Q
+0 g
+BT
+10.5 0 0 -10.5 131.8275 87.228 Tm
+/f-0-0 1 Tf
+(2.3)Tj
+12 0 0 -12 46.584 42.582 Tm
+[(T)111(abella)]TJ
+-3.023594 -3.75 Td
+(riga)Tj
+9.207344 5.625 Td
+(colonna)Tj
+ET
+1 g
+229.828 27 135 94.5 re f
+0.101961 g
+2.4 w
+q 1 0 0 1 0 0 cm
+229.828 27 135 94.5 re S Q
+1.125 w
+q 1 0 0 1 0 0 cm
+229.828 74.25 135 20.25 re S Q
+q 1 0 0 1 0 0 cm
+317.578 27 20.25 94.5 re S Q
+0 g
+BT
+10.5 0 0 -10.5 321.155625 87.228 Tm
+/f-0-0 1 Tf
+(2.3)Tj
+12 0 0 -12 233.376563 42.582 Tm
+(Relazione)Tj
+-3.090797 -3.75 Td
+(tupla)Tj
+9.383844 5.625 Td
+(attributo)Tj
+ET
+Q Q
+showpage
 %%Trailer
+end
 %%EOF

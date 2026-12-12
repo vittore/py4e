@@ -1,5 +1,5 @@
-Sally constructed
-Jim constructed
-Sally party count 1
-Jim party count 1
-Sally party count 2
+Marta costruito
+Marta conteggio feste 1
+Marco costruito
+Marco conteggio feste 1
+Marta conteggio feste 2
