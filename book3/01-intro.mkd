@@ -56,7 +56,7 @@ Ecco, a grandi linee, le definizioni di queste parti:
 
 - La *memoria principale* serve a memorizzare le informazioni di cui la CPU ha bisogno in fretta. La memoria principale è veloce quasi quanto la CPU. Ma le informazioni memorizzate nella memoria principale svaniscono quando il computer viene spento.
 
-- Anche la *memoria secondaria* serve a memorizzare informazioni, ma è molto più lenta della memoria principale. Il vantaggio della memoria secondaria è che può memorizzare le informazioni anche quando il computer non è alimentato. Esempi di memoria secondaria sono le unità disco o le memorie flash (che di solito si trovano nelle chiavette USB e nei lettori musicali portatili).
+- Anche la *memoria secondaria* serve a memorizzare informazioni, ma è molto più lenta della memoria principale. Il vantaggio della memoria secondaria è che può memorizzare le informazioni anche quando il computer non è alimentato. Esempi di memoria secondaria sono le unità disco o le memorie flash (che di solito si trovano nelle chiavette USB e nelle unità SSD).
 
 - I *dispositivi di input e output* sono semplicemente lo schermo, la tastiera, il mouse, il microfono, l'altoparlante, il touchpad, ecc. Sono tutti i modi in cui interagiamo con il computer.
 
@@ -527,7 +527,7 @@ Glossario
 \index{memoria principale}
 
 **Memoria secondaria**
-: La parte del computer che memorizza programmi e dati e conserva le sue informazioni anche quando viene tolta l'alimentazione. In genere è più lenta della memoria principale. Esempi di memoria secondaria sono le unità disco e la memoria flash delle chiavette USB.
+: La parte del computer che memorizza programmi e dati e conserva le sue informazioni anche quando viene tolta l'alimentazione. In genere è più lenta della memoria principale. Esempi di memoria secondaria sono le unità disco e la memoria flash delle chiavette USB e delle unità SSD.
 \index{memoria secondaria}
 
 **Modalità interattiva**

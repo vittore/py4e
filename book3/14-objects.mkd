@@ -433,7 +433,7 @@ Il nome della rosa di Umberto Eco - letture: 2
 Se questo è un uomo di Primo Levi - letture: 1
 ~~~~
 
-Il contatore di `book2` parte da 1 anche se `book1` è già stato letto due volte: ogni istanza ha il suo attributo `readings`, e il metodo `describe` aumenta solo quello dell'istanza su cui lo chiami.
+Per `book2` il programma stampa `letture: 1`, anche se `book1` è già stato letto due volte: ogni istanza ha il suo attributo `readings`, e il metodo `describe` aumenta solo quello dell'istanza su cui lo chiami.
 
 Prova da solo
 -------------

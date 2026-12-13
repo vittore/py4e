@@ -355,9 +355,9 @@ Facciamolo assieme
 
 1.  Crea un file chiamato `parole.py`.
 
-2.  Memorizza alcune frasi in una variabile `text`. Per scrivere una stringa su più righe usa le virgolette triple, come hai visto nel Capitolo 13 (e nei comandi SQL su più righe del Capitolo 15).
+2.  Memorizza alcune frasi in una variabile `text`. Per scrivere una stringa su più righe usa le triple virgolette, come hai visto nel Capitolo 13 (e nei comandi SQL su più righe del Capitolo 15).
 
-3.  Trasforma il testo in minuscolo con `lower()`. Togli la punteggiatura con il metodo `replace`: ad esempio `words.replace('.', '')` restituisce una copia della stringa senza i punti. Poi dividi il testo in parole con `split()`.
+3.  Trasforma il testo in minuscolo con `lower()` e memorizza il risultato in una variabile `words`. Togli la punteggiatura con il metodo `replace`: ad esempio `words.replace('.', '')` restituisce una copia della stringa senza i punti. Poi dividi il testo in parole con `split()`.
 
 4.  Costruisci un dizionario `counts` che conta quante volte compare ogni parola, con `counts.get(word, 0) + 1`.
 
@@ -412,7 +412,7 @@ Le parole sono 25, ma quelle distinte sono 21, perché `python` compare quattro 
 Prova da solo
 -------------
 
-**Consegna:** Il programma `geoload.py` di questo capitolo usa il database come cache: prima di chiamare l'API di geocodifica controlla se ha già i dati di una località. Prova la stessa idea con un dizionario usato come cache. Scrivi una funzione `calculate_square(number)` che prima controlla se il numero è già nella cache: se c'è, restituisce subito il suo quadrato senza ricalcolarlo; altrimenti lo calcola, lo memorizza nella cache e lo restituisce. Chiama la funzione su una lista di numeri con qualche ripetizione e stampa, per ogni numero, se il risultato era già nella cache o è stato calcolato. Alla fine stampa quanti valori distinti sono stati calcolati davvero.
+**Consegna:** Il programma `geoload.py` di questo capitolo usa il database come cache: prima di chiamare l'API di geocodifica controlla se ha già i dati di una località. Prova la stessa idea con un dizionario usato come cache. Scrivi una funzione `calculate_square(number)` che prima controlla se il numero è già nella cache: se c'è, restituisce subito il suo quadrato senza ricalcolarlo; altrimenti lo calcola, lo memorizza nella cache e lo restituisce. Chiama la funzione su una lista di numeri con qualche ripetizione e stampa, per ogni numero, se il risultato era già nella cache o è stato calcolato. Per simulare un calcolo lento, prima di calcolare il quadrato ferma il programma per due decimi di secondo con `time.sleep(0.2)` (hai visto `time.sleep()` nel Capitolo 12). Alla fine stampa quanti valori distinti sono stati calcolati davvero.
 
 **Una possibile soluzione:**
 
@@ -450,6 +450,8 @@ $ python quadrati.py
 3 -> trovato in cache: 9
 Valori distinti calcolati: 3
 ~~~~
+
+Il dizionario `cache` è creato fuori dalla funzione, prima della sua definizione: la funzione può leggerlo e aggiungervi elementi.
 
 La chiamata `time.sleep(0.2)` ferma il programma per due decimi di secondo e simula un calcolo lento, come una richiesta a un'API. Quando esegui il programma, le righe con "calcolato ora" compaiono con un piccolo ritardo, quelle con "trovato in cache" subito: la cache fa risparmiare tempo quando lo stesso valore serve più volte.
 
