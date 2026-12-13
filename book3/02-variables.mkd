@@ -551,7 +551,7 @@ SyntaxError: invalid syntax
 
 Per gli errori di sintassi, i messaggi di errore non aiutano molto. Il messaggio più comune è `SyntaxError: invalid syntax`, che non è molto informativo.\index{messaggio di errore}\index{uso prima della definizione}\index{eccezione}\index{errore di runtime}\index{errore!runtime}
 
-L'errore di runtime che hai più probabilità di fare è l'"uso prima della definizione" (use before def), cioè cercare di usare una variabile prima di averle assegnato un valore. Può succedere se sbagli a scrivere il nome di una variabile:
+L'errore di runtime che hai più probabilità di fare è l'*uso prima della definizione* (use before def), cioè cercare di usare una variabile prima di averle assegnato un valore. Può succedere se sbagli a scrivere il nome di una variabile:
 
 ~~~~ {.python}
 >>> principal = 327.68

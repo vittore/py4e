@@ -431,7 +431,7 @@ IndentationError: unexpected indent
 ~~~~
 
 
-In questo esempio il problema è che la seconda riga è indentata di uno spazio. Ma il messaggio di errore punta a `y`, il che è fuorviante. In generale, i messaggi di errore indicano dove è stato scoperto il problema, ma l'errore vero potrebbe trovarsi prima nel codice, a volte in una riga precedente.
+In questo esempio il problema è che la seconda riga è indentata di uno spazio. In generale, i messaggi di errore indicano dove è stato scoperto il problema, ma l'errore vero potrebbe trovarsi prima nel codice, a volte in una riga precedente.
 
 In generale, i messaggi di errore ti dicono dove è stato scoperto il problema, ma spesso non è lì che è stato causato.  
 
