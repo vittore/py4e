@@ -1,6 +1,6 @@
-# Search for lines that start with From and a character
-# followed by a two digit number between 00 and 99 followed by ':'
-# Then print the number if one is found
+# Cerca le righe che iniziano con From e un carattere,
+# seguiti da un numero di due cifre tra 00 e 99 e da ':'
+# Poi stampa il numero se ne trova uno
 import re
 hand = open('mbox-short.txt')
 for line in hand:

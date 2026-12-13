@@ -10,7 +10,7 @@ except:
 counts = dict()
 for line in fhand:
     line = line.rstrip()
-    # First two parameters are empty strings
+    # I primi due parametri sono stringhe vuote
     line = line.translate(line.maketrans("", "", string.punctuation))
     line = line.lower()
     words = line.split()

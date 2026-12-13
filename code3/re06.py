@@ -1,4 +1,4 @@
-# Search for lines that have an at sign between characters
+# Cerca le righe che hanno una chiocciola in mezzo ad altri caratteri
 import re
 hand = open('mbox-short.txt')
 for line in hand:

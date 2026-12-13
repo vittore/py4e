@@ -4,7 +4,7 @@ import re
 import zlib
 from datetime import datetime, timedelta
 
-# Not all systems have this
+# Non tutti i sistemi hanno questo modulo
 try:
     import dateutil.parser as parser
 except:
@@ -20,7 +20,7 @@ def fixsender(sender,allsenders=None) :
     sender = sender.strip().lower()
     sender = sender.replace('<','').replace('>','')
 
-    # Check if we have a hacked gmane.org from address
+    # Controlla se il mittente è un indirizzo gmane.org alterato
     if allsenders is not None and sender.endswith('gmane.org') :
         pieces = sender.split('-')
         realsender = None
@@ -54,7 +54,7 @@ def fixsender(sender,allsenders=None) :
     return mpieces[0] + '@' + dns
 
 def parsemaildate(md) :
-    # See if we have dateutil
+    # Controlla se c'è dateutil
     try:
         pdate = parser.parse(md)
         test_at = pdate.isoformat()
@@ -62,12 +62,12 @@ def parsemaildate(md) :
     except:
         pass
 
-    # Non-dateutil version - we try our best
+    # Versione senza dateutil: facciamo del nostro meglio
 
     pieces = md.split()
     notz = " ".join(pieces[:4]).strip()
 
-    # Try a bunch of format variations - strptime() is *lame*
+    # Prova diverse varianti del formato: strptime() è *scarsa*
     dnotz = None
     for form in [ '%d %b %Y %H:%M:%S', '%d %b %Y %H:%M:%S',
         '%d %b %Y %H:%M', '%d %b %Y %H:%M', '%d %b %y %H:%M:%S',
@@ -87,7 +87,7 @@ def parsemaildate(md) :
     tz = "+0000"
     try:
         tz = pieces[4]
-        ival = int(tz) # Only want numeric timezone values
+        ival = int(tz) # Accetta solo fusi orari numerici
         if tz == '-0000' : tz = '+0000'
         tzh = tz[:3]
         tzm = tz[3:]
@@ -97,7 +97,7 @@ def parsemaildate(md) :
 
     return iso+tz
 
-# Parse out the info...
+# Estrai le informazioni...
 def parseheader(hdr, allsenders=None):
     if hdr is None or len(hdr) < 1 : return None
     sender = None
@@ -109,7 +109,7 @@ def parseheader(hdr, allsenders=None):
         if len(x) >= 1 :
             sender = x[0]
 
-    # normalize the domain name of Email addresses
+    # normalizza il nome di dominio degli indirizzi email
     sender = fixsender(sender, allsenders)
 
     date = None
@@ -169,10 +169,10 @@ for message_row in cur_1 :
     new = fixsender(message_row[1])
     mapping[old] = fixsender(new)
 
-# Done with mapping.sqlite
+# Con mapping.sqlite abbiamo finito
 conn_1.close()
 
-# Open the main content (Read only)
+# Apri il database dei contenuti (sola lettura)
 conn_1 = sqlite3.connect('file:content.sqlite?mode=ro', uri=True)
 cur_1 = conn_1.cursor()
 
@@ -202,7 +202,7 @@ for message_row in cur_1 :
     if parsed is None: continue
     (guid, sender, subject, sent_at) = parsed
 
-    # Apply the sender mapping
+    # Applica la mappatura dei mittenti
     sender = mapping.get(sender,sender)
 
     count = count + 1

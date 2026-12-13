@@ -631,7 +631,7 @@ Questa differenza è importante quando scrivi funzioni che devono modificare le 
 
 ~~~~ {.python}
 def bad_delete_head(t):
-    t = t[1:]              # WRONG!
+    t = t[1:]              # SBAGLIATO!
 ~~~~
 
 L'operatore slice crea una nuova lista e l'assegnazione fa sì che `t` si riferisca a essa, ma niente di tutto ciò ha effetto sulla lista che è stata passata come argomento.
@@ -675,7 +675,7 @@ Un uso disattento delle liste (e di altri oggetti mutabili) può portare a lungh
     Viene la tentazione di scrivere codice per le liste come questo:
 
     ~~~~ {.python}
-    t = t.sort()           # WRONG!
+    t = t.sort()           # SBAGLIATO!
     ~~~~
 
     \index{metodo sort}
@@ -707,10 +707,10 @@ Un uso disattento delle liste (e di altri oggetti mutabili) può portare a lungh
     E questi sono sbagliati:
 
     ~~~~ {.python}
-    t.append([x])          # WRONG!
-    t = t.append(x)        # WRONG!
-    t + [x]                # WRONG!
-    t = t + x              # WRONG!
+    t.append([x])          # SBAGLIATO!
+    t = t.append(x)        # SBAGLIATO!
+    t + [x]                # SBAGLIATO!
+    t = t + x              # SBAGLIATO!
     ~~~~
 
     Prova ognuno di questi esempi in modalità interattiva per assicurarti di capire cosa fanno. Nota che solo l'ultimo causa un errore di runtime; gli altri tre sono leciti, ma fanno la cosa sbagliata.

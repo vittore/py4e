@@ -1,9 +1,9 @@
-# Search for link values within URL input
+# Cerca i link nella pagina dell'URL inserito
 import urllib.request, urllib.parse, urllib.error
 import re
 import ssl
 
-# Ignore SSL certificate errors
+# Ignora gli errori dei certificati SSL
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE

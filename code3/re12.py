@@ -1,6 +1,6 @@
-# Search for lines that start with 'Details: rev='
-# followed by numbers
-# Then print the number if one is found
+# Cerca le righe che iniziano con 'Details: rev='
+# seguito da numeri
+# Poi stampa il numero se ne trova uno
 import re
 hand = open('mbox-short.txt')
 for line in hand:

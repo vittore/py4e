@@ -9,7 +9,7 @@ import sys
 # https://py4e-data.dr-chuck.net/opengeo?q=Ann+Arbor%2C+MI
 serviceurl = 'https://py4e-data.dr-chuck.net/opengeo?'
 
-# Additional detail for urllib
+# Dettagli aggiuntivi per urllib
 # http.client.HTTPConnection.debuglevel = 1
 
 conn = sqlite3.connect('opengeo.sqlite')
@@ -18,7 +18,7 @@ cur = conn.cursor()
 cur.execute('''
 CREATE TABLE IF NOT EXISTS Locations (address TEXT, geodata TEXT)''')
 
-# Ignore SSL certificate errors
+# Ignora gli errori dei certificati SSL
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE
@@ -57,7 +57,7 @@ for line in fh:
     try:
         js = json.loads(data)
     except:
-        print(data)  # We print in case unicode causes an error
+        print(data)  # Stampa i dati, nel caso che unicode causi un errore
         continue
 
     if not js or 'features' not in js:

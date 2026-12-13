@@ -1,4 +1,4 @@
-# Search for lines that start with From and have an at sign
+# Cerca le righe che iniziano con From e hanno una chiocciola
 import re
 hand = open('mbox.txt')
 search = input('Inserisci un\'espressione regolare: ')

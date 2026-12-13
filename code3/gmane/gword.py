@@ -35,7 +35,7 @@ for k in x[:100]:
         lowest = counts[k]
 print('Intervallo dei conteggi:',highest,lowest)
 
-# Spread the font sizes across 20-100 based on the count
+# Distribuisci le dimensioni dei caratteri tra 20 e 100 in base al conteggio
 bigsize = 80
 smallsize = 20
 

@@ -1,4 +1,4 @@
-# Search for lines that contain 'From'
+# Cerca le righe che contengono 'From'
 import re
 hand = open('mbox-short.txt')
 for line in hand:

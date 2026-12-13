@@ -7,14 +7,14 @@ from urllib.parse import urlparse
 import re
 from datetime import datetime, timedelta
 
-# Not all systems have this so conditionally define parser
+# Non tutti i sistemi hanno questo modulo: definisci parser solo se c'è
 try:
     import dateutil.parser as parser
 except:
     pass
 
 def parsemaildate(md) :
-    # See if we have dateutil
+    # Controlla se c'è dateutil
     try:
         pdate = parser.parse(tdate)
         test_at = pdate.isoformat()
@@ -22,12 +22,12 @@ def parsemaildate(md) :
     except:
         pass
 
-    # Non-dateutil version - we try our best
+    # Versione senza dateutil: facciamo del nostro meglio
 
     pieces = md.split()
     notz = " ".join(pieces[:4]).strip()
 
-    # Try a bunch of format variations - strptime() is *lame*
+    # Prova diverse varianti del formato: strptime() è *scarsa*
     dnotz = None
     for form in [ '%d %b %Y %H:%M:%S', '%d %b %Y %H:%M:%S',
         '%d %b %Y %H:%M', '%d %b %Y %H:%M', '%d %b %y %H:%M:%S',
@@ -47,7 +47,7 @@ def parsemaildate(md) :
     tz = "+0000"
     try:
         tz = pieces[4]
-        ival = int(tz) # Only want numeric timezone values
+        ival = int(tz) # Accetta solo fusi orari numerici
         if tz == '-0000' : tz = '+0000'
         tzh = tz[:3]
         tzm = tz[3:]
@@ -57,7 +57,7 @@ def parsemaildate(md) :
 
     return iso+tz
 
-# Ignore SSL certificate errors
+# Ignora gli errori dei certificati SSL
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE
@@ -71,7 +71,7 @@ cur.execute('''CREATE TABLE IF NOT EXISTS Messages
     (id INTEGER UNIQUE, email TEXT, sent_at TEXT,
      subject TEXT, headers TEXT, body TEXT)''')
 
-# Pick up where we left off
+# Riprendi da dove eravamo rimasti
 start = None
 cur.execute('SELECT max(id) FROM Messages' )
 try:
@@ -108,7 +108,7 @@ while True:
 
     text = "None"
     try:
-        # Open with a timeout of 30 seconds
+        # Apri con un timeout di 30 secondi
         document = urllib.request.urlopen(url, None, 30, context=ctx)
         text = document.read().decode()
         if document.getcode() != 200 :
@@ -177,7 +177,7 @@ while True:
     z = re.findall(r'\Subject: (.*)\n', hdr)
     if len(z) == 1 : subject = z[0].strip().lower();
 
-    # Reset the fail counter
+    # Azzera il contatore dei tentativi falliti
     fail = 0
     print("   ",email,sent_at,subject)
     cur.execute('''INSERT OR IGNORE INTO Messages (id, email, sent_at, subject, headers, body)

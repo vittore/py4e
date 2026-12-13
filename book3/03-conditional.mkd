@@ -39,13 +39,13 @@ False
 L'operatore `==` è uno degli *operatori di confronto*; gli altri sono:
 
 ~~~~ {.python}
-x != y               # x is not equal to y
-x > y                # x is greater than y
-x < y                # x is less than y
-x >= y               # x is greater than or equal to y
-x <= y               # x is less than or equal to y
-x is y               # x is the same as y
-x is not y           # x is not the same as y
+x != y               # x è diverso da y
+x > y                # x è maggiore di y
+x < y                # x è minore di y
+x >= y               # x è maggiore o uguale a y
+x <= y               # x è minore o uguale a y
+x is y               # x è lo stesso oggetto di y
+x is not y           # x non è lo stesso oggetto di y
 ~~~~
 
 
@@ -134,7 +134,7 @@ Non c'è limite al numero di istruzioni che possono apparire nel corpo, ma deve 
 
 ~~~~ {.python}
 if x < 0 :
-    pass   # need to handle negative values, do nothing for now.
+    pass   # gestire i valori negativi, per ora non fare nulla.
 ~~~~
 
 

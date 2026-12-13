@@ -3,14 +3,14 @@ import sqlite3
 conn = sqlite3.connect('spider.sqlite')
 cur = conn.cursor()
 
-# Find the ids that send out page rank - we only are interested
-# in pages in the SCC that have in and out links
+# Trova gli id che distribuiscono PageRank: ci interessano solo
+# le pagine della SCC che hanno link in entrata e in uscita
 cur.execute('''SELECT DISTINCT from_id FROM Links''')
 from_ids = list()
 for row in cur: 
     from_ids.append(row[0])
 
-# Find the ids that receive page rank 
+# Trova gli id che ricevono PageRank 
 to_ids = list()
 links = list()
 cur.execute('''SELECT DISTINCT from_id, to_id FROM Links''')
@@ -23,7 +23,7 @@ for row in cur:
     links.append(row)
     if to_id not in to_ids : to_ids.append(to_id)
 
-# Get latest page ranks for strongly connected component
+# Recupera gli ultimi PageRank della componente fortemente connessa
 prev_ranks = dict()
 for node in from_ids:
     cur.execute('''SELECT new_rank FROM Pages WHERE id = ?''', (node, ))
@@ -34,12 +34,12 @@ sval = input('Quante iterazioni:')
 many = 1
 if ( len(sval) > 0 ) : many = int(sval)
 
-# Sanity check
+# Controllo di coerenza
 if len(prev_ranks) < 1 : 
     print("Niente da classificare. Controlla i dati.")
     quit()
 
-# Lets do Page Rank in memory so it is really fast
+# Calcola il PageRank in memoria, così è molto veloce
 for i in range(many):
     # print prev_ranks.items()[:5]
     next_ranks = dict();
@@ -49,7 +49,7 @@ for i in range(many):
         next_ranks[node] = 0.0
     # print total
 
-    # Find the number of outbound links and sent the page rank down each
+    # Trova il numero di link in uscita e distribuisci il PageRank su ciascuno
     for (node, old_rank) in list(prev_ranks.items()):
         # print node, old_rank
         give_ids = list()
@@ -79,8 +79,8 @@ for i in range(many):
     for (node, next_rank) in list(next_ranks.items()):
         newtot = newtot + next_rank
 
-    # Compute the per-page average change from old rank to new rank
-    # As indication of convergence of the algorithm
+    # Calcola la variazione media per pagina tra il vecchio e il nuovo rank,
+    # che indica la convergenza dell'algoritmo
     totdiff = 0
     for (node, old_rank) in list(prev_ranks.items()):
         new_rank = next_ranks[node]
@@ -90,10 +90,10 @@ for i in range(many):
     avediff = totdiff / len(prev_ranks)
     print(i+1, avediff)
 
-    # rotate
+    # passa al giro successivo
     prev_ranks = next_ranks
 
-# Put the final ranks back into the database
+# Salva i rank finali nel database
 print(list(next_ranks.items())[:5])
 cur.execute('''UPDATE Pages SET old_rank=new_rank''')
 for (id, new_rank) in list(next_ranks.items()) :

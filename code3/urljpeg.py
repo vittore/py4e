@@ -19,12 +19,12 @@ while True:
 
 mysock.close()
 
-# Look for the end of the header (2 CRLF)
+# Cerca la fine dell'intestazione (2 CRLF)
 pos = picture.find(b"\r\n\r\n")
 print('Lunghezza intestazione', pos)
 print(picture[:pos].decode())
 
-# Skip past the header and save the picture data
+# Salta l'intestazione e salva i dati dell'immagine
 picture = picture[pos+4:]
 fhand = open("stuff.jpg", "wb")
 fhand.write(picture)

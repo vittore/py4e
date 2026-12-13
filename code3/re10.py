@@ -1,7 +1,7 @@
-# Search for lines that start with 'X' followed by any non
-# whitespace characters and ':'
-# followed by a space and any number.
-# The number can include a decimal.
+# Cerca le righe che iniziano con 'X', seguita da caratteri
+# diversi dallo spazio bianco, poi da ':',
+# da uno spazio e da un numero qualsiasi.
+# Il numero può avere i decimali.
 import re
 hand = open('mbox-short.txt')
 for line in hand:

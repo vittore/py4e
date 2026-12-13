@@ -5,11 +5,11 @@ print('Inserisci un URL come http://data.pr4e.org/cover3.jpg')
 urlstr = input().strip()
 img = urllib.request.urlopen(urlstr)
 
-# Get the last "word"
+# Prendi l'ultima "parola"
 words = urlstr.split('/')
 fname = words[-1]
 
-# Don't overwrite the file
+# Non sovrascrivere il file
 if os.path.exists(fname):
     if input('Sostituire ' + fname + ' (S/n)?') != 'S':
         print('Dati non copiati')

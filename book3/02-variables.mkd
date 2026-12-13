@@ -422,7 +422,7 @@ Man mano che diventano più grandi e complicati, i programmi diventano anche pi�
 Per questo è una buona idea aggiungere ai programmi delle note che spiegano in linguaggio naturale cosa fa il programma. Queste note si chiamano *commenti* e in Python iniziano con il simbolo `#`:
 
 ~~~~ {.python}
-# compute the percentage of the hour that has elapsed
+# calcola la percentuale dell'ora che è trascorsa
 percentage = (minute * 100) / 60
 ~~~~
 
@@ -430,7 +430,7 @@ percentage = (minute * 100) / 60
 In questo caso, il commento appare da solo su una riga. Puoi anche inserire commenti alla fine di una riga:
 
 ~~~~ {.python}
-percentage = (minute * 100) / 60     # percentage of an hour
+percentage = (minute * 100) / 60     # percentuale di un'ora
 ~~~~
 
 
@@ -441,14 +441,14 @@ I commenti sono utili soprattutto quando documentano aspetti non ovvi del codice
 Questo commento ripete ciò che dice il codice ed è inutile:
 
 ~~~~ {.python}
-v = 5     # assign 5 to v
+v = 5     # assegna 5 a v
 ~~~~
 
 
 Questo commento, invece, contiene informazioni utili che nel codice non ci sono:
 
 ~~~~ {.python}
-v = 5     # velocity in meters/second.
+v = 5     # velocità in metri al secondo.
 ~~~~
 
 

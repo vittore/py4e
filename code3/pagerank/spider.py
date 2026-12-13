@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen
 from bs4 import BeautifulSoup
 
-# Ignore SSL certificate errors
+# Ignora gli errori dei certificati SSL
 ctx = ssl.create_default_context()
 ctx.check_hostname = False
 ctx.verify_mode = ssl.CERT_NONE
@@ -23,7 +23,7 @@ cur.execute('''CREATE TABLE IF NOT EXISTS Links
 
 cur.execute('''CREATE TABLE IF NOT EXISTS Webs (url TEXT UNIQUE)''')
 
-# Check to see if we are already in progress...
+# Controlla se una scansione è già in corso...
 cur.execute('SELECT id,url FROM Pages WHERE html is NULL and error is NULL ORDER BY RANDOM() LIMIT 1')
 row = cur.fetchone()
 if row is not None:
@@ -42,7 +42,7 @@ else :
         cur.execute('INSERT OR IGNORE INTO Pages (url, html, new_rank) VALUES ( ?, NULL, 1.0 )', ( starturl, ) )
         conn.commit()
 
-# Get the current webs
+# Recupera i webs attuali
 cur.execute('''SELECT url FROM Webs''')
 webs = list()
 for row in cur:
@@ -71,7 +71,7 @@ while True:
 
     print(fromid, url, end=' ')
 
-    # If we are retrieving this page, there should be no links from it
+    # Stiamo recuperando questa pagina: non deve avere link in uscita
     cur.execute('DELETE from Links WHERE from_id=?', (fromid, ) )
     try:
         document = urlopen(url, context=ctx)
@@ -104,13 +104,13 @@ while True:
     cur.execute('UPDATE Pages SET html=? WHERE url=?', (memoryview(html), url ) )
     conn.commit()
 
-    # Retrieve all of the anchor tags
+    # Recupera tutti i tag a
     tags = soup('a')
     count = 0
     for tag in tags:
         href = tag.get('href', None)
         if ( href is None ) : continue
-        # Resolve relative references like href="/contact"
+        # Risolvi i riferimenti relativi come href="/contact"
         up = urlparse(href)
         if ( len(up.scheme) < 1 ) :
             href = urljoin(url, href)
@@ -121,7 +121,7 @@ while True:
         # print href
         if ( len(href) < 1 ) : continue
 
-		# Check if the URL is in any of the webs
+		# Controlla se l'URL appartiene a uno dei webs
         found = False
         for web in webs:
             if ( href.startswith(web) ) :

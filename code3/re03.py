@@ -1,5 +1,5 @@
-# Search for lines that start with 'F', followed by
-# 2 characters, followed by 'm:'
+# Cerca le righe che iniziano con 'F', seguita da
+# 2 caratteri, seguiti da 'm:'
 import re
 hand = open('mbox-short.txt')
 for line in hand:
