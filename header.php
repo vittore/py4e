@@ -5,7 +5,7 @@
     if ( !isset($CFG) ) {
         // Will only work in top-level files
         try {
-            require_once("config.php");
+            require_once("tsugi/config.php");
         } catch (Exception $e) {
              die("Please copy config-dist.php to config.php and edit");
         }

@@ -1,9 +1,9 @@
 <?php
-if ( file_exists('../config.php') ) {
-    require_once("../config.php");
-} else {
-    require_once("../../config.php");
+$config_php = __DIR__ . '/../config.php';
+if ( ! is_file($config_php) ) {
+    $config_php = __DIR__ . '/../../config.php';
 }
+require_once $config_php;
 require_once("locations.php");
 
 $address = false;
