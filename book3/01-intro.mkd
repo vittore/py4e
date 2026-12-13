@@ -58,13 +58,13 @@ Ecco, a grandi linee, le definizioni di queste parti:
 
 - Anche la *memoria secondaria* serve a memorizzare informazioni, ma è molto più lenta della memoria principale. Il vantaggio della memoria secondaria è che può memorizzare le informazioni anche quando il computer non è alimentato. Esempi di memoria secondaria sono le unità disco o le memorie flash (che di solito si trovano nelle chiavette USB e nelle unità SSD).
 
-- I *dispositivi di input e output* sono semplicemente lo schermo, la tastiera, il mouse, il microfono, l'altoparlante, il touchpad, ecc. Sono tutti i modi in cui interagiamo con il computer.
+- Le *periferiche di input e output* sono semplicemente lo schermo, la tastiera, il mouse, il microfono, l'altoparlante, il touchpad, ecc. Sono tutti i modi in cui interagiamo con il computer.
 
 - Oggi la maggior parte dei computer ha anche una *connessione di rete*, per recuperare informazioni attraverso una rete. Possiamo pensare alla rete come a un posto molto lento in cui memorizzare e recuperare dati, che potrebbe non essere sempre "attivo". In un certo senso, quindi, la rete è una forma più lenta e a volte inaffidabile di *memoria secondaria*.
 
 La maggior parte dei dettagli sul funzionamento di questi componenti è meglio lasciarla a chi costruisce i computer, ma è utile avere un po' di terminologia per poter parlare di queste parti mentre scriviamo i nostri programmi.
 
-Come programmatore, il tuo lavoro è usare e orchestrare ciascuna di queste risorse per risolvere il problema che devi risolvere e per analizzare i dati che ottieni dalla soluzione. Come programmatore "parlerai" soprattutto con la CPU, per dirle qual è la prossima cosa da fare. A volte dirai alla CPU di usare la memoria principale, la memoria secondaria, la rete o i dispositivi di input/output.
+Come programmatore, il tuo lavoro è usare e orchestrare ciascuna di queste risorse per risolvere il problema che devi risolvere e per analizzare i dati che ottieni dalla soluzione. Come programmatore "parlerai" soprattutto con la CPU, per dirle qual è la prossima cosa da fare. A volte dirai alla CPU di usare la memoria principale, la memoria secondaria, la rete o le periferiche di input/output.
 
 ![Dove sei?](height=1.75in@../images/arch2)
 
@@ -595,8 +595,8 @@ x = 123
 a\) CPU\
 b) Memoria principale\
 c) Memoria secondaria\
-d) Dispositivi di input\
-e) Dispositivi di output
+d) Periferiche di input\
+e) Periferiche di output
 
 **Esercizio 7:** Cosa stamperà questo programma?
 
@@ -611,7 +611,7 @@ b) 42\
 c) `x - 1`\
 d) Errore perché `x = x - 1` non è matematicamente possibile
 
-**Esercizio 8:** Spiega ognuno dei seguenti elementi usando come esempio una capacità umana: (1) CPU, (2) memoria principale, (3) memoria secondaria, (4) dispositivo di input e (5) dispositivo di output. Ad esempio: "Qual è l'equivalente umano di una CPU?"
+**Esercizio 8:** Spiega ognuno dei seguenti elementi usando come esempio una capacità umana: (1) CPU, (2) memoria principale, (3) memoria secondaria, (4) periferica di input e (5) periferica di output. Ad esempio: "Qual è l'equivalente umano di una CPU?"
 
 Facciamolo assieme
 ------------------
