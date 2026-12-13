@@ -47,7 +47,7 @@ I have developed
 for this class are all provided with a Creative Commons license so you can download or link to
 them to incorporate them into your own teaching if you like.</li>
 <li class="list-group-item">
-If you <a href="tsugi/login.php">log in</a> to this site
+If you <a href="login">log in</a> to this site
 it is as if you have joined a free, global
 open and online course.  You have a grade book, autograded assignments, a discussion forum, and can earn
 badges for your efforts.</li>

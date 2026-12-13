@@ -27,8 +27,10 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine on
+    # config.php stubs / secrets; FileRouter also maps /config and /config-dist
+    RewriteRule ^config(-dist)?(\.php)?(/.*)?$ - [R=404,L,NS]
     # Include-only fragments (need Tsugi $OUTPUT / $CFG; not standalone pages)
-    RewriteRule ^(nav|top|footer|header)\.php$ - [R=404,L,NS]
+    RewriteRule ^(nav|top|footer|header|buildmenu|tsugi_settings)\.php$ - [R=404,L,NS]
     RewriteRule ^ - [E=protossl]
     RewriteCond %{HTTPS} on
     RewriteRule ^ - [E=protossl:s]
@@ -37,11 +39,11 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} !=/favicon.ico
-    RewriteRule ^ koseu.php [L]
+    RewriteRule ^ tsugi.php [L]
     RedirectMatch 404 /\.git
 </IfModule>
 
 <IfModule !mod_rewrite.c>
-    FallbackResource koseu.php
+    FallbackResource tsugi.php
 </IfModule>
 
