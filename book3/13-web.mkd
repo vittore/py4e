@@ -2,9 +2,17 @@
 Usare i servizi web
 ==================
 
-Quando è diventato facile recuperare e analizzare documenti via HTTP con dei programmi, non ci è voluto molto per sviluppare un approccio in cui abbiamo cominciato a produrre documenti pensati apposta per essere usati da altri programmi (cioè non HTML da visualizzare in un browser).
+Quando è diventato facile recuperare e analizzare documenti via HTTP con dei programmi, gli sviluppatori hanno cominciato a produrre documenti pensati apposta per essere usati da altri programmi: in altre parole, non HTML da visualizzare in un browser, ma dati standardizzati, forniti tramite servizi aperti al pubblico chiamati API.
 
-Per scambiare dati sul web usiamo due formati comuni. L'eXtensible Markup Language (XML) è in uso da moltissimo tempo ed è il più adatto per scambiare dati in forma di documento. Quando i programmi vogliono solo scambiarsi dizionari, liste o altre informazioni interne, usano la JavaScript Object Notation (JSON) (vedi [www.json.org](http://www.json.org)). Vedremo entrambi i formati.
+Per rendere efficace questo scambio di dati, però, dovevamo metterci d'accordo su come rappresentare i dati strutturati che un programma trasmette e un altro usa. I linguaggi di programmazione rappresentano i dati nei modi più diversi: ci servivano dei formati intermedi standardizzati.
+
+Per scambiare dati sul web si usano due formati comuni: l'eXtensible Markup Language (XML) e la JavaScript Object Notation (JSON). Di solito li chiamiamo *formati di trasmissione* (wire formats), perché è in questi formati che prepariamo i dati strutturati interni di un programma per inviarli "via cavo" (over the wire). Nell'inglese delle reti, "the wire" (traducibile con "il cavo") è un modo breve per indicare una connessione di rete, in origine un cavo vero e proprio, lungo la quale si inviano i dati.
+
+Quando prendiamo dei dati strutturati nella loro rappresentazione interna, propria di un linguaggio, come una lista o un dizionario Python, e li prepariamo per l'invio via cavo mettendoli in formato JSON o XML, chiamiamo questa operazione *serializzazione*. Quando riceviamo dati da fonti esterne come il web e li convertiamo da XML o JSON in strutture dati Python, parliamo di *deserializzazione*.
+
+Le regole di basso livello che stabiliscono come i dati vengono inviati in rete (ad esempio con HTTP o TCP) si chiamano spesso *protocolli di trasmissione* (wire protocols). Formati come XML e JSON si usano sopra questi protocolli, per dare una struttura ai dati che vengono scambiati.
+
+XML è in uso da moltissimo tempo ed è il più adatto per scambiare dati in forma di documento. Quando i programmi vogliono solo scambiarsi dizionari, liste o altre informazioni interne, usano la JavaScript Object Notation (JSON) (vedi [www.json.org](http://www.json.org)). Vedremo entrambi i formati.
 
 eXtensible Markup Language - XML
 --------------------------------
@@ -126,7 +134,7 @@ JavaScript Object Notation - JSON
 \index{JSON}
 \index{JavaScript Object Notation}
 
-Il formato JSON si è ispirato a quello degli oggetti e degli array del linguaggio JavaScript. Ma poiché Python è stato inventato prima di JavaScript, la sintassi di Python per dizionari e liste ha influenzato quella di JSON. Per questo il formato di JSON è quasi identico a una combinazione di liste e dizionari Python.
+JSON si è ispirato al formato degli oggetti e degli array del linguaggio JavaScript, ma Python è nato prima di JavaScript e aveva strutture simili. Per questo il formato di JSON somiglia molto anche ai dizionari e alle liste di Python.
 
 Ecco una codifica JSON più o meno equivalente al semplice XML visto sopra:
 
@@ -158,7 +166,9 @@ Nel programma seguente usiamo la libreria built-in `json` per analizzare il JSON
 
 \VerbatimInput{../code3/json2.py}
 
-Se confronti il codice che estrae i dati dal JSON e dall'XML analizzati, vedrai che ciò che otteniamo da `json.loads()` è una lista Python, che scorriamo con un ciclo `for` e i cui elementi sono dizionari Python. Una volta analizzato il JSON, possiamo usare l'operatore di indicizzazione di Python per estrarre i vari dati di ogni utente. Non abbiamo bisogno di usare la libreria `json` per frugare nel JSON analizzato, perché i dati restituiti sono semplicemente strutture native di Python.
+Se confronti il codice che estrae i dati dal JSON e dall'XML analizzati, vedrai che ciò che otteniamo da `json.loads()` è una lista Python, che scorriamo con un ciclo `for` e i cui elementi sono dizionari Python. Nota che nel JSON originale la lista è racchiusa tra parentesi quadre `[]`, proprio come lo sarebbe in Python. Allo stesso modo, ogni dizionario della lista è racchiuso tra le solite parentesi graffe `{}`.
+
+Una volta analizzato il JSON, possiamo usare l'operatore di indicizzazione di Python per estrarre i vari dati di ogni utente. Non abbiamo bisogno di usare la libreria `json` per frugare nel JSON analizzato, perché i dati restituiti sono semplicemente strutture native di Python.
 
 L'output di questo programma è identico a quello della versione XML vista sopra.
 
@@ -180,12 +190,33 @@ Attributo 4
 
 In generale, per i servizi web il settore tende ad abbandonare XML in favore di JSON. Poiché JSON è più semplice e corrisponde in modo più diretto alle strutture dati native che abbiamo già nei linguaggi di programmazione, con JSON il codice che analizza ed estrae i dati è di solito più semplice e più diretto. Ma XML è più autodescrittivo di JSON, e per questo ci sono alcune applicazioni in cui XML conserva un vantaggio. Ad esempio, la maggior parte dei programmi di videoscrittura memorizza internamente i documenti in XML invece che in JSON.
 
+Schemi dei formati di trasmissione
+-------------------
+
+I formati di trasmissione standard, come XML e JSON, definiscono come vanno rappresentati i dati strutturati quando un programma li invia a un altro. XML esprime la gerarchia con tag ed elementi annidati, mentre JSON descrive oggetti e liste con parentesi graffe, parentesi quadre e coppie chiave-valore.
+
+Ma usare XML o JSON non sempre basta. Quando due determinati programmi devono scambiarsi dei dati, spesso hanno bisogno di sapere con più precisione cosa aspettarsi: quali campi sono obbligatori, quali tipi di valori sono ammessi e che forma devono avere le strutture annidate. In questi casi definiamo uno *schema*: un modello o un contratto che descrive la forma attesa dei dati.
+
+Pensa a una tesina: l'insegnante potrebbe richiedere un titolo, un corpo del testo e una bibliografia perché il lavoro sia considerato completo. Se dimentichi la bibliografia, la tesina potrebbe anche essere scritta nella lingua giusta, ma non rispetterebbe i requisiti indicati, cioè lo "schema" stabilito dall'insegnante.
+
+Esistono linguaggi di schema formali, che definiscono e validano la struttura dei dati in un formato di trasmissione, sia per XML sia per JSON.
+
+XML Schema Definition (XSD) ci permette di definire quali elementi devono comparire (e quante volte), quali attributi sono ammessi e quali tipi di dati devono contenere, e le relazioni di annidamento tra gli elementi. Diventa così possibile controllare automaticamente, con un validatore XSD, se un documento XML è valido rispetto a una struttura attesa, quando inviamo o riceviamo dati XML serializzati.
+
+JSON Schema svolge un ruolo simile per i dati JSON. Ci permette di definire i campi obbligatori e quelli opzionali, i tipi di dati attesi (ad esempio stringa, numero, array) e vincoli come i valori minimi, la forma delle stringhe o gli elenchi di valori ammessi (enum).
+
+Gli schemi rendono la validazione dei dati automatica e vincolante. Ci permettono di validare con del codice i dati serializzati *prima* di farli entrare nel programma e di provare ad analizzarli per ricavarne strutture dati native di Python.
+
 Interfacce di programmazione delle applicazioni
 ----------------------------------
 
-Ora possiamo scambiare dati tra applicazioni con l'Hypertext Transfer Protocol (HTTP) e abbiamo un modo per rappresentare i dati complessi che queste applicazioni si scambiano, con l'eXtensible Markup Language (XML) o la JavaScript Object Notation (JSON).
+Ora abbiamo il "cavo" per scambiare dati tra applicazioni con l'Hypertext Transfer Protocol (HTTP), abbiamo formati standardizzati come l'eXtensible Markup Language (XML) e la JavaScript Object Notation (JSON) per rappresentare i dati strutturati e abbiamo gli schemi per definire la struttura attesa di quei dati in casi d'uso specifici.
 
-Il passo successivo è cominciare a definire e documentare, con queste tecniche, dei "contratti" tra applicazioni. Questi contratti tra un'applicazione e l'altra si chiamano in generale *interfacce di programmazione delle applicazioni* (API, Application Program Interfaces). Quando usiamo un'API, di solito un programma mette a disposizione di altre applicazioni un insieme di *servizi* e pubblica le API (cioè le "regole") da seguire per accedere ai servizi forniti dal programma.
+L'ultimo pezzo che ci serve per una collaborazione affidabile tra programmi è un modo per descrivere quali servizi sono disponibili, quali richieste si possono fare e che tipo di risposte possiamo aspettarci.
+
+Un'*interfaccia di programmazione delle applicazioni* (API, Application Programming Interface) definisce un contratto di livello superiore tra programmi. Non descrive solo la struttura dei dati, ma anche le *operazioni* disponibili su quei dati: gli endpoint del servizio (cioè gli indirizzi a cui inviare le richieste), i parametri obbligatori e il tipo di risposte che verranno restituite.
+
+Quando usiamo un'API, di solito un programma mette a disposizione di altre applicazioni un insieme di *servizi* e pubblica l'API (cioè le "regole") da seguire per accedere a quei servizi.
 
 Quando cominciamo a costruire programmi le cui funzionalità comprendono l'accesso a servizi forniti da altri programmi, chiamiamo questo approccio *architettura orientata ai servizi* (SOA, Service-Oriented Architecture). In un approccio SOA l'applicazione nel suo complesso usa i servizi di altre applicazioni. In un approccio non SOA l'applicazione è unica e autonoma e contiene tutto il codice necessario per implementarla.
 
@@ -197,17 +228,23 @@ Un'architettura orientata ai servizi ha molti vantaggi, tra cui: (1) manteniamo 
 
 Quando un'applicazione mette a disposizione sul web un insieme di servizi della sua API, li chiamiamo *servizi web*.
 
+Finora ci siamo concentrati sulla struttura dei dati scambiati tramite i servizi web (XML e JSON), ma esistono anche stili architetturali diversi per progettare i servizi stessi. Due degli stili principali sono SOAP e REST.
+
+SOAP (Simple Object Access Protocol) è un protocollo più vecchio, che fa largo uso di XML, con una formattazione rigida e *buste* (envelopes) per i messaggi. REST (Representational State Transfer), oggi più diffuso, usa URL semplici e metodi HTTP come `GET` e `POST`, e di solito restituisce JSON.
+
+Oggi REST è l'approccio dominante per le API moderne, ma alcuni sistemi aziendali o di vecchia generazione usano ancora SOAP.
+
 Sicurezza e uso delle API
 ----------------------
 
 \index{OAuth}
 \index{API!chiave}
 
-Capita spesso che ti serva una chiave API per usare l'API di un fornitore. L'idea generale è che il fornitore voglia sapere chi usa i suoi servizi e quanto li usa ogni utente. Magari offre i suoi servizi con piani gratuiti e piani a pagamento, o applica una politica che limita il numero di richieste che una sola persona può fare in un certo periodo di tempo.
+Capita spesso che ti serva una chiave API per usare l'API di un fornitore. L'idea generale è che il fornitore voglia sapere chi usa i suoi servizi e quanto li usa ogni utente. Magari offre i suoi servizi con piani gratuiti e piani a pagamento, o applica una politica che limita il numero di richieste che una sola persona può fare in un certo periodo di tempo. Ad esempio, se superi il *limite di utilizzo* (rate limit) dell'API di geocodifica (geocoding) di Google, ricevi un messaggio di errore; se lo superi più volte, l'accesso all'API può essere bloccato temporaneamente.
 
 A volte, dopo aver ottenuto la chiave API, ti basta includerla tra i dati `POST`, o magari come parametro dell'URL, quando chiami l'API.
 
-Altre volte il fornitore vuole più garanzie sulla provenienza delle richieste: per questo si aspetta che tu invii messaggi firmati crittograficamente con chiavi e segreti condivisi. Una tecnologia molto diffusa per firmare le richieste su Internet si chiama *OAuth*. Puoi saperne di più sul protocollo OAuth all'indirizzo [oauth.net](https://oauth.net).
+Altre volte il fornitore vuole più garanzie sulla provenienza delle richieste: per questo si aspetta che tu invii messaggi firmati crittograficamente con chiavi e segreti condivisi. Una tecnologia molto diffusa per firmare le richieste su Internet si chiama *OAuth*. Ad esempio, è quella che usa X, l'ex Twitter. Puoi saperne di più sul protocollo OAuth all'indirizzo [oauth.net](https://oauth.net).
 
 Per fortuna esistono diverse librerie OAuth comode e gratuite, così puoi evitare di scrivere da zero un'implementazione di OAuth partendo dalla specifica. Queste librerie sono di complessità diversa e offrono funzionalità più o meno ricche. Il sito web di OAuth contiene informazioni su varie librerie OAuth.
 
@@ -215,20 +252,36 @@ Glossario
 --------
 
 **API**
-: Application Program Interface (interfaccia di programmazione delle applicazioni) - Un contratto tra applicazioni che definisce gli schemi di interazione tra due componenti applicativi.
+: Application Programming Interface (interfaccia di programmazione delle applicazioni) - Un contratto ben definito che descrive i servizi che un programma offre a un altro, comprese le richieste che si possono fare e i dati che verranno restituiti.
 \index{API}
+
+**Deserializzazione**
+: L'operazione inversa della serializzazione: i dati ricevuti in un formato di trasmissione, come XML o JSON, vengono riconvertiti in strutture dati interne di un programma.
+\index{deserializzazione}
 
 **`ElementTree`**
 : Una libreria built-in di Python usata per analizzare dati XML.
 \index{ElementTree}
+
+**Formato di trasmissione**
+: Un formato standardizzato (come XML o JSON) usato per rappresentare i dati strutturati quando vengono trasmessi tra programmi attraverso una rete.
+\index{formato di trasmissione}
 
 **JSON**
 : JavaScript Object Notation - Un formato, basato sulla sintassi degli oggetti JavaScript, che permette il markup di dati strutturati.
 \index{JSON}
 \index{JavaScript Object Notation}
 
+**Schema di un formato di trasmissione**
+: Una specifica formale che definisce la struttura attesa, i tipi di dati e i campi obbligatori dei dati codificati in un formato di trasmissione come XML o JSON. Questi schemi si scrivono con linguaggi di schema come XSD (per XML) o JSON Schema (per JSON).
+\index{schema di un formato di trasmissione}
+
+**Serializzazione**
+: Il processo che converte i dati strutturati dal formato interno di un programma (ad esempio liste o dizionari Python) in un formato di trasmissione standardizzato come XML o JSON, per poterli trasmettere attraverso una rete.
+\index{serializzazione}
+
 **SOA**
-: Service-Oriented Architecture (architettura orientata ai servizi) - Un'architettura in cui un'applicazione è formata da componenti collegati attraverso una rete.
+: Service-Oriented Architecture (architettura orientata ai servizi) - Un approccio di progettazione in cui un'applicazione si costruisce combinando servizi forniti da altri programmi attraverso una rete, invece di avere tutte le funzionalità in un'unica base di codice autonoma.
 \index{SOA}
 \index{architettura orientata ai servizi}
 

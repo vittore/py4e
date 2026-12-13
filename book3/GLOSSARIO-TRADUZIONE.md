@@ -334,10 +334,16 @@ La colonna «Voce attuale» riporta la voce com'era prima della revisione. La co
 
 | Inglese | Voce attuale | Scelta | Nota |
 |---|---|---|---|
-| API | API | API | alla prima comparsa «*interfacce di programmazione delle applicazioni* (API, Application Program Interfaces)» |
+| API | API | API | alla prima comparsa «*interfacce di programmazione delle applicazioni* (API, Application Programming Interface)» |
+| deserialization | — | deserializzazione |  |
 | ElementTree | ElementTree | `ElementTree` | nome di un modulo: nel carattere da codice |
 | JSON | JSON | JSON | senza articolo quando indica il formato, con l'articolo quando indica un contenuto preciso («il JSON analizzato») |
+| serialization | — | serializzazione |  |
 | SOA | SOA | SOA | alla prima comparsa «*architettura orientata ai servizi* (SOA, Service-Oriented Architecture)» |
+| the wire, over the wire | — | «il cavo», «via cavo» | alla prima comparsa con l'inglese |
+| wire format | — | formato di trasmissione | alla prima comparsa «*formati di trasmissione* (wire formats)» |
+| wire format schema | — | schema di un formato di trasmissione |  |
+| wire protocol | — | protocollo di trasmissione | alla prima comparsa «*protocolli di trasmissione* (wire protocols)» |
 | XML | XML | XML | come JSON: senza articolo per il formato |
 
 ### Capitolo 14 (`14-objects.mkd`), rivisto
