@@ -123,7 +123,7 @@ Termini che ricorrono nel testo di più capitoli.
 | to crawl, to spider | scansionare | «scansione» per il nome; «spider» resta per il programma |
 | word cloud | nuvola di parole | con l'inglese tra parentesi alla prima comparsa |
 | map pin | segnaposto |  |
-| rate limit | limite di frequenza delle richieste | con l'inglese tra parentesi alla prima comparsa |
+| rate limit | limite di utilizzo | con l'inglese tra parentesi alla prima comparsa |
 | hard-coded | scritto direttamente nel codice |  |
 | cache, repository, dump, mailing list | cache, repository, dump, mailing list | restano in inglese |
 | ranking | classificazione | «PageRank» è il nome dell'algoritmo e resta com'è |

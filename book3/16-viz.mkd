@@ -23,7 +23,7 @@ Per cominciare, scarica l'applicazione da:
 
 [www.py4e.com/code3/opengeo.zip](http://www.py4e.com/code3/opengeo.zip)
 
-Il primo problema da risolvere è che queste API di geocodifica hanno un *limite di frequenza delle richieste* (rate limit), fissato a un certo numero di richieste in un dato periodo di tempo. Se hai molti dati, potresti dover fermare e riavviare più volte la ricerca. Per questo dividiamo il problema in due fasi.
+Il primo problema da risolvere è che queste API di geocodifica hanno un *limite di utilizzo* (rate limit), fissato a un certo numero di richieste in un dato periodo di tempo. Se hai molti dati, potresti dover fermare e riavviare più volte la ricerca. Per questo dividiamo il problema in due fasi.
 
 \index{cache}
 
