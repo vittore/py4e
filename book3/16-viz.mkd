@@ -40,6 +40,8 @@ Già nel database AGH University of Science and Technology
 
 Già nel database Academy of Fine Arts Warsaw Poland
 
+Già nel database Ahmet Yesevi University
+
 Già nel database American University in Cairo
 
 Già nel database Arizona State University
@@ -60,7 +62,7 @@ Recuperati 866 caratteri {"type":"FeatureColl
 ...
 ~~~~
 
-Le prime cinque località sono già nel database, quindi vengono saltate. Il programma scorre i dati fino al punto in cui trova località nuove e comincia a recuperarle.
+Le prime sei località sono già nel database, quindi vengono saltate. Il programma scorre i dati fino al punto in cui trova località nuove e comincia a recuperarle.
 
 Il programma `geoload.py` si può fermare in qualsiasi momento, e c'è un contatore che puoi usare per limitare il numero di chiamate all'API di geocodifica a ogni esecuzione. Dato che `where.data` contiene solo qualche centinaio di elementi, non dovresti raggiungere il limite delle richieste; ma se avessi più dati, potrebbero servire diverse esecuzioni perché il database contenga tutti i dati geocodificati dell'input.
 
@@ -164,7 +166,7 @@ Puoi fare di nuovo il dump del database per vedere che il PageRank è stato aggi
 
 Puoi eseguire `sprank.py` tutte le volte che vuoi: a ogni esecuzione si limiterà ad affinare il PageRank. Puoi anche eseguire `sprank.py` qualche volta, poi scansionare qualche altra pagina con `spider.py` e infine eseguire `sprank.py` per far convergere di nuovo i valori del PageRank. Di solito un motore di ricerca esegue di continuo entrambi i programmi, quello di scansione e quello di classificazione.
 
-Se vuoi ricominciare da capo il calcolo del PageRank senza scansionare di nuovo le pagine web, puoi usare `spreset.py` e poi riavviare `sprank.py`.
+Se vuoi ricominciare da capo il calcolo del PageRank senza scansionare di nuovo le pagine web, puoi usare `spreset.py` e poi riavviare `sprank.py`. Ecco un'esecuzione dopo aver scansionato altre pagine:
 
 ~~~~
 Quante iterazioni:50
@@ -305,14 +307,14 @@ La prima analisi dei dati, la più semplice, consiste nello stabilire "chi ha in
 Quanti ne vuoi? 5
 Messaggi caricati= 51330 oggetti= 25033 mittenti= 1584
 
-I primi 5 partecipanti alla lista email
+I primi 5 partecipanti alla mailing list
 steve.swinsburg@gmail.com 2657
 azeckoski@unicon.net 1742
 ieb@tfd.co.uk 1591
 csev@umich.edu 1304
 david.horwitz@uct.ac.za 1184
 
-Le prime 5 organizzazioni della lista email
+Le prime 5 organizzazioni della mailing list
 gmail.com 7339
 umich.edu 6243
 uct.ac.za 2451

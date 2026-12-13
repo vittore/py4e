@@ -45,7 +45,7 @@ Revisione e aggiornamento all'edizione inglese attuale: Alessandro Rossetti
 
 Controllo tecnico del codice: Vittore Zen
 
-Sezioni «Scrivere Python nel modo giusto»: Vittore Zen
+Sezioni "Scrivere Python nel modo giusto": Vittore Zen
 
 Nella revisione, nell'aggiornamento e nei controlli dell'edizione 2027 sono stati usati strumenti di intelligenza artificiale, sotto la guida delle persone indicate qui sopra, che hanno controllato e approvato ogni modifica.
 

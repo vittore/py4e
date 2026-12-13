@@ -72,7 +72,7 @@ Note sulla traduzione
 
 Questa edizione italiana è aggiornata a Python 3.15 ed è allineata all'edizione inglese del 13 dicembre 2026. *Python for Everybody* è un corso in continua evoluzione: il libro, i programmi e il sito www.py4e.com vengono aggiornati spesso. Con il tempo potresti quindi trovare qualche differenza tra questo libro e i materiali in inglese.
 
-**Il codice.** I programmi sono quelli dell'edizione inglese, con gli stessi nomi di variabili e funzioni. Per chi legge in italiano abbiamo tradotto i messaggi che compaiono sullo schermo e i commenti, e abbiamo adattato alcuni dati degli esempi.
+**Il codice.** I programmi sono quelli dell'edizione inglese, con gli stessi nomi di variabili e funzioni. Per chi legge in italiano abbiamo tradotto i messaggi che compaiono sullo schermo e i commenti, e abbiamo adattato alcuni dati degli esempi. I programmi scaricati da www.py4e.com visualizzano i messaggi in inglese, pur mantenendo lo stesso funzionamento.
 
 **Le sezioni aggiunte.** Alla fine di ogni capitolo trovi tre sezioni preparate per questa edizione: "Facciamolo assieme", un esercizio guidato passo per passo; "Prova da solo", un esercizio con una possibile soluzione; "Scrivere Python nel modo giusto", un breve elenco di buone abitudini.
 

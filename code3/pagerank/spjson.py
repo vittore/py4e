@@ -23,7 +23,7 @@ for row in cur :
     if len(nodes) > howmany : break
 
 if maxrank == minrank or maxrank is None or minrank is None:
-    print("Errore: esegui prima sprank.py per calcolare il page rank")
+    print("Errore: esegui prima sprank.py per calcolare il PageRank")
     quit()
 
 fhand.write('spiderJson = {"nodes":[\n')

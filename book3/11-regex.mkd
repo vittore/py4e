@@ -451,7 +451,7 @@ mbox.txt ha 4218 righe che corrispondono a java$
 New Revision: 39772
 ~~~~
 
-**Estrai il numero da ciascuna riga usando un'espressione regolare e la funzione `findall()`. Calcola la media dei numeri e stampa la media come intero.**
+**Estrai il numero da ciascuna riga usando un'espressione regolare e la funzione `findall()`. Calcola la media dei numeri, poi stampa quanti numeri hai trovato e la media come intero.**
 
 ~~~~
 Inserisci il nome del file: mbox.txt

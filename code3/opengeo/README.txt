@@ -23,8 +23,8 @@ Nella prima fase prendiamo i dati di input dal file where.data, li
 leggiamo una riga alla volta, recuperiamo la risposta geocodificata del
 server Nominatim e la memorizziamo in un database (il file
 opengeo.sqlite). Prima di usare l'API di geocodifica controlliamo se
-abbiamo già i dati di quella riga, così se rilanciamo il programma non
-dobbiamo chiedere di nuovo all'API gli stessi dati.
+abbiamo già i dati di quella riga, così se eseguiamo di nuovo il programma
+non dobbiamo chiedere di nuovo all'API gli stessi dati.
 
 Puoi ricominciare da zero in qualsiasi momento cancellando il file
 opengeo.sqlite.
@@ -43,6 +43,8 @@ Già nel database AGH University of Science and Technology
 
 Già nel database Academy of Fine Arts Warsaw Poland
 
+Già nel database Ahmet Yesevi University
+
 Già nel database American University in Cairo
 
 Già nel database Arizona State University
@@ -60,7 +62,7 @@ Recuperati 866 caratteri {"type":"FeatureColl
 
 ...
 
-Le prime cinque località sono già nel database, quindi vengono saltate.
+Le prime sei località sono già nel database, quindi vengono saltate.
 Il programma scorre i dati fino a quando trova località non ancora
 salvate e comincia a chiederle all'API.
 
@@ -75,17 +77,14 @@ JavaScript eseguibile. Il file ZIP che hai scaricato contiene già un
 where.js generato, ma puoi generarlo di nuovo per provare il programma
 geodump.py.
 
-Il programma geodump.py si lancia così:
+Il programma geodump.py si esegue così:
 
 python3 geodump.py
 
-AGH University of Science and Technology, Czarnowiejska, Czarna Wieś, Krowodrza, Kraków,
-Lesser Poland Voivodeship, 31-126, Poland 50.065703299999996 19.918958667058632
-Academy of Fine Arts, Krakowskie Przedmieście, Northern Śródmieście,
-Śródmieście, Warsaw, Masovian Voivodeship, 00-046, Poland 52.2397515
-21.015564130658333
-...
-260 righe scritte in where.js
+AGH University of Science and Technology 50.0657583 19.9192221
+Academy of Fine Arts in Warsaw 52.2394966 21.0156931
+Ahmet Yesevi 40.8682556 29.3083772
+3 righe scritte in where.js
 Apri where.html in un browser per vedere i dati
 
 Il file where.html contiene HTML e JavaScript che visualizzano una mappa
@@ -94,12 +93,9 @@ recenti dal file where.js per sapere che cosa visualizzare. Ecco il
 formato del file where.js:
 
 myData = [
-[50.065703299999996,19.918958667058632, 'AGH University of Science and Technology, Czarnowiejs
-ka, Czarna Wieś, Krowodrza, Kraków, Lesser Poland Voivodeship, 31-126, Poland '],
-[52.2397515,21.015564130658333, 'Academy of Fine Arts, Krakowskie Przedmieście
-e, Śródmieście Północne, Śródmieście, Warsaw, Masovian Voivodeship, 00-046,
-Poland'],
-   ...
+[50.0657583,19.9192221, 'AGH University of Science and Technology'],
+[52.2394966,21.0156931, 'Academy of Fine Arts in Warsaw'],
+[40.8682556,29.3083772, 'Ahmet Yesevi']
 ];
 
 È una lista di liste scritta in JavaScript. La sintassi delle liste in

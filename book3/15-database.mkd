@@ -457,14 +457,14 @@ Un'applicazione di esempio chiamata `tracks.py` mostra come combinare queste ide
 L'applicazione legge e analizza un file di valori separati da virgole, `tracks.csv`, ricavato da un'esportazione della libreria di iTunes del Dr. Chuck.
 
 ~~~~
-Another One Bites The Dust,Queen,Greatest Hits,55,100,217103
-Asche Zu Asche,Rammstein,Herzeleid,79,100,231810
-Beauty School Dropout,Various,Grease,48,100,239960
-Black Dog,Led Zeppelin,IV,109,100,296620
+Another One Bites The Dust,Queen,Greatest Hits,55,100,217103,Rock
+Asche Zu Asche,Rammstein,Herzeleid,79,100,231810,Industrial
+Beauty School Dropout,Various,Grease,48,100,239960,Soundtrack
+Black Dog,Led Zeppelin,IV,109,100,296620,Rock
 ...
 ~~~~
 
-Le colonne di questo file sono: titolo, artista, album, numero di riproduzioni, valutazione (0-100) e durata in millisecondi.
+Le colonne di questo file sono: titolo, artista, album, numero di riproduzioni, valutazione (0-100), durata in millisecondi e genere, che questo programma non usa.
 
 Il modello dei dati è mostrato nella Figura \ref{figtaa} ed è descritto in SQL così:
 
@@ -671,7 +671,7 @@ Secondo la nostra convenzione sui nomi, `Member.user_id` e `Member.course_id` so
 \index{SQL!vincolo}
 Indichiamo che la *combinazione* di `course_id` e `user_id` è la `PRIMARY KEY` della tabella `Member`, e così creiamo anche un vincolo di unicità per la combinazione `course_id` / `user_id`.
 
-Ora supponiamo di dover inserire vari studenti negli elenchi degli iscritti di vari corsi. Immaginiamo che i dati ci arrivino in un file in formato JSON con record come questi:
+Ora supponiamo di dover inserire alcuni studenti negli elenchi degli iscritti di vari corsi. Immaginiamo che i dati ci arrivino in un file in formato JSON con record come questi:
 
 ~~~~
 [
@@ -731,7 +731,7 @@ Come in un esempio precedente, per prima cosa ci assicuriamo di avere una voce n
 Nella tabella `Member` ci limitiamo a inserire i due interi in una riga nuova o in una già esistente, a seconda del vincolo, così non ci ritroviamo con voci duplicate nella tabella `Member` per una data combinazione `user_id` / `course_id`.
 
 \index{SQL!JOIN}
-Per ricostruire i dati delle tre tabelle, usiamo ancora una volta `JOIN` / `ON` per costruire una query `SELECT`:
+Per ricostruire i dati delle tre tabelle, usiamo ancora una volta `JOIN` / `ON` per costruire una query `SELECT`. Con il file più piccolo `roster_data_small.json`, il risultato è questo:
 
 ~~~~
 sqlite> SELECT * FROM Course

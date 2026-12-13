@@ -28,7 +28,7 @@ count = 0
 nofound = 0
 for line in fh:
     if count > 100 :
-        print('Recuperate 100 località, rilancia per recuperarne altre')
+        print('Recuperate 100 località, esegui di nuovo per recuperarne altre')
         break
 
     address = line.strip()

@@ -294,7 +294,7 @@ I dizionari hanno un metodo chiamato `items` che restituisce le coppie chiave-va
 [('b', 1), ('a', 10), ('c', 22)]
 ~~~~
 
-Gli elementi sono nell'ordine di inserimento, che qui non è alfabetico.
+Come dovresti aspettarti da un dizionario, gli elementi sono nell'ordine di inserimento, che qui non è alfabetico.
 
 Però, dato che la lista di tuple è una lista e le tuple sono confrontabili, ora possiamo ordinarla. Convertire un dizionario in una lista di tuple è un modo per ottenere in output il contenuto di un dizionario ordinato per chiave:
 

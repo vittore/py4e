@@ -36,7 +36,7 @@ for (message_id, message) in list(messages.items()):
     sendorgs[dns] = sendorgs.get(dns,0) + 1
 
 print('')
-print('I primi',howmany,'partecipanti alla lista email')
+print('I primi',howmany,'partecipanti alla mailing list')
 
 x = sorted(sendcounts, key=sendcounts.get, reverse=True)
 for k in x[:howmany]:
@@ -44,7 +44,7 @@ for k in x[:howmany]:
     if sendcounts[k] < 10 : break
 
 print('')
-print('Le prime',howmany,'organizzazioni della lista email')
+print('Le prime',howmany,'organizzazioni della mailing list')
 
 x = sorted(sendorgs, key=sendorgs.get, reverse=True)
 for k in x[:howmany]:
