@@ -474,3 +474,15 @@ Fido abbaia: Bau!
 ~~~~
 
 La classe `Dog` non ha un suo costruttore: eredita quello di `Animal`, che imposta `self.name`. Il metodo `sound()`, invece, è definito in tutte e due le classi, e per l'istanza `dog` Python usa quello della classe figlia. L'ultima riga dice che `dog` è un'istanza della classe `Dog`.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: classe con l'iniziale maiuscola, metodo con l'iniziale minuscola.
+- **Fai**: imposta nel costruttore `__init__` i valori iniziali degli attributi.
+- **Non fare**: dimenticare `self` come primo parametro di un metodo.
+- **Non fare**: leggere gli attributi da fuori se un metodo lo farebbe in modo più chiaro.
+
+| Non fare | Fai |
+|---|---|
+| `class dog:` | `class Dog:` |

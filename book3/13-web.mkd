@@ -333,3 +333,15 @@ Anno medio di pubblicazione: 1960
 ~~~~
 
 `json.loads()` restituisce una lista di dizionari, quindi ogni `book` è un dizionario e `book['anno']` è già un intero: puoi sommarlo senza convertirlo. Prima dell'arrotondamento la media è circa `1959.67`; `round` la arrotonda all'intero più vicino, `1960`.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: controlla la struttura dei dati prima di scrivere il codice che li legge.
+- **Fai**: usa i metodi di `ElementTree` (`find`, `findall`, `get`) per l'XML e `json.loads()` per il JSON.
+- **Non fare**: cercare i dati nell'XML o nel JSON con i metodi delle stringhe.
+- **Non fare**: dare per scontato che un elemento o una chiave ci sia sempre.
+
+| Non fare | Fai |
+|---|---|
+| `data.find('<name>')` | `tree.find('name').text` |

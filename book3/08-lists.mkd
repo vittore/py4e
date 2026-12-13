@@ -1022,3 +1022,15 @@ Media della settimana: 23.142857142857142
 ~~~~
 
 La media ha il punto decimale e molte cifre perché l'operatore `/` dà sempre un numero in virgola mobile, e 162 diviso 7 non dà un numero intero.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa i metodi delle liste (`append`, `sort`) invece di ricostruirle a mano.
+- **Fai**: scorri la lista con `for cheese in cheeses`, senza indice se non serve.
+- **Non fare**: aggiungere elementi a una lista, o toglierli, mentre la scorri con `for`.
+- **Non fare**: `b = a` pensando che copi la lista: usa `b = a[:]`.
+
+| Non fare | Fai |
+|---|---|
+| `b = a` (pensando sia una copia) | `b = a[:]` |

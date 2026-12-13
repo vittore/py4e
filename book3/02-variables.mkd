@@ -772,3 +772,15 @@ Resto: 1
 ~~~~
 
 Il quoziente ha il punto decimale anche se `10` e `3` sono interi: in Python 3 l'operatore `/` dà sempre un numero in virgola mobile (per il quoziente intero senza parte decimale si usa `//`).
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa nomi che dicono cosa contiene la variabile.
+- **Fai**: scrivi i nomi in minuscolo, con l'underscore se sono più parole.
+- **Non fare**: nomi di una sola lettera quando il valore ha un significato preciso.
+- **Non fare**: riusare lo stesso nome per cose diverse nel programma.
+
+| Non fare | Fai |
+|---|---|
+| `n = 'Marco'` | `name = 'Marco'` |

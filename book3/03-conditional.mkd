@@ -668,3 +668,15 @@ $ python pari_dispari.py
 Inserisci un numero intero: -4
 -4 è negativo e pari
 ~~~~
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: con `elif` metti prima i casi più specifici: Python esegue solo il primo ramo vero.
+- **Fai**: usa `elif` quando le condizioni si escludono a vicenda.
+- **Non fare**: `if` annidati quando basta un `and`.
+- **Non fare**: confrontare un'espressione booleana con `True`.
+
+| Non fare | Fai |
+|---|---|
+| `if (x > 0) == True:` | `if x > 0:` |

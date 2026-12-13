@@ -798,3 +798,15 @@ False
 ~~~~
 
 Se usi `math.pi` al posto di `3.14159`, le aree hanno più cifre decimali.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: una funzione fa una cosa sola, e il nome lo dice.
+- **Fai**: usa `return` se il risultato serve altrove nel programma.
+- **Non fare**: usare dentro la funzione variabili definite fuori, invece di passarle come argomenti.
+- **Non fare**: troppi parametri: se sono tanti, forse la funzione fa più di una cosa.
+
+| Non fare | Fai |
+|---|---|
+| `def compute(x):` | `def double(x):` |

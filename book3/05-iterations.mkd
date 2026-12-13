@@ -479,3 +479,15 @@ Quanti hanno più di 10 anni: 2
 Somma delle età: 53
 Età più alta: 15
 ~~~~
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa `for` quando sai su cosa stai iterando, `while` quando no.
+- **Fai**: inizializza contatori e somme prima del ciclo.
+- **Non fare**: un `while` senza una via d'uscita chiara.
+- **Non fare**: dimenticare di aggiornare la variabile di iterazione nel `while`.
+
+| Non fare | Fai |
+|---|---|
+| `while True:` senza `break` | `while True:` con un `break` |

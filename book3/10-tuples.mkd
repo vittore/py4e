@@ -648,3 +648,15 @@ Primo classificato: Marco
 ~~~~
 
 Dopo l'ordinamento ogni tupla è `(score, name)`, quindi il nome del primo classificato è `ranking[0][1]`: il secondo elemento della prima tupla.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa le tuple per valori che non devono cambiare.
+- **Fai**: usa `a, b = b, a` per scambiare due valori.
+- **Non fare**: una tupla per un contenuto che in realtà deve cambiare.
+- **Non fare**: tuple con troppi elementi: è difficile ricordare cosa c'è in ogni posizione.
+
+| Non fare | Fai |
+|---|---|
+| `tmp = a`, `a = b`, `b = tmp` | `a, b = b, a` |

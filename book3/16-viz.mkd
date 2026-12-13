@@ -452,3 +452,15 @@ Valori distinti calcolati: 3
 ~~~~
 
 La chiamata `time.sleep(0.2)` ferma il programma per due decimi di secondo e simula un calcolo lento, come una richiesta a un'API. Quando esegui il programma, le righe con "calcolato ora" compaiono con un piccolo ritardo, quelle con "trovato in cache" subito: la cache fa risparmiare tempo quando lo stesso valore serve più volte.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: controlla i dati prima di visualizzarli: una mappa con dati sbagliati sembra comunque giusta.
+- **Fai**: memorizza nel database i dati già scaricati, così puoi fermare e riavviare il programma.
+- **Non fare**: chiedere a un servizio gli stessi dati due volte.
+- **Non fare**: lasciare nel programma finale codice di prova non più usato.
+
+| Non fare | Fai |
+|---|---|
+| un solo programma che fa tutto | `geoload.py` e `geodump.py` |

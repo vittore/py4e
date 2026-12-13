@@ -576,3 +576,15 @@ $ python conta_righe.py
 Nome del file da leggere: manca.txt
 Il file manca.txt non esiste.
 ~~~~
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: metti `open` in un `try`/`except` se il file può non esserci.
+- **Fai**: chiudi con `close()` i file che hai aperto in scrittura.
+- **Non fare**: scrivere il nome del file nel codice, se il programma deve leggere file diversi.
+- **Non fare**: dare per scontato che il file abbia sempre il formato previsto.
+
+| Non fare | Fai |
+|---|---|
+| `open(fname)` senza `try` | `open(fname)` dentro un `try` |

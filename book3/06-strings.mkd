@@ -699,3 +699,15 @@ python non è palindroma
 ~~~~
 
 L'indice `len(word) - 1 - i` conta dalla fine della parola: quando `i` vale 0 indica l'ultimo carattere, quando vale 1 il penultimo. Il programma stampa la parola in minuscolo perché, dopo `word = word.lower()`, la variabile `word` contiene la versione in minuscolo.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa i metodi delle stringhe (`strip`, `lower`, `find`).
+- **Fai**: usa le f-string per i messaggi con variabili dentro.
+- **Non fare**: unire con `+` molti pezzi di stringa quando basta una f-string.
+- **Non fare**: confrontare due stringhe senza pensare a maiuscole e minuscole.
+
+| Non fare | Fai |
+|---|---|
+| `'Ciao ' + name + '!'` | `f'Ciao {name}!'` |

@@ -680,3 +680,17 @@ Titolo: Il visconte dimezzato
 Autore: Italo Calvino
 Perché mi è piaciuto: la storia è breve ma fa pensare
 ~~~~
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+Da qui in avanti, ogni capitolo si chiude con un breve elenco di buone abitudini per scrivere il codice. Non insegnano istruzioni nuove: mostrano come scrivere, con quello che hai già imparato, codice più chiaro e più facile da correggere. Le indicazioni uniscono la pratica comune in Python e la PEP 8, la guida di stile ufficiale del linguaggio, adattate al livello del capitolo: ogni punto usa solo concetti già spiegati fin qui.
+
+- **Fai**: leggi tutto il messaggio di errore: l'ultima riga dice che tipo di errore è.
+- **Fai**: prova il programma appena lo scrivi, non aspettare la fine.
+- **Non fare**: cambiare il programma a caso finché non funziona: prima leggi l'errore.
+- **Non fare**: ignorare un errore sperando che si risolva da solo.
+
+| Non fare | Fai |
+|---|---|
+| `print('Ciao)` | `print('Ciao')` |

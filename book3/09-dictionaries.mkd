@@ -598,3 +598,15 @@ Totale articoli trovati: 5 euro
 ~~~~
 
 Il formaggio non è nel dizionario: nel totale `get` gli dà il valore 0, così la somma comprende solo gli articoli trovati.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: usa `counts.get(word, 0)` per evitare un `KeyError`.
+- **Fai**: scegli un dizionario quando associ un'informazione a un nome.
+- **Non fare**: quattro righe con `if` ed `else` per contare, quando basta `get`.
+- **Non fare**: una lista usata come dizionario, se ti servono le chiavi.
+
+| Non fare | Fai |
+|---|---|
+| `if c not in d:` e altre tre righe | `d[c] = d.get(c, 0) + 1` |

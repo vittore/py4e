@@ -543,3 +543,15 @@ Relativi o interni: 7
 ~~~~
 
 `[^"]+` corrisponde a uno o più caratteri diversi dalla virgoletta doppia, cioè a tutto il valore del link. La seconda espressione regolare usa lo stesso `http[s]?` di `urlregex.py` e trova solo i link assoluti; i link relativi sono la differenza tra i due conteggi. Se la pagina cambia, cambiano anche i numeri.
+
+Scrivere Python nel modo giusto
+-------------------------------
+
+- **Fai**: chiudi il socket con `close()` quando hai finito.
+- **Fai**: ricorda che `recv()` restituisce byte, non testo: decodificali con `decode()`.
+- **Non fare**: dare per scontato che una richiesta di rete vada sempre a buon fine.
+- **Non fare**: leggere in una volta sola un file grande: recupera i dati a blocchi.
+
+| Non fare | Fai |
+|---|---|
+| `print(data)` | `print(data.decode())` |
