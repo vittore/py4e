@@ -15,7 +15,7 @@ Costruire una mappa OpenStreetMap con dati geocodificati
 \index{OpenStreetMap}
 \index{visualizzazione!mappa}
 
-In questo progetto usiamo l'API di *geocodifica* (geocoding) di OpenStreetMap per ripulire alcune località geografiche che gli utenti hanno inserito come nomi di università, e poi collochiamo i dati su una vera mappa OpenStreetMap.
+In questo progetto usiamo l'API di *geocodifica* (geocoding) di OpenStreetMap per ripulire alcune località geografiche che gli utenti hanno inserito come nomi di università e poi collochiamo i dati su una vera mappa OpenStreetMap.
 
 ![Una mappa OpenStreetMap](../images/openstreet-map)
 
@@ -200,7 +200,7 @@ Quanti nodi? 30
 Apri force.html in un browser per vedere la visualizzazione
 ~~~~
 
-Puoi vedere questi dati aprendo il file `force.html` nel browser web. La pagina mostra i nodi e i link disposti automaticamente. Puoi fare clic su qualsiasi nodo e trascinarlo, e puoi anche fare doppio clic su un nodo per sapere quale URL rappresenta.
+Puoi vedere questi dati aprendo il file `force.html` nel browser web. La pagina mostra i nodi e i link disposti automaticamente. Puoi fare clic su qualsiasi nodo e trascinarlo; puoi anche fare doppio clic su un nodo per sapere quale URL rappresenta.
 
 Se riesegui gli altri programmi, riesegui anche `spjson.py` e aggiorna la pagina nel browser per caricare i nuovi dati da `spider.js`.
 
@@ -209,7 +209,7 @@ Visualizzare i dati della posta
 
 A questo punto del libro hai acquisito una discreta familiarità con i file di dati `mbox-short.txt` e `mbox.txt`. Ora è il momento di portare a un livello superiore l'analisi dei dati delle email.
 
-Nel mondo reale a volte devi scaricare i dati della posta dai server. Potrebbe volerci parecchio tempo, e i dati potrebbero essere incoerenti e pieni di errori, e richiedere molto lavoro di pulizia o di correzione. In questa sezione lavoriamo con l'applicazione più complessa vista finora: scarichiamo quasi un gigabyte di dati e li visualizziamo.
+Nel mondo reale a volte devi scaricare i dati della posta dai server. Potrebbe volerci parecchio tempo, e i dati potrebbero essere incoerenti, contenere errori e richiedere molto lavoro di pulizia o di correzione. In questa sezione lavoriamo con l'applicazione più complessa vista finora: scarichiamo quasi un gigabyte di dati e li visualizziamo.
 
 ![Una nuvola di parole della mailing list degli sviluppatori di Sakai](height=3.5in@../images/wordcloud)
 

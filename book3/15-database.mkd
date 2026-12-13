@@ -161,7 +161,7 @@ Puoi aggiornare una o più colonne in una o più righe di una tabella con l'istr
 UPDATE Track SET plays = 16 WHERE title = 'My Way'
 ~~~~
 
-L'istruzione `UPDATE` specifica una tabella, poi, dopo la parola chiave `SET`, un elenco di campi e valori da modificare, e infine una clausola `WHERE` facoltativa che seleziona le righe da aggiornare. Una sola istruzione `UPDATE` modifica tutte le righe che soddisfano la clausola `WHERE`. Se la clausola `WHERE` non è specificata, l'`UPDATE` viene eseguito su tutte le righe della tabella.
+L'istruzione `UPDATE` specifica una tabella, poi, dopo la parola chiave `SET`, un elenco di campi e valori da modificare e infine una clausola `WHERE` facoltativa che seleziona le righe da aggiornare. Una sola istruzione `UPDATE` modifica tutte le righe che soddisfano la clausola `WHERE`. Se la clausola `WHERE` non è specificata, l'`UPDATE` viene eseguito su tutte le righe della tabella.
 
 Per rimuovere una riga ti serve una clausola `WHERE` in un'istruzione SQL `DELETE`. La clausola `WHERE` determina quali righe eliminare:
 
@@ -297,7 +297,7 @@ Diagrammi dei modelli dei dati
 
 \index{diagramma del modello dei dati}
 \index{diagramma entità-relazione}
-Il progetto di database con `Track` e `Artist` è semplice, con due sole tabelle e una sola relazione uno-a-molti, ma questi modelli dei dati possono complicarsi in fretta, e si capiscono meglio se ne facciamo una rappresentazione grafica.
+Il progetto di database con `Track` e `Artist` è semplice, con due sole tabelle e una sola relazione uno-a-molti, ma questi modelli dei dati possono complicarsi in fretta e si capiscono meglio se ne facciamo una rappresentazione grafica.
 
 ![Un modello dei dati uno-a-molti in forma estesa\label{figvrbo2m}](height=1.5in@../images/one-to-many-verbose)
 
@@ -394,7 +394,7 @@ Lo facciamo aggiungendo un "indice" a una colonna di testo che intendiamo usare 
 CREATE INDEX artist_name ON Artist(name);
 ~~~~
 
-Quando sa che su una colonna di una tabella serve un indice, il database memorizza informazioni aggiuntive che permettono di cercare più rapidamente una riga usando il campo indicizzato (in questo esempio `name`). Una volta chiesta la creazione dell'indice, nel codice SQL non serve niente di speciale per accedere alla tabella. Il database tiene aggiornato l'indice man mano che i dati vengono inseriti, eliminati e aggiornati, e lo usa automaticamente se migliora le prestazioni di una query.
+Quando sa che su una colonna di una tabella serve un indice, il database memorizza informazioni aggiuntive che permettono di cercare più rapidamente una riga usando il campo indicizzato (in questo esempio `name`). Una volta chiesta la creazione dell'indice, nel codice SQL non serve niente di speciale per accedere alla tabella. Il database tiene aggiornato l'indice man mano che i dati vengono inseriti, eliminati e aggiornati. Lo usa automaticamente se migliora le prestazioni di una query.
 
 Queste colonne di testo, usate per trovare le righe in base a qualche informazione del "mondo reale" come il nome di un artista, si chiamano *chiavi logiche*.
 
@@ -669,7 +669,7 @@ CREATE TABLE Member (
 Secondo la nostra convenzione sui nomi, `Member.user_id` e `Member.course_id` sono chiavi esterne che puntano alle righe corrispondenti delle tabelle `User` e `Course`. Ogni voce della tabella `Member` collega una riga della tabella `User` a una riga della tabella `Course` *passando per* la tabella `Member`.
 
 \index{SQL!vincolo}
-Indichiamo che la *combinazione* di `course_id` e `user_id` è la `PRIMARY KEY` della tabella `Member`, e così creiamo anche un vincolo di unicità per la combinazione `course_id` / `user_id`.
+Indichiamo che la *combinazione* di `course_id` e `user_id` è la `PRIMARY KEY` della tabella `Member` e così creiamo anche un vincolo di unicità per la combinazione `course_id` / `user_id`.
 
 Ora supponiamo di dover inserire alcuni studenti negli elenchi degli iscritti di vari corsi. Immaginiamo che i dati ci arrivino in un file in formato JSON con record come questi:
 
@@ -726,7 +726,7 @@ for entry in json_data:
     conn.commit()
 ~~~~
 
-Come in un esempio precedente, per prima cosa ci assicuriamo di avere una voce nella tabella `User` e di conoscerne la chiave primaria, e di avere una voce nella tabella `Course` e di conoscerne la chiave primaria. Usiamo lo schema `INSERT OR IGNORE` e `SELECT`, così il codice funziona sia che il record si trovi già nella tabella sia che non ci sia.
+Come in un esempio precedente, per prima cosa ci assicuriamo di avere una voce nella tabella `User` e di conoscerne la chiave primaria; poi facciamo lo stesso con la tabella `Course`. Usiamo lo schema `INSERT OR IGNORE` e `SELECT`, così il codice funziona sia che il record si trovi già nella tabella sia che non ci sia.
 
 Nella tabella `Member` ci limitiamo a inserire i due interi in una riga nuova o in una già esistente, a seconda del vincolo, così non ci ritroviamo con voci duplicate nella tabella `Member` per una data combinazione `user_id` / `course_id`.
 
@@ -921,7 +921,7 @@ Facciamolo assieme
 
 5.  Inserisci due righe con `INSERT`, usando i punti interrogativi al posto dei valori, e chiama `conn.commit()` per scrivere i dati nel file di database.
 
-6.  Recupera le righe con un `SELECT` e la clausola `ORDER BY year`, e stampale scorrendo il cursore con un ciclo `for`.
+6.  Recupera le righe con un `SELECT` e la clausola `ORDER BY year`, poi stampale scorrendo il cursore con un ciclo `for`.
 
 7.  Elimina tutte le righe con `DELETE FROM Book`, chiama di nuovo `conn.commit()` e chiudi la connessione con `conn.close()`.
 

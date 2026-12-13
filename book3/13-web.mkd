@@ -201,7 +201,7 @@ Pensa a una tesina: l'insegnante potrebbe richiedere un titolo, un corpo del tes
 
 Esistono linguaggi di schema formali, che definiscono e validano la struttura dei dati in un formato di trasmissione, sia per XML sia per JSON.
 
-XML Schema Definition (XSD) ci permette di definire quali elementi devono comparire (e quante volte), quali attributi sono ammessi e quali tipi di dati devono contenere, e le relazioni di annidamento tra gli elementi. Diventa così possibile controllare automaticamente, con un validatore XSD, se un documento XML è valido rispetto a una struttura attesa, quando inviamo o riceviamo dati XML serializzati.
+XML Schema Definition (XSD) ci permette di definire quali elementi devono comparire (e quante volte), quali attributi sono ammessi, quali tipi di dati devono contenere e quali sono le relazioni di annidamento tra gli elementi. Diventa così possibile controllare automaticamente, con un validatore XSD, se un documento XML è valido rispetto a una struttura attesa, quando inviamo o riceviamo dati XML serializzati.
 
 JSON Schema svolge un ruolo simile per i dati JSON. Ci permette di definire i campi obbligatori e quelli opzionali, i tipi di dati attesi (ad esempio stringa, numero, array) e vincoli come i valori minimi, la forma delle stringhe o gli elenchi di valori ammessi (enum).
 
@@ -230,7 +230,7 @@ Quando un'applicazione mette a disposizione sul web un insieme di servizi della 
 
 Finora ci siamo concentrati sulla struttura dei dati scambiati tramite i servizi web (XML e JSON), ma esistono anche stili architetturali diversi per progettare i servizi stessi. Due degli stili principali sono SOAP e REST.
 
-SOAP (Simple Object Access Protocol) è un protocollo più vecchio, che fa largo uso di XML, con una formattazione rigida e *buste* (envelopes) per i messaggi. REST (Representational State Transfer), oggi più diffuso, usa URL semplici e metodi HTTP come `GET` e `POST`, e di solito restituisce JSON.
+SOAP (Simple Object Access Protocol) è un protocollo più vecchio, che fa largo uso di XML, con una formattazione rigida e *buste* (envelopes) per i messaggi. REST (Representational State Transfer), oggi più diffuso, usa URL semplici e metodi HTTP come `GET` e `POST`. Di solito restituisce JSON.
 
 Oggi REST è l'approccio dominante per le API moderne, ma alcuni sistemi aziendali o di vecchia generazione usano ancora SOAP.
 
@@ -351,7 +351,7 @@ In `findall('contatto')` non devi scrivere `rubrica`, perché è l'elemento di p
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che analizzi con `json.loads()` una lista di libri in formato JSON. Ogni libro ha un `titolo` e un `anno` di pubblicazione. Stampa quanti sono i libri, poi il titolo e l'anno di ciascuno, e alla fine l'anno medio di pubblicazione, arrotondato a un intero con la funzione built-in `round` (ad esempio `round(2.7)` restituisce `3`).
+**Consegna:** Scrivi un programma che analizzi con `json.loads()` una lista di libri in formato JSON. Ogni libro ha un `titolo` e un `anno` di pubblicazione. Stampa quanti sono i libri, poi il titolo e l'anno di ciascuno, infine l'anno medio di pubblicazione, arrotondato a un intero con la funzione built-in `round` (ad esempio `round(2.7)` restituisce `3`).
 
 **Una possibile soluzione:**
 

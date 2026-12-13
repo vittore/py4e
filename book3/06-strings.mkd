@@ -531,7 +531,7 @@ if line.startswith('#'):
 \index{schema del guardiano}
 \index{schema!guardiano}
 
-Un altro modo è scrivere l'istruzione `if` in modo sicuro usando lo schema del *guardiano*, e assicurarsi che la seconda espressione logica sia valutata solo quando nella stringa c'è almeno un carattere:
+Un altro modo è scrivere l'istruzione `if` in modo sicuro usando lo schema del *guardiano* e assicurarsi che la seconda espressione logica sia valutata solo quando nella stringa c'è almeno un carattere:
 
 ~~~~ {.python}
 if len(line) > 0 and line[0] == '#':

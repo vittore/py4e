@@ -464,7 +464,7 @@ Inserisci il nome del file: mbox-short.txt
 {'Fri': 20, 'Thu': 6, 'Sat': 1}
 ~~~~
 
-**Esercizio 3:** Scrivi un programma che legga un log di posta, costruisca un istogramma usando un dizionario per contare quanti messaggi sono arrivati da ciascun indirizzo email, e stampi il dizionario.
+**Esercizio 3:** Scrivi un programma che legga un log di posta, costruisca un istogramma usando un dizionario per contare quanti messaggi sono arrivati da ciascun indirizzo email e stampi il dizionario.
 
 ~~~~
 Inserisci il nome del file: mbox-short.txt

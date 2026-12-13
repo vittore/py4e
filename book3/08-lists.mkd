@@ -387,7 +387,7 @@ Potremmo semplicemente ricordare ogni numero man mano che l'utente lo inserisce 
 
 \VerbatimInput{../code3/avelist.py}
 
-Creiamo una lista vuota prima che il ciclo inizi, e poi ogni volta che abbiamo un numero lo aggiungiamo in coda alla lista. Alla fine del programma calcoliamo semplicemente la somma dei numeri della lista e la dividiamo per il conteggio dei numeri della lista per ottenere la media.
+Creiamo una lista vuota prima che il ciclo inizi e poi, ogni volta che abbiamo un numero, lo aggiungiamo in coda alla lista. Alla fine del programma calcoliamo semplicemente la somma dei numeri della lista e la dividiamo per il conteggio dei numeri della lista per ottenere la media.
 
 Liste e stringhe
 -----------------

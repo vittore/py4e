@@ -271,7 +271,7 @@ def print_lyrics():
 ~~~~
 
 
-`def` è una parola chiave e indica che questa è una definizione di funzione. Il nome della funzione è `print_lyrics`. Per i nomi delle funzioni valgono le stesse regole dei nomi delle variabili: sono consentiti lettere, numeri e alcuni segni di punteggiatura, ma il primo carattere non può essere un numero. Non puoi usare una parola chiave come nome di una funzione, e dovresti evitare di dare lo stesso nome a una variabile e a una funzione.
+`def` è una parola chiave e indica che questa è una definizione di funzione. Il nome della funzione è `print_lyrics`. Per i nomi delle funzioni valgono le stesse regole dei nomi delle variabili: sono consentiti lettere, numeri e alcuni segni di punteggiatura, ma il primo carattere non può essere un numero. Non puoi usare una parola chiave come nome di una funzione e dovresti evitare di dare lo stesso nome a una variabile e a una funzione.
 
 \index{parola chiave def}
 \index{parola chiave!def}
@@ -577,7 +577,7 @@ Glossario
 \index{flusso di esecuzione}
 
 **Funzione**
-: Una sequenza di istruzioni con un nome, che svolge qualche operazione utile. Le funzioni possono accettare argomenti oppure no, e possono produrre un risultato oppure no.
+: Una sequenza di istruzioni con un nome, che svolge qualche operazione utile. Le funzioni possono accettare argomenti oppure no e possono produrre un risultato oppure no.
 \index{funzione}
 
 **Funzione produttiva**

@@ -64,7 +64,7 @@ Who is already sick and pale with grief
 
 L'output comincia con le intestazioni che il server web invia per descrivere il documento. Ad esempio, l'intestazione `Content-Type` indica che si tratta di un documento di solo testo (`text/plain`).
 
-Dopo averci inviato le intestazioni, il server aggiunge una riga vuota per indicarne la fine, e poi invia i dati veri e propri del file `romeo.txt`.
+Dopo averci inviato le intestazioni, il server aggiunge una riga vuota per indicarne la fine e poi invia i dati veri e propri del file `romeo.txt`.
 
 Questo esempio mostra come aprire una connessione di rete di basso livello con i socket. I socket si possono usare per comunicare con un server web, con un server di posta o con molti altri tipi di server. Basta trovare il documento che descrive il protocollo e scrivere il codice che invia e riceve i dati secondo quel protocollo.
 
@@ -259,7 +259,7 @@ Il punto interrogativo aggiunto a `.*?` indica che la corrispondenza va cercata 
 \index{avido}
 \index{non avido}
 
-Aggiungiamo all'espressione regolare delle parentesi tonde per indicare quale parte della stringa trovata vogliamo estrarre, e otteniamo il programma seguente:
+Aggiungiamo all'espressione regolare delle parentesi tonde per indicare quale parte della stringa trovata vogliamo estrarre e otteniamo il programma seguente:
 
 \index{regex!parentesi}
 \index{parentesi!espressione regolare}
