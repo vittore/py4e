@@ -390,7 +390,7 @@ Se sai quale modulo vuoi usare, puoi usare la funzione `dir()` per trovare le fu
 'purge', 'search', 'split', 'sub', 'subn']
 ~~~~
 
-Puoi anche ottenere un po' di documentazione su un particolare metodo usando il comando `help` insieme al metodo che ti interessa.
+Puoi anche ottenere un po' di documentazione su una particolare funzione usando `help()` con la funzione che ti interessa.
 
 ~~~~ {.python}
 >>> help (re.search)

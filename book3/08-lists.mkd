@@ -672,7 +672,7 @@ Un uso disattento delle liste (e di altri oggetti mutabili) può portare a lungh
     word = word.strip()
     ~~~~
 
-    Viene la tentazione di scrivere codice per le liste come questo:
+    viene la tentazione di scrivere codice per le liste come questo:
 
     ~~~~ {.python}
     t = t.sort()           # SBAGLIATO!

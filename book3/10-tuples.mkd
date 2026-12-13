@@ -142,7 +142,7 @@ Questa caratteristica si presta a uno schema chiamato *DSU*, che sta per
 :   una sequenza costruendo una lista di tuple con una o più chiavi di ordinamento che precedono gli elementi della sequenza,
 
 *Sort* (ordinare)
-:   la lista di tuple usando il `sort` built-in di Python e
+:   la lista di tuple usando il metodo `sort` delle liste e
 
 *Undecorate* (togliere la decorazione)
 :   estraendo gli elementi ordinati della sequenza.

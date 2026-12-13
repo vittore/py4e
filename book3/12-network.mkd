@@ -266,7 +266,7 @@ Aggiungiamo all'espressione regolare delle parentesi tonde per indicare quale pa
 
 \VerbatimInput{../code3/urlregex.py}
 
-La libreria `ssl` permette a questo programma di accedere ai siti web che impongono rigorosamente HTTPS. Il metodo `read` restituisce il codice sorgente HTML come oggetto bytes invece di restituire un oggetto `HTTPResponse`. Il metodo `findall` delle espressioni regolari ci darà una lista di tutte le stringhe che corrispondono all'espressione regolare e restituirà solo il testo del link tra le virgolette doppie.
+La libreria `ssl` permette a questo programma di accedere ai siti web che impongono rigorosamente HTTPS. Il metodo `read` restituisce il codice sorgente HTML come oggetto bytes invece di restituire un oggetto `HTTPResponse`. La funzione `findall` delle espressioni regolari ci darà una lista di tutte le stringhe che corrispondono all'espressione regolare e restituirà solo il testo del link tra le virgolette doppie.
 
 Quando eseguiamo il programma e inseriamo un URL, otteniamo l'output seguente:
 
