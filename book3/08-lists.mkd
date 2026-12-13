@@ -763,6 +763,8 @@ Un uso disattento delle liste (e di altri oggetti mutabili) può portare a lungh
 
     Più o meno funziona e vediamo il giorno della prima riga (`Sat`), ma poi il programma fallisce con un errore di traceback. Cos'è andato storto? Quali dati pasticciati hanno fatto fallire il nostro programma elegante, intelligente e molto Pythonic?
 
+    (Se esegui i file `search8.py` e `search9.py` distribuiti con il libro, non vedrai questo errore: contengono già il controllo che aggiungiamo più avanti.)
+
     Potresti fissarlo a lungo e scervellarti oppure chiedere aiuto a qualcuno, ma l'approccio più rapido e intelligente è aggiungere un'istruzione `print`. Il posto migliore per aggiungerla è subito prima della riga in cui il programma è fallito, per stampare i dati che sembrano causare l'errore.
 
     Certo, questo approccio può generare molte righe di output, ma almeno avrai subito qualche indizio sul problema in questione. Quindi aggiungiamo una stampa della variabile `words` subito prima della riga quattro. Aggiungiamo anche un prefisso `Debug:` alla riga, così da tenere separati l'output normale e quello di debug.
