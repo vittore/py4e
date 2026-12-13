@@ -807,7 +807,6 @@ Un uso disattento delle liste (e di altri oggetti mutabili) può portare a lungh
 
     ~~~~ {.python}
     fhand = open('mbox-short.txt')
-    count = 0
     for line in fhand:
         words = line.split()
         # print('Debug:', words)
