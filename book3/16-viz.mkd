@@ -23,7 +23,7 @@ Per cominciare, scarica l'applicazione da:
 
 [www.py4e.com/code3/opengeo.zip](http://www.py4e.com/code3/opengeo.zip)
 
-Il primo problema da risolvere è che queste API di geocodifica hanno un *limite di frequenza delle richieste* (rate limit), fissato a un certo numero di richieste al giorno. Se hai molti dati, potresti dover fermare e riavviare più volte la ricerca. Per questo dividiamo il problema in due fasi.
+Il primo problema da risolvere è che queste API di geocodifica hanno un *limite di frequenza delle richieste* (rate limit), fissato a un certo numero di richieste in un dato periodo di tempo. Se hai molti dati, potresti dover fermare e riavviare più volte la ricerca. Per questo dividiamo il problema in due fasi.
 
 \index{cache}
 
@@ -62,7 +62,7 @@ Recuperati 866 caratteri {"type":"FeatureColl
 
 Le prime cinque località sono già nel database, quindi vengono saltate. Il programma scorre i dati fino al punto in cui trova località nuove e comincia a recuperarle.
 
-Il programma `geoload.py` si può fermare in qualsiasi momento, e c'è un contatore che puoi usare per limitare il numero di chiamate all'API di geocodifica a ogni esecuzione. Dato che `where.data` contiene solo qualche centinaio di elementi, non dovresti raggiungere il limite giornaliero delle richieste; ma se avessi più dati, potrebbero servire diverse esecuzioni in più giorni perché il database contenga tutti i dati geocodificati dell'input.
+Il programma `geoload.py` si può fermare in qualsiasi momento, e c'è un contatore che puoi usare per limitare il numero di chiamate all'API di geocodifica a ogni esecuzione. Dato che `where.data` contiene solo qualche centinaio di elementi, non dovresti raggiungere il limite delle richieste; ma se avessi più dati, potrebbero servire diverse esecuzioni perché il database contenga tutti i dati geocodificati dell'input.
 
 Una volta caricati alcuni dati in `opengeo.sqlite`, puoi visualizzarli con il programma `geodump.py`. Il programma legge il database e scrive il file `where.js` con la località, la latitudine e la longitudine, in forma di codice JavaScript eseguibile.
 
