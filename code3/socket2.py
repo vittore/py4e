@@ -1,7 +1,7 @@
 import socket
 
-# This is using HTTP 1.0 - not all servers support the oldest protocol
-# Try http://data.pr4e.org/romeo.txt if your server fails.
+# Qui si usa HTTP 1.0: non tutti i server supportano il protocollo più vecchio
+# Prova http://data.pr4e.org/romeo.txt se il tuo server non funziona
 
 url = input('Enter: ')
 words = url.split('/')

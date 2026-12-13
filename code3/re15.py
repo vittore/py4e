@@ -1,6 +1,6 @@
-# Search for lines that contain 'New Revision: ' followed by a number
-# Then turn the number into a float and append it to nums
-# Finally print the length and the average of nums
+# Cerca le righe che contengono 'New Revision: ' seguito da un numero
+# Poi trasforma il numero in float e aggiungilo a nums
+# Infine stampa la lunghezza e la media di nums
 import re
 fname = input('Enter file:')
 hand = open(fname)
