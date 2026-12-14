@@ -10,9 +10,9 @@ Scrivere programmi (o programmare) è un'attività molto creativa e gratificante
 
 Nella vita di tutti i giorni siamo circondati da computer, dai portatili ai cellulari. Possiamo pensare a questi computer come ai nostri "assistenti personali", che possono occuparsi di molte cose al posto nostro. L'hardware dei computer di oggi è costruito, in sostanza, per farci di continuo la domanda: "Cosa vorresti che facessi adesso?"
 
-![Assistente personale digitale](height=1.0in@../images/pda)
+![Lo smartphone, il nostro assistente personale](height=1.0in@../images/pda)
 
-I programmatori aggiungono all'hardware un sistema operativo e una serie di applicazioni, e così ci ritroviamo con un assistente personale digitale piuttosto utile, capace di aiutarci a fare molte cose diverse.
+I programmatori aggiungono all'hardware un sistema operativo e una serie di applicazioni, e così ci ritroviamo con uno smartphone, un assistente personale piuttosto utile, capace di aiutarci a fare molte cose diverse.
 
 I nostri computer sono veloci, hanno enormi quantità di memoria e potrebbero esserci molto utili se solo conoscessimo la lingua da parlare per spiegare al computer cosa vorremmo che "facesse adesso". Se conoscessimo questa lingua, potremmo dire al computer di svolgere al posto nostro i compiti ripetitivi. Curiosamente, le cose che i computer sanno fare meglio sono spesso proprio quelle che noi umani troviamo noiose e alienanti.
 
@@ -32,9 +32,9 @@ Creatività e motivazione
 -------------------------
 
 Questo libro non è pensato per i programmatori professionisti, ma programmare per professione può essere un lavoro molto gratificante, sia sul piano economico sia su quello personale.
-Costruire programmi utili, eleganti e ingegnosi, che altri possano usare, è un'attività molto creativa. Il tuo computer o il tuo assistente personale digitale (PDA, Personal Digital Assistant) di solito contiene molti programmi diversi, scritti da molti gruppi diversi di programmatori, ciascuno in gara per conquistare la tua attenzione e il tuo interesse. Fanno del loro meglio per soddisfare le tue esigenze e, allo stesso tempo, per offrirti un'ottima esperienza d'uso. In certe situazioni, quando scegli un software, i programmatori vengono pagati direttamente grazie alla tua scelta.
+Costruire programmi utili, eleganti e ingegnosi, che altri possano usare, è un'attività molto creativa. Il tuo computer o il tuo smartphone di solito contiene molti programmi diversi, scritti da molti gruppi diversi di programmatori, ciascuno in gara per conquistare la tua attenzione e il tuo interesse. Fanno del loro meglio per soddisfare le tue esigenze e, allo stesso tempo, per offrirti un'ottima esperienza d'uso. In certe situazioni, quando scegli un software, i programmatori vengono pagati direttamente grazie alla tua scelta.
 
-Se pensiamo ai programmi come al prodotto creativo di gruppi di programmatori, forse la figura seguente è una versione più sensata del nostro PDA:
+Se pensiamo ai programmi come al prodotto creativo di gruppi di programmatori, forse la figura seguente è una versione più sensata del nostro smartphone:
 
 ![I programmatori ti parlano](height=1.0in@../images/pda2)
 
