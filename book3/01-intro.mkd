@@ -616,9 +616,11 @@ d) Errore perché `x = x - 1` non è matematicamente possibile
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto il tuo primo programma, che stampa tre righe su di te. Avrai anche visto con i tuoi occhi un `SyntaxError` e come si corregge.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto il tuo primo programma, che stampa tre righe su di te. Avrai anche visto con i tuoi occhi un `SyntaxError` e come si corregge.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Apri un editor di testo e crea un file chiamato `biglietto.py`.
 
@@ -642,7 +644,7 @@ SyntaxError: unterminated string literal (detected at line 2)
 
 Python indica la riga del problema (`line 2`) e, con il segno `^`, il punto in cui comincia la stringa. `unterminated string literal` vuol dire che la stringa non è chiusa: manca la virgoletta di chiusura.
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 print("Mi chiamo Marco")
@@ -662,9 +664,11 @@ Sto imparando Python per automatizzare compiti noiosi
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che stampi una piccola scheda su un libro che hai letto: il titolo, l'autore e, in una riga, perché ti è piaciuto. Usa tre istruzioni `print`, come nell'esercizio precedente, ma con un contenuto tuo.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che stampi una piccola scheda su un libro che hai letto: il titolo, l'autore e, in una riga, perché ti è piaciuto. Usa tre istruzioni `print`, come nell'esercizio precedente, ma con un contenuto tuo.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 print("Titolo: Il visconte dimezzato")

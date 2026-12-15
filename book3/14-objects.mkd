@@ -383,9 +383,11 @@ Glossario
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto la tua prima classe, `Book`. Il costruttore imposta il titolo e l'autore, e un metodo tiene il conto di quante volte il libro è stato "letto". Vedrai anche che ogni istanza ha i suoi attributi, come nella sezione "Più istanze".
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto la tua prima classe, `Book`. Il costruttore imposta il titolo e l'autore, e un metodo tiene il conto di quante volte il libro è stato "letto". Vedrai anche che ogni istanza ha i suoi attributi, come nella sezione "Più istanze".
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `libri.py`.
 
@@ -401,7 +403,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python libri.py` (su Linux e macOS spesso `python3 libri.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 class Book:
@@ -438,9 +440,11 @@ Per `book2` il programma stampa `letture: 1`, anche se `book1` è già stato let
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi una classe `Animal` con un costruttore che imposta l'attributo `name` e con un metodo `sound()` che stampa un verso generico. Poi scrivi una classe `Dog` che estende `Animal` e definisce un suo metodo `sound()`, con lo stesso nome, che stampa l'abbaiare del cane. Crea un'istanza di ciascuna classe e chiama `sound()` su entrambe. Infine stampa il tipo dell'istanza di `Dog` con `type`, come nella sezione "Le classi come tipi".
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi una classe `Animal` con un costruttore che imposta l'attributo `name` e con un metodo `sound()` che stampa un verso generico. Poi scrivi una classe `Dog` che estende `Animal` e definisce un suo metodo `sound()`, con lo stesso nome, che stampa l'abbaiare del cane. Crea un'istanza di ciascuna classe e chiama `sound()` su entrambe. Infine stampa il tipo dell'istanza di `Dog` con `type`, come nella sezione "Le classi come tipi".
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 class Animal:

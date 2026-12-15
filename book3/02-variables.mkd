@@ -701,9 +701,11 @@ Usa l'interprete Python per controllare le tue risposte.
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che chiede all'utente il nome e l'età e calcola in che anno compirà 100 anni. Metterai insieme le variabili, la funzione `input`, la conversione con `int()` e la concatenazione di stringhe.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che chiede all'utente il nome e l'età e calcola in che anno compirà 100 anni. Metterai insieme le variabili, la funzione `input`, la conversione con `int()` e la concatenazione di stringhe.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `secolo.py`.
 
@@ -719,7 +721,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python secolo.py` (su Linux e macOS spesso `python3 secolo.py`) e rispondi alle due domande.
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 name = input("Come ti chiami? ")
@@ -744,9 +746,11 @@ Compirai 100 anni nel 2096.
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi una piccola calcolatrice. Chiedi all'utente due numeri interi con `input()` e convertili con `int()`. Poi stampa la loro somma, la differenza, il prodotto, il quoziente e il resto (operatore `%`), una riga per ciascuno.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi una piccola calcolatrice. Chiedi all'utente due numeri interi con `input()` e convertili con `int()`. Poi stampa la loro somma, la differenza, il prodotto, il quoziente e il resto (operatore `%`), una riga per ciascuno.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 a = int(input("Primo numero: "))

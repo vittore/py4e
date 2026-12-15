@@ -455,9 +455,11 @@ Puoi usare `split('/')` per scomporre l'URL nelle sue parti, così da estrarre i
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che recupera un file di testo dalla rete con `urllib` e ne conta le righe, le parole e i caratteri, come faresti con un file sul tuo computer.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che recupera un file di testo dalla rete con `urllib` e ne conta le righe, le parole e i caratteri, come faresti con un file sul tuo computer.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `conta_romeo.py`.
 
@@ -475,7 +477,7 @@ Facciamolo assieme
 
 8.  Esegui il programma con `python conta_romeo.py` (su Linux e macOS spesso `python3 conta_romeo.py`). Il computer deve essere collegato a Internet.
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import urllib.request
@@ -510,9 +512,11 @@ Il conteggio dei caratteri comprende anche il newline alla fine di ogni riga, pe
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che chieda un URL, recuperi la pagina HTML e conti i link (`href="..."`) della pagina: quanti sono in tutto, quanti sono assoluti (iniziano con `http://` o `https://`) e quanti sono relativi o interni (tutti gli altri, ad esempio `pagina.html` o `#sezione`). Usa la libreria `ssl` come nel programma `urlregex.py`, così puoi leggere anche le pagine che impongono HTTPS.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che chieda un URL, recuperi la pagina HTML e conti i link (`href="..."`) della pagina: quanti sono in tutto, quanti sono assoluti (iniziano con `http://` o `https://`) e quanti sono relativi o interni (tutti gli altri, ad esempio `pagina.html` o `#sezione`). Usa la libreria `ssl` come nel programma `urlregex.py`, così puoi leggere anche le pagine che impongono HTTPS.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import urllib.request, ssl, re

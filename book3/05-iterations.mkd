@@ -398,9 +398,11 @@ Inserisci un numero: fatto
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un ciclo `while` che conta quanti numeri positivi inserisce l'utente, finché non digita `fine`. Userai `break` per uscire dal ciclo e `continue` per saltare i numeri che non sono positivi.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un ciclo `while` che conta quanti numeri positivi inserisce l'utente, finché non digita `fine`. Userai `break` per uscire dal ciclo e `continue` per saltare i numeri che non sono positivi.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `conta_positivi.py`.
 
@@ -418,7 +420,7 @@ Facciamolo assieme
 
 8.  Esegui il programma con `python conta_positivi.py` (su Linux e macOS spesso `python3 conta_positivi.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 count = 0
@@ -449,9 +451,11 @@ Il numero `-2` non viene contato: quando il programma esegue `continue`, salta l
 Prova da solo
 -------------
 
-**Obiettivo:** Stefano ha 9 anni, Gaia 12, Mattia 7, Marco 15 e Marta 10. Scrivi un programma che, con un ciclo `for` su un elenco delle loro età, calcoli quanti hanno più di 10 anni, la somma di tutte le età e l'età più alta. Alla fine stampa i tre risultati.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Stefano ha 9 anni, Gaia 12, Mattia 7, Marco 15 e Marta 10. Scrivi un programma che, con un ciclo `for` su un elenco delle loro età, calcoli quanti hanno più di 10 anni, la somma di tutte le età e l'età più alta. Alla fine stampa i tre risultati.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 ages = [9, 12, 7, 15, 10]

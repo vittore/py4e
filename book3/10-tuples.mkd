@@ -564,9 +564,11 @@ Il programma dovrebbe convertire tutto l'input in minuscolo e contare solo le le
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto una funzione che restituisce due valori insieme, dentro una tupla. Poi assegnerai i due valori a due variabili con un'assegnazione di tupla.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto una funzione che restituisce due valori insieme, dentro una tupla. Poi assegnerai i due valori a due variabili con un'assegnazione di tupla.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `voti.py`.
 
@@ -582,7 +584,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python voti.py` (su Linux e macOS spesso `python3 voti.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 def min_and_max(numbers):
@@ -610,7 +612,9 @@ Nell'ultima riga `print` stampa la tupla così com'è, tra parentesi tonde.
 Prova da solo
 -------------
 
-**Obiettivo:** Hai una lista di tuple `(name, score)`:
+### Obiettivo {.unnumbered .unlisted}
+
+Hai una lista di tuple `(name, score)`:
 
 ~~~~ {.python}
 scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]
@@ -618,7 +622,7 @@ scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]
 
 Scrivi un programma che ordini i concorrenti dal punteggio più alto al più basso, stampi la classifica e poi il nome del primo classificato. Ricorda che `sort` confronta le tuple a partire dal primo elemento: costruisci una nuova lista di tuple con il punteggio al primo posto, `(score, name)`, come nella sezione "Assegnazione multipla con i dizionari", e ordinala con `reverse=True`.
 
-**Una possibile soluzione:**
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]

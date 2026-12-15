@@ -466,9 +466,11 @@ Inserisci il nome del file: mbox-short.txt
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che estrae con un'espressione regolare i CAP (i codici di avviamento postale, di 5 cifre) da un elenco di indirizzi. Il programma gestisce anche gli indirizzi senza CAP.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che estrae con un'espressione regolare i CAP (i codici di avviamento postale, di 5 cifre) da un elenco di indirizzi. Il programma gestisce anche gli indirizzi senza CAP.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `estrai_cap.py`.
 
@@ -482,7 +484,7 @@ Facciamolo assieme
 
 6.  Esegui il programma con `python estrai_cap.py` (su Linux e macOS spesso `python3 estrai_cap.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import re
@@ -517,9 +519,11 @@ I numeri civici `12`, `3` e `8` non corrispondono, perché hanno meno di cinque 
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che cerchi gli hashtag (le parole che iniziano con `#`) in una stringa di testo. Estrai tutti gli hashtag con un'espressione regolare e `findall()`, stampa quanti sono in totale e poi stampa la lista degli hashtag distinti, senza ripetizioni, in ordine alfabetico. Per la lista senza ripetizioni puoi partire da una lista vuota e usare l'operatore `not in` e il metodo `sort`.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che cerchi gli hashtag (le parole che iniziano con `#`) in una stringa di testo. Estrai tutti gli hashtag con un'espressione regolare e `findall()`, stampa quanti sono in totale e poi stampa la lista degli hashtag distinti, senza ripetizioni, in ordine alfabetico. Per la lista senza ripetizioni puoi partire da una lista vuota e usare l'operatore `not in` e il metodo `sort`.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import re

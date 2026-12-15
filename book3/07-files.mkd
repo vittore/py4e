@@ -466,9 +466,11 @@ Non ti stiamo incoraggiando a mettere Easter egg nei tuoi programmi; questo è s
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che apre un file di testo con `try` ed `except`, così non si ferma con un traceback se il file non c'è. Il programma legge il file riga per riga e conta quante righe contengono una certa parola, con l'operatore `in` che hai visto per le stringhe nel Capitolo 6.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che apre un file di testo con `try` ed `except`, così non si ferma con un traceback se il file non c'è. Il programma legge il file riga per riga e conta quante righe contengono una certa parola, con l'operatore `in` che hai visto per le stringhe nel Capitolo 6.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Scarica il file `mbox-short.txt` da [www.py4e.com/code3/mbox-short.txt](http://www.py4e.com/code3/mbox-short.txt) e salvalo nella cartella in cui scriverai il programma.
 
@@ -486,7 +488,7 @@ Facciamolo assieme
 
 8.  Esegui il programma con `python cerca_parola.py` (su Linux e macOS spesso `python3 cerca_parola.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 fname = "mbox-short.txt"
@@ -526,9 +528,11 @@ Impossibile aprire il file mbox-short.txt
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che chieda all'utente il nome di un file con `input()` e che, se il file non si può aprire, stampi un messaggio invece del traceback. Poi il programma chiede una parola da cercare e conta quante righe del file la contengono, senza distinguere tra maiuscole e minuscole. Alla fine scrive il risultato (il nome del file, la parola cercata e il numero di righe trovate) in un nuovo file `risultato.txt`, aperto in modalità `'w'` come nella sezione "Scrivere i file". Ricordati il newline `\n` alla fine di ogni riga e la chiamata a `close`.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che chieda all'utente il nome di un file con `input()` e che, se il file non si può aprire, stampi un messaggio invece del traceback. Poi il programma chiede una parola da cercare e conta quante righe del file la contengono, senza distinguere tra maiuscole e minuscole. Alla fine scrive il risultato (il nome del file, la parola cercata e il numero di righe trovate) in un nuovo file `risultato.txt`, aperto in modalità `'w'` come nella sezione "Scrivere i file". Ricordati il newline `\n` alla fine di ogni riga e la chiamata a `close`.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 fname = input("Nome del file da leggere: ")

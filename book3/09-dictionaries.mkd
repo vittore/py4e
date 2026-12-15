@@ -498,9 +498,11 @@ Inserisci il nome del file: mbox-short.txt
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che conta, con un dizionario, quante volte compare ogni lettera di una parola. Poi userai il metodo `get` per chiedere il conteggio di una lettera qualsiasi, anche di una che nella parola non c'è.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che conta, con un dizionario, quante volte compare ogni lettera di una parola. Poi userai il metodo `get` per chiedere il conteggio di una lettera qualsiasi, anche di una che nella parola non c'è.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `conta_lettere.py`.
 
@@ -516,7 +518,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python conta_lettere.py` (su Linux e macOS spesso `python3 conta_lettere.py`) e, quando ti chiede una lettera, digita `x`.
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 word = 'programmazione'
@@ -558,7 +560,9 @@ Le lettere compaiono nell'ordine in cui sono state inserite nel dizionario, cio�
 Prova da solo
 -------------
 
-**Obiettivo:** Hai un dizionario con i prezzi in euro di alcuni articoli e una lista di articoli da comprare:
+### Obiettivo {.unnumbered .unlisted}
+
+Hai un dizionario con i prezzi in euro di alcuni articoli e una lista di articoli da comprare:
 
 ~~~~ {.python}
 prices = {'pane': 2, 'latte': 1, 'uova': 3, 'pasta': 1}
@@ -567,7 +571,7 @@ to_buy = ['pane', 'uova', 'formaggio']
 
 Scrivi un programma che stampi il prezzo di ogni articolo della lista, o dica che non lo trova, e poi calcoli il totale degli articoli trovati. Usa l'operatore `in` per sapere se un articolo è nel dizionario e il metodo `get` per il totale.
 
-**Una possibile soluzione:**
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 prices = {'pane': 2, 'latte': 1, 'uova': 3, 'pasta': 1}

@@ -293,9 +293,11 @@ Glossario
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che analizza una rubrica in formato XML con `ElementTree` ed estrae il nome e il telefono di ogni contatto.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che analizza una rubrica in formato XML con `ElementTree` ed estrae il nome e il telefono di ogni contatto.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `rubrica.py`.
 
@@ -311,7 +313,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python rubrica.py` (su Linux e macOS spesso `python3 rubrica.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import xml.etree.ElementTree as ET
@@ -351,9 +353,11 @@ In `findall('contatto')` non devi scrivere `rubrica`, perché è l'elemento di p
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che analizzi con `json.loads()` una lista di libri in formato JSON. Ogni libro ha un `titolo` e un `anno` di pubblicazione. Stampa quanti sono i libri, poi il titolo e l'anno di ciascuno, infine l'anno medio di pubblicazione, arrotondato a un intero con la funzione built-in `round` (ad esempio `round(2.7)` restituisce `3`).
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che analizzi con `json.loads()` una lista di libri in formato JSON. Ogni libro ha un `titolo` e un `anno` di pubblicazione. Stampa quanti sono i libri, poi il titolo e l'anno di ciascuno, infine l'anno medio di pubblicazione, arrotondato a un intero con la funzione built-in `round` (ad esempio `round(2.7)` restituisce `3`).
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import json

@@ -620,9 +620,11 @@ La documentazione usa una sintassi che potrebbe creare confusione. Ad esempio, i
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che spezza una data scritta come `24/11/2026` nei suoi tre pezzi (giorno, mese e anno) con le slice di stringhe. Userai anche il metodo `find` per trovare la posizione di un carattere dentro una stringa.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che spezza una data scritta come `24/11/2026` nei suoi tre pezzi (giorno, mese e anno) con le slice di stringhe. Userai anche il metodo `find` per trovare la posizione di un carattere dentro una stringa.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `spezza_data.py`.
 
@@ -638,7 +640,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python spezza_data.py` (su Linux e macOS spesso `python3 spezza_data.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 date = "24/11/2026"
@@ -668,9 +670,11 @@ La prima barra è alla posizione 2
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che chieda una parola e dica se è palindroma, cioè se si legge uguale anche al contrario, come "Anna" o "radar". Non distinguere tra maiuscole e minuscole: per Python `A` e `a` sono caratteri diversi, quindi prima converti la parola in minuscolo con il metodo `lower`. Poi, con un ciclo `while`, confronta il primo carattere con l'ultimo, il secondo con il penultimo e così via.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che chieda una parola e dica se è palindroma, cioè se si legge uguale anche al contrario, come "Anna" o "radar". Non distinguere tra maiuscole e minuscole: per Python `A` e `a` sono caratteri diversi, quindi prima converti la parola in minuscolo con il metodo `lower`. Poi, con un ciclo `while`, confronta il primo carattere con l'ultimo, il secondo con il penultimo e così via.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 word = input("Scrivi una parola: ")

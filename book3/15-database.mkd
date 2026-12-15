@@ -907,9 +907,11 @@ Glossario
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai creato un piccolo database SQLite con una tabella `Book`. Inserirai due righe, le leggerai in ordine di anno e alla fine svuoterai la tabella. Sono gli stessi passi dei programmi `db1.py` e `db2.py` di questo capitolo.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai creato un piccolo database SQLite con una tabella `Book`. Inserirai due righe, le leggerai in ordine di anno e alla fine svuoterai la tabella. Sono gli stessi passi dei programmi `db1.py` e `db2.py` di questo capitolo.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `biblioteca.py`.
 
@@ -927,7 +929,7 @@ Facciamolo assieme
 
 8.  Esegui il programma con `python biblioteca.py` (su Linux e macOS spesso `python3 biblioteca.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import sqlite3
@@ -966,9 +968,11 @@ Ogni riga è una tupla con i valori delle due colonne. Le righe escono in ordine
 Prova da solo
 -------------
 
-**Obiettivo:** Crea due tabelle collegate da una chiave esterna: `Class`, con le colonne `id` e `name`, e `Student`, con le colonne `id`, `name` e `class_id`. Inserisci una classe e due studenti che ne fanno parte. Poi usa una query con `JOIN` per stampare il nome di ogni studente insieme al nome della sua classe. Per sapere quale `id` ha ricevuto la classe, usa lo stesso schema di `tracks.py`: un `SELECT` seguito da `fetchone()`.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Crea due tabelle collegate da una chiave esterna: `Class`, con le colonne `id` e `name`, e `Student`, con le colonne `id`, `name` e `class_id`. Inserisci una classe e due studenti che ne fanno parte. Poi usa una query con `JOIN` per stampare il nome di ogni studente insieme al nome della sua classe. Per sapere quale `id` ha ricevuto la classe, usa lo stesso schema di `tracks.py`: un `SELECT` seguito da `fetchone()`.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import sqlite3

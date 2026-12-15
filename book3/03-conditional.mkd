@@ -579,9 +579,11 @@ Esegui più volte il programma, come mostrato sopra, per testare i diversi valor
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che assegna un giudizio a un voto da 0 a 30 con una condizione concatenata (`if`, `elif` ed `else`). Il programma non si ferma con un traceback se l'utente scrive qualcosa che non è un numero.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che assegna un giudizio a un voto da 0 a 30 con una condizione concatenata (`if`, `elif` ed `else`). Il programma non si ferma con un traceback se l'utente scrive qualcosa che non è un numero.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `giudizio.py`.
 
@@ -610,7 +612,7 @@ ValueError: invalid literal for int() with base 10: 'abc'
 
 Il traceback dice che il problema è alla riga 1 (`line 1`): `int()` non riesce a convertire `abc` in un intero. È lo stesso `ValueError` che hai visto in questo capitolo, e il programma si ferma prima di stampare il giudizio.
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 try:
@@ -642,9 +644,11 @@ Devi inserire un numero intero.
 Prova da solo
 -------------
 
-**Obiettivo:** Scrivi un programma che chieda un numero intero e dica, in una sola frase, se è positivo, negativo o zero e se è pari o dispari.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Scrivi un programma che chieda un numero intero e dica, in una sola frase, se è positivo, negativo o zero e se è pari o dispari.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 number = int(input("Inserisci un numero intero: "))

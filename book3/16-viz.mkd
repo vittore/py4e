@@ -353,9 +353,11 @@ Si tratta di un'applicazione relativamente complessa e sofisticata, con funziona
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto una versione in miniatura dell'idea alla base di `gword.py`: conterai quante volte compare ogni parola in un testo e troverai le parole più frequenti. È il primo passo verso una nuvola di parole.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto una versione in miniatura dell'idea alla base di `gword.py`: conterai quante volte compare ogni parola in un testo e troverai le parole più frequenti. È il primo passo verso una nuvola di parole.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `parole.py`.
 
@@ -371,7 +373,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python parole.py` (su Linux e macOS spesso `python3 parole.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 text = """Python è un linguaggio semplice. Python è anche potente.
@@ -416,9 +418,11 @@ Le parole sono 25, ma quelle distinte sono 21, perché `python` compare quattro 
 Prova da solo
 -------------
 
-**Obiettivo:** Il programma `geoload.py` di questo capitolo usa il database come cache: prima di chiamare l'API di geocodifica controlla se ha già i dati di una località. Prova la stessa idea con un dizionario usato come cache. Scrivi una funzione `calculate_square(number)` che prima controlla se il numero è già nella cache: se c'è, restituisce subito il suo quadrato senza ricalcolarlo; altrimenti lo calcola, lo memorizza nella cache e lo restituisce. Chiama la funzione su una lista di numeri con qualche ripetizione e stampa, per ogni numero, se il risultato era già nella cache o è stato calcolato. Per simulare un calcolo lento, prima di calcolare il quadrato ferma il programma per due decimi di secondo con `time.sleep(0.2)` (hai visto `time.sleep()` nel Capitolo 12). Alla fine stampa quanti valori distinti sono stati calcolati davvero.
+### Obiettivo {.unnumbered .unlisted}
 
-**Una possibile soluzione:**
+Il programma `geoload.py` di questo capitolo usa il database come cache: prima di chiamare l'API di geocodifica controlla se ha già i dati di una località. Prova la stessa idea con un dizionario usato come cache. Scrivi una funzione `calculate_square(number)` che prima controlla se il numero è già nella cache: se c'è, restituisce subito il suo quadrato senza ricalcolarlo; altrimenti lo calcola, lo memorizza nella cache e lo restituisce. Chiama la funzione su una lista di numeri con qualche ripetizione e stampa, per ogni numero, se il risultato era già nella cache o è stato calcolato. Per simulare un calcolo lento, prima di calcolare il quadrato ferma il programma per due decimi di secondo con `time.sleep(0.2)` (hai visto `time.sleep()` nel Capitolo 12). Alla fine stampa quanti valori distinti sono stati calcolati davvero.
+
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 import time

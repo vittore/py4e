@@ -940,9 +940,11 @@ Minimo: 2.0
 Facciamolo assieme
 ------------------
 
-**Obiettivo:** Alla fine di questo esercizio avrai scritto un programma che gestisce una lista della spesa: aggiunge articoli, ne toglie uno, ordina la lista e conta gli articoli. Userai i metodi delle liste `append`, `remove` e `sort` e la funzione `len`.
+### Obiettivo {.unnumbered .unlisted}
 
-**Passaggi:**
+Alla fine di questo esercizio avrai scritto un programma che gestisce una lista della spesa: aggiunge articoli, ne toglie uno, ordina la lista e conta gli articoli. Userai i metodi delle liste `append`, `remove` e `sort` e la funzione `len`.
+
+### Passaggi {.unnumbered .unlisted}
 
 1.  Crea un file chiamato `spesa.py`.
 
@@ -958,7 +960,7 @@ Facciamolo assieme
 
 7.  Esegui il programma con `python spesa.py` (su Linux e macOS spesso `python3 spesa.py`).
 
-**Il programma finito:**
+### Il programma finito {.unnumbered .unlisted}
 
 ~~~~ {.python}
 shopping_list = ['pane', 'latte', 'uova']
@@ -987,7 +989,9 @@ Numero di articoli: 4
 Prova da solo
 -------------
 
-**Obiettivo:** Hai le temperature di una settimana in una lista:
+### Obiettivo {.unnumbered .unlisted}
+
+Hai le temperature di una settimana in una lista:
 
 ~~~~ {.python}
 temperatures = [18, 22, 25, 19, 30, 27, 21]
@@ -995,7 +999,7 @@ temperatures = [18, 22, 25, 19, 30, 27, 21]
 
 Scrivi un programma che metta in una nuova lista le temperature che superano una soglia, ad esempio 23 gradi, e stampi quella lista e quante temperature contiene. Poi calcola la media della settimana con le funzioni `sum` e `len`, come nella sezione "Liste e funzioni", e stampala.
 
-**Una possibile soluzione:**
+### Una possibile soluzione {.unnumbered .unlisted}
 
 ~~~~ {.python}
 temperatures = [18, 22, 25, 19, 30, 27, 21]
