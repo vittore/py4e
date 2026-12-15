@@ -662,7 +662,7 @@ Sto imparando Python per automatizzare compiti noiosi
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che stampi una piccola scheda su un libro che hai letto: il titolo, l'autore e, in una riga, perché ti è piaciuto. Usa tre istruzioni `print`, come nell'esercizio precedente, ma con un contenuto tuo.
+**Obiettivo:** Scrivi un programma che stampi una piccola scheda su un libro che hai letto: il titolo, l'autore e, in una riga, perché ti è piaciuto. Usa tre istruzioni `print`, come nell'esercizio precedente, ma con un contenuto tuo.
 
 **Una possibile soluzione:**
 

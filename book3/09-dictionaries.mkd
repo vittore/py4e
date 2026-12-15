@@ -558,7 +558,7 @@ Le lettere compaiono nell'ordine in cui sono state inserite nel dizionario, cio√
 Prova da solo
 -------------
 
-**Consegna:** Hai un dizionario con i prezzi in euro di alcuni articoli e una lista di articoli da comprare:
+**Obiettivo:** Hai un dizionario con i prezzi in euro di alcuni articoli e una lista di articoli da comprare:
 
 ~~~~ {.python}
 prices = {'pane': 2, 'latte': 1, 'uova': 3, 'pasta': 1}

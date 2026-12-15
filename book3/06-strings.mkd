@@ -668,7 +668,7 @@ La prima barra è alla posizione 2
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che chieda una parola e dica se è palindroma, cioè se si legge uguale anche al contrario, come "Anna" o "radar". Non distinguere tra maiuscole e minuscole: per Python `A` e `a` sono caratteri diversi, quindi prima converti la parola in minuscolo con il metodo `lower`. Poi, con un ciclo `while`, confronta il primo carattere con l'ultimo, il secondo con il penultimo e così via.
+**Obiettivo:** Scrivi un programma che chieda una parola e dica se è palindroma, cioè se si legge uguale anche al contrario, come "Anna" o "radar". Non distinguere tra maiuscole e minuscole: per Python `A` e `a` sono caratteri diversi, quindi prima converti la parola in minuscolo con il metodo `lower`. Poi, con un ciclo `while`, confronta il primo carattere con l'ultimo, il secondo con il penultimo e così via.
 
 **Una possibile soluzione:**
 

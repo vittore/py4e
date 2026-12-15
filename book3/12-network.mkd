@@ -510,7 +510,7 @@ Il conteggio dei caratteri comprende anche il newline alla fine di ogni riga, pe
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che chieda un URL, recuperi la pagina HTML e conti i link (`href="..."`) della pagina: quanti sono in tutto, quanti sono assoluti (iniziano con `http://` o `https://`) e quanti sono relativi o interni (tutti gli altri, ad esempio `pagina.html` o `#sezione`). Usa la libreria `ssl` come nel programma `urlregex.py`, così puoi leggere anche le pagine che impongono HTTPS.
+**Obiettivo:** Scrivi un programma che chieda un URL, recuperi la pagina HTML e conti i link (`href="..."`) della pagina: quanti sono in tutto, quanti sono assoluti (iniziano con `http://` o `https://`) e quanti sono relativi o interni (tutti gli altri, ad esempio `pagina.html` o `#sezione`). Usa la libreria `ssl` come nel programma `urlregex.py`, così puoi leggere anche le pagine che impongono HTTPS.
 
 **Una possibile soluzione:**
 

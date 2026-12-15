@@ -744,7 +744,7 @@ Compirai 100 anni nel 2096.
 Prova da solo
 -------------
 
-**Consegna:** Scrivi una piccola calcolatrice. Chiedi all'utente due numeri interi con `input()` e convertili con `int()`. Poi stampa la loro somma, la differenza, il prodotto, il quoziente e il resto (operatore `%`), una riga per ciascuno.
+**Obiettivo:** Scrivi una piccola calcolatrice. Chiedi all'utente due numeri interi con `input()` e convertili con `int()`. Poi stampa la loro somma, la differenza, il prodotto, il quoziente e il resto (operatore `%`), una riga per ciascuno.
 
 **Una possibile soluzione:**
 

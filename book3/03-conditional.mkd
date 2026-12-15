@@ -642,7 +642,7 @@ Devi inserire un numero intero.
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che chieda un numero intero e dica, in una sola frase, se è positivo, negativo o zero e se è pari o dispari.
+**Obiettivo:** Scrivi un programma che chieda un numero intero e dica, in una sola frase, se è positivo, negativo o zero e se è pari o dispari.
 
 **Una possibile soluzione:**
 

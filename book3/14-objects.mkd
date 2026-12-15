@@ -438,7 +438,7 @@ Per `book2` il programma stampa `letture: 1`, anche se `book1` è già stato let
 Prova da solo
 -------------
 
-**Consegna:** Scrivi una classe `Animal` con un costruttore che imposta l'attributo `name` e con un metodo `sound()` che stampa un verso generico. Poi scrivi una classe `Dog` che estende `Animal` e definisce un suo metodo `sound()`, con lo stesso nome, che stampa l'abbaiare del cane. Crea un'istanza di ciascuna classe e chiama `sound()` su entrambe. Infine stampa il tipo dell'istanza di `Dog` con `type`, come nella sezione "Le classi come tipi".
+**Obiettivo:** Scrivi una classe `Animal` con un costruttore che imposta l'attributo `name` e con un metodo `sound()` che stampa un verso generico. Poi scrivi una classe `Dog` che estende `Animal` e definisce un suo metodo `sound()`, con lo stesso nome, che stampa l'abbaiare del cane. Crea un'istanza di ciascuna classe e chiama `sound()` su entrambe. Infine stampa il tipo dell'istanza di `Dog` con `type`, come nella sezione "Le classi come tipi".
 
 **Una possibile soluzione:**
 

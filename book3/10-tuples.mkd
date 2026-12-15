@@ -610,7 +610,7 @@ Nell'ultima riga `print` stampa la tupla così com'è, tra parentesi tonde.
 Prova da solo
 -------------
 
-**Consegna:** Hai una lista di tuple `(name, score)`:
+**Obiettivo:** Hai una lista di tuple `(name, score)`:
 
 ~~~~ {.python}
 scores = [('Gaia', 82), ('Marco', 95), ('Marta', 78)]

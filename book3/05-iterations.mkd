@@ -449,7 +449,7 @@ Il numero `-2` non viene contato: quando il programma esegue `continue`, salta l
 Prova da solo
 -------------
 
-**Consegna:** Stefano ha 9 anni, Gaia 12, Mattia 7, Marco 15 e Marta 10. Scrivi un programma che, con un ciclo `for` su un elenco delle loro età, calcoli quanti hanno più di 10 anni, la somma di tutte le età e l'età più alta. Alla fine stampa i tre risultati.
+**Obiettivo:** Stefano ha 9 anni, Gaia 12, Mattia 7, Marco 15 e Marta 10. Scrivi un programma che, con un ciclo `for` su un elenco delle loro età, calcoli quanti hanno più di 10 anni, la somma di tutte le età e l'età più alta. Alla fine stampa i tre risultati.
 
 **Una possibile soluzione:**
 

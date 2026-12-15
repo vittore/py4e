@@ -769,7 +769,7 @@ Le prime tre righe sono sempre uguali. Le ultime due cambiano a ogni esecuzione,
 Prova da solo
 -------------
 
-**Consegna:** Scrivi due funzioni produttive. La prima, `is_even(n)` (in inglese "è pari"), restituisce `True` se `n` è pari e `False` altrimenti. La seconda, `circle_area(radius)`, restituisce l'area di un cerchio, cioè pi greco per il quadrato del raggio. Per pi greco puoi usare `3.14159`, oppure `math.pi`, che hai visto in questo capitolo. Chiama ogni funzione un paio di volte con valori diversi, per controllare che funzioni.
+**Obiettivo:** Scrivi due funzioni produttive. La prima, `is_even(n)` (in inglese "è pari"), restituisce `True` se `n` è pari e `False` altrimenti. La seconda, `circle_area(radius)`, restituisce l'area di un cerchio, cioè pi greco per il quadrato del raggio. Per pi greco puoi usare `3.14159`, oppure `math.pi`, che hai visto in questo capitolo. Chiama ogni funzione un paio di volte con valori diversi, per controllare che funzioni.
 
 **Una possibile soluzione:**
 

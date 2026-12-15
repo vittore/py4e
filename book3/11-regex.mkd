@@ -517,7 +517,7 @@ I numeri civici `12`, `3` e `8` non corrispondono, perché hanno meno di cinque 
 Prova da solo
 -------------
 
-**Consegna:** Scrivi un programma che cerchi gli hashtag (le parole che iniziano con `#`) in una stringa di testo. Estrai tutti gli hashtag con un'espressione regolare e `findall()`, stampa quanti sono in totale e poi stampa la lista degli hashtag distinti, senza ripetizioni, in ordine alfabetico. Per la lista senza ripetizioni puoi partire da una lista vuota e usare l'operatore `not in` e il metodo `sort`.
+**Obiettivo:** Scrivi un programma che cerchi gli hashtag (le parole che iniziano con `#`) in una stringa di testo. Estrai tutti gli hashtag con un'espressione regolare e `findall()`, stampa quanti sono in totale e poi stampa la lista degli hashtag distinti, senza ripetizioni, in ordine alfabetico. Per la lista senza ripetizioni puoi partire da una lista vuota e usare l'operatore `not in` e il metodo `sort`.
 
 **Una possibile soluzione:**
 

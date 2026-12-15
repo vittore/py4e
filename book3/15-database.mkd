@@ -966,7 +966,7 @@ Ogni riga è una tupla con i valori delle due colonne. Le righe escono in ordine
 Prova da solo
 -------------
 
-**Consegna:** Crea due tabelle collegate da una chiave esterna: `Class`, con le colonne `id` e `name`, e `Student`, con le colonne `id`, `name` e `class_id`. Inserisci una classe e due studenti che ne fanno parte. Poi usa una query con `JOIN` per stampare il nome di ogni studente insieme al nome della sua classe. Per sapere quale `id` ha ricevuto la classe, usa lo stesso schema di `tracks.py`: un `SELECT` seguito da `fetchone()`.
+**Obiettivo:** Crea due tabelle collegate da una chiave esterna: `Class`, con le colonne `id` e `name`, e `Student`, con le colonne `id`, `name` e `class_id`. Inserisci una classe e due studenti che ne fanno parte. Poi usa una query con `JOIN` per stampare il nome di ogni studente insieme al nome della sua classe. Per sapere quale `id` ha ricevuto la classe, usa lo stesso schema di `tracks.py`: un `SELECT` seguito da `fetchone()`.
 
 **Una possibile soluzione:**
 
