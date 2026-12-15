@@ -88,6 +88,8 @@ $if(verbatim-in-note)$
 \VerbatimFootnotes
 $endif$
 $if(tables)$
+\usepackage{array}
+\usepackage{calc}
 \usepackage{longtable,booktabs}
 \newcounter{none} % for tables without a caption: pandoc 3 sets \LTcaptype to "none"
 $endif$
