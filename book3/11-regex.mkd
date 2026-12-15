@@ -555,11 +555,16 @@ Hashtag distinti: ['#programmazione', '#python', '#python4e', '#regex']
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: scrivi le espressioni regolari come stringhe raw (`r'...'`).
-- **Fai**: prova l'espressione su pochi casi semplici prima del file intero.
-- **Non fare**: un'espressione enorme per tutto insieme: dividila in passi.
-- **Non fare**: usarle dove basta l'operatore `in` o un metodo di stringa come `split`.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Scrivi le espressioni regolari     | - Un'espressione enorme per tutto    |
+|   come stringhe raw (`r'...'`).      |   insieme: dividila in passi.        |
+| - Prova l'espressione su pochi casi  | - Usarle dove basta l'operatore `in` |
+|   semplici prima del file intero.    |   o un metodo di stringa come        |
+|                                      |   `split`.                           |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `re.findall('\d+', s)` | `re.findall(r'\d+', s)` |
+| `re.findall(r'\d+', s)` | `re.findall('\d+', s)` |

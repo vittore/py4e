@@ -394,11 +394,18 @@ Anno medio di pubblicazione: 1960
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: controlla la struttura dei dati prima di scrivere il codice che li legge.
-- **Fai**: usa i metodi di `ElementTree` (`find`, `findall`, `get`) per l'XML e `json.loads()` per il JSON.
-- **Non fare**: cercare i dati nell'XML o nel JSON con i metodi delle stringhe.
-- **Non fare**: dare per scontato che un elemento o una chiave ci sia sempre.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Controlla la struttura dei dati    | - Cercare i dati nell'XML o nel JSON |
+|   prima di scrivere il codice che li |   con i metodi delle stringhe.       |
+|   legge.                             | - Dare per scontato che un elemento  |
+| - Usa i metodi di `ElementTree`      |   o una chiave ci sia sempre.        |
+|   (`find`, `findall`, `get`) per     |                                      |
+|   l'XML e `json.loads()` per il      |                                      |
+|   JSON.                              |                                      |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `data.find('<name>')` | `tree.find('name').text` |
+| `tree.find('name').text` | `data.find('<name>')` |

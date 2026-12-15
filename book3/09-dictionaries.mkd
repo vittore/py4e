@@ -606,11 +606,15 @@ Il formaggio non è nel dizionario: nel totale `get` gli dà il valore 0, così 
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: usa `counts.get(word, 0)` per evitare un `KeyError`.
-- **Fai**: scegli un dizionario quando associ un'informazione a un nome.
-- **Non fare**: quattro righe con `if` ed `else` per contare, quando basta `get`.
-- **Non fare**: una lista usata come dizionario, se ti servono le chiavi.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Usa `counts.get(word, 0)` per      | - Quattro righe con `if` ed `else`   |
+|   evitare un `KeyError`.             |   per contare, quando basta `get`.   |
+| - Scegli un dizionario quando associ | - Una lista usata come dizionario,   |
+|   un'informazione a un nome.         |   se ti servono le chiavi.           |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `if c not in d:` e altre tre righe | `d[c] = d.get(c, 0) + 1` |
+| `d[c] = d.get(c, 0) + 1` | `if c not in d:` e altre tre righe |

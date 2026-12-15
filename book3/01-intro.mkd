@@ -690,11 +690,16 @@ Scrivere Python nel modo giusto
 
 Da qui in avanti, ogni capitolo si chiude con un breve elenco di buone abitudini per scrivere il codice. Non insegnano istruzioni nuove: mostrano come scrivere, con quello che hai già imparato, codice più chiaro e più facile da correggere. Le indicazioni uniscono la pratica comune in Python e la PEP 8, la guida di stile ufficiale del linguaggio, adattate al livello del capitolo: ogni punto usa solo concetti già spiegati fin qui.
 
-- **Fai**: leggi tutto il messaggio di errore: l'ultima riga dice che tipo di errore è.
-- **Fai**: prova il programma appena lo scrivi, non aspettare la fine.
-- **Non fare**: cambiare il programma a caso finché non funziona: prima leggi l'errore.
-- **Non fare**: ignorare un errore sperando che si risolva da solo.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Leggi tutto il messaggio di        | - Cambiare il programma a caso       |
+|   errore: l'ultima riga dice che     |   finché non funziona: prima leggi   |
+|   tipo di errore è.                  |   l'errore.                          |
+| - Prova il programma appena lo       | - Ignorare un errore sperando che si |
+|   scrivi, non aspettare la fine.     |   risolva da solo.                   |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `print('Ciao)` | `print('Ciao')` |
+| `print('Ciao')` | `print('Ciao)` |

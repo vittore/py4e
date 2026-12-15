@@ -806,11 +806,17 @@ Se usi `math.pi` al posto di `3.14159`, le aree hanno più cifre decimali.
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: una funzione fa una cosa sola, e il nome lo dice.
-- **Fai**: usa `return` se il risultato serve altrove nel programma.
-- **Non fare**: usare dentro la funzione variabili definite fuori, invece di passarle come argomenti.
-- **Non fare**: troppi parametri: se sono tanti, forse la funzione fa più di una cosa.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Una funzione fa una cosa sola, e   | - Usare dentro la funzione variabili |
+|   il nome lo dice.                   |   definite fuori, invece di passarle |
+| - Usa `return` se il risultato serve |   come argomenti.                    |
+|   altrove nel programma.             | - Troppi parametri: se sono tanti,   |
+|                                      |   forse la funzione fa più di una    |
+|                                      |   cosa.                              |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `def compute(x):` | `def double(x):` |
+| `def double(x):` | `def compute(x):` |

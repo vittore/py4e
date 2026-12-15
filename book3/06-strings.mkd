@@ -707,11 +707,15 @@ L'indice `len(word) - 1 - i` conta dalla fine della parola: quando `i` vale 0 in
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: usa i metodi delle stringhe (`strip`, `lower`, `find`).
-- **Fai**: usa le f-string per i messaggi con variabili dentro.
-- **Non fare**: unire con `+` molti pezzi di stringa quando basta una f-string.
-- **Non fare**: confrontare due stringhe senza pensare a maiuscole e minuscole.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Usa i metodi delle stringhe        | - Unire con `+` molti pezzi di       |
+|   (`strip`, `lower`, `find`).        |   stringa quando basta una f-string. |
+| - Usa le f-string per i messaggi con | - Confrontare due stringhe senza     |
+|   variabili dentro.                  |   pensare a maiuscole e minuscole.   |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `'Ciao ' + name + '!'` | `f'Ciao {name}!'` |
+| `f'Ciao {name}!'` | `'Ciao ' + name + '!'` |

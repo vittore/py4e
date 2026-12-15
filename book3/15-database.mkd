@@ -1021,11 +1021,15 @@ La colonna `class_id` della tabella `Student` è la chiave esterna: contiene l'`
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: usa i segnaposto `?` nelle query, non `+` o le f-string.
-- **Fai**: chiudi la connessione al database quando hai finito.
-- **Non fare**: costruire una query incollando l'input dell'utente.
-- **Non fare**: dimenticare `commit()` dopo una modifica.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Usa i segnaposto `?` nelle query,  | - Costruire una query incollando     |
+|   non `+` o le f-string.             |   l'input dell'utente.               |
+| - Chiudi la connessione al database  | - Dimenticare `commit()` dopo una    |
+|   quando hai finito.                 |   modifica.                          |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `'... WHERE name = ' + name` | `'... WHERE name = ?', (name, )` |
+| `'... WHERE name = ?', (name, )` | `'... WHERE name = ' + name` |

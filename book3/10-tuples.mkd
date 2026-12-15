@@ -656,11 +656,16 @@ Dopo l'ordinamento ogni tupla è `(score, name)`, quindi il nome del primo class
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: usa le tuple per valori che non devono cambiare.
-- **Fai**: usa `a, b = b, a` per scambiare due valori.
-- **Non fare**: una tupla per un contenuto che in realtà deve cambiare.
-- **Non fare**: tuple con troppi elementi: è difficile ricordare cosa c'è in ogni posizione.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Usa le tuple per valori che non    | - Una tupla per un contenuto che in  |
+|   devono cambiare.                   |   realtà deve cambiare.              |
+| - Usa `a, b = b, a` per scambiare    | - Tuple con troppi elementi: è       |
+|   due valori.                        |   difficile ricordare cosa c'è in    |
+|                                      |   ogni posizione.                    |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `tmp = a`, `a = b`, `b = tmp` | `a, b = b, a` |
+| `a, b = b, a` | `tmp = a`, `a = b`, `b = tmp` |

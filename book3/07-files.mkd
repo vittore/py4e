@@ -584,11 +584,16 @@ Il file manca.txt non esiste.
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: metti `open` in un `try`/`except` se il file può non esserci.
-- **Fai**: chiudi con `close()` i file che hai aperto in scrittura.
-- **Non fare**: scrivere il nome del file nel codice, se il programma deve leggere file diversi.
-- **Non fare**: dare per scontato che il file abbia sempre il formato previsto.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Metti `open` in un `try`/`except`  | - Scrivere il nome del file nel      |
+|   se il file può non esserci.        |   codice, se il programma deve       |
+| - Chiudi con `close()` i file che    |   leggere file diversi.              |
+|   hai aperto in scrittura.           | - Dare per scontato che il file      |
+|                                      |   abbia sempre il formato previsto.  |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `open(fname)` senza `try` | `open(fname)` dentro un `try` |
+| `open(fname)` dentro un `try` | `open(fname)` senza `try` |

@@ -482,11 +482,16 @@ La classe `Dog` non ha un suo costruttore: eredita quello di `Animal`, che impos
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: classe con l'iniziale maiuscola, metodo con l'iniziale minuscola.
-- **Fai**: imposta nel costruttore `__init__` i valori iniziali degli attributi.
-- **Non fare**: dimenticare `self` come primo parametro di un metodo.
-- **Non fare**: leggere gli attributi da fuori se un metodo lo farebbe in modo più chiaro.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Classe con l'iniziale maiuscola,   | - Dimenticare `self` come primo      |
+|   metodo con l'iniziale minuscola.   |   parametro di un metodo.            |
+| - Imposta nel costruttore `__init__` | - Leggere gli attributi da fuori se  |
+|   i valori iniziali degli attributi. |   un metodo lo farebbe in modo più   |
+|                                      |   chiaro.                            |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `class dog:` | `class Dog:` |
+| `class Dog:` | `class dog:` |

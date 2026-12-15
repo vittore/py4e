@@ -780,11 +780,15 @@ Il quoziente ha il punto decimale anche se `10` e `3` sono interi: in Python 3 l
 Scrivere Python nel modo giusto
 -------------------------------
 
-- **Fai**: usa nomi che dicono cosa contiene la variabile.
-- **Fai**: scrivi i nomi in minuscolo, con l'underscore se sono più parole.
-- **Non fare**: nomi di una sola lettera quando il valore ha un significato preciso.
-- **Non fare**: riusare lo stesso nome per cose diverse nel programma.
++--------------------------------------+--------------------------------------+
+| Fai                                  | Non fare                             |
++======================================+======================================+
+| - Usa nomi che dicono cosa contiene  | - Nomi di una sola lettera quando il |
+|   la variabile.                      |   valore ha un significato preciso.  |
+| - Scrivi i nomi in minuscolo, con    | - Riusare lo stesso nome per cose    |
+|   l'underscore se sono più parole.   |   diverse nel programma.             |
++--------------------------------------+--------------------------------------+
 
-| Non fare | Fai |
+| Fai | Non fare |
 |---|---|
-| `n = 'Marco'` | `name = 'Marco'` |
+| `name = 'Marco'` | `n = 'Marco'` |
